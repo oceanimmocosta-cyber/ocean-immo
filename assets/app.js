@@ -609,7 +609,28 @@
   // Cada URL lleva solo su propio contenido. Si la vista pedida no está en esta página,
   // se deja que el navegador siga el enlace real (o se navega por código).
   function viewPresent(name){ return name==='home' ? !!homeEl : !!document.getElementById('page-'+name); }
-  function homeUrl(){ var m=location.pathname.match(/^\/(en|fr|ca)\//); return '/'+(m?m[1]+'/':''); }
+  // Mantiene el idioma elegido al pasar a otra dirección (ca/en/fr): portada, Comprar y Zonas tienen carpeta
+  // propia por idioma; el resto de páginas llevan ?lang=
+  function langHref(u){
+    var L=currentLang;
+    if(!L||L==='es'||!u||u.charAt(0)!=='/'||/^\/(en|fr|ca)\//.test(u)) return u;
+    var h='', i=u.indexOf('#'); if(i>=0){ h=u.slice(i); u=u.slice(0,i); }
+    var q='', k=u.indexOf('?'); if(k>=0){ q=u.slice(k); u=u.slice(0,k); }
+    if(/[?&]lang=/.test(q)) return u+q+h;
+    if(u==='/'||u==='/index.html') return '/'+L+'/'+q+h;
+    if(u==='/comprar.html') return '/'+L+'/comprar.html'+q+h;
+    if(/^\/zonas\//.test(u)) return '/'+L+u+q+h;
+    if(/^\/(comprar\/|servicios|propiedades\/|aviso-legal|privacidad|cookies)/.test(u)) return u+(q?q+'&lang='+L:'?lang='+L)+h;
+    return u+q+h;
+  }
+  document.addEventListener('click', function(e){
+    if(currentLang==='es') return;
+    var a=e.target.closest && e.target.closest('a[href]');
+    if(!a || a.hasAttribute('data-zona') || a.target==='_blank') return;
+    var hr=a.getAttribute('href');
+    if(hr && hr.charAt(0)==='/'){ var n=langHref(hr); if(n!==hr) a.setAttribute('href',n); }
+  }, true);
+  function homeUrl(){ return langHref('/'); }
   // URL real de una vista (para botones que no son enlaces cuando la vista no está en esta página)
   function pageUrl(name){
     var m=location.pathname.match(/^\/(en|fr|ca)\//), pre='/'+(m?m[1]+'/':'');
@@ -1313,7 +1334,7 @@
           var onlyTipo = tipoVal && !poblacionVal && !precioVal && !habVal;
           var slug = onlyTipo ? (TIPO_SLUGS[tipoVal]||null) : null;
           var url = slug ? urlBase+'/'+slug+'.html' : urlBase+'.html';
-          history.pushState({ocListing:true}, '', siteRootPath()+url);
+          history.pushState({ocListing:true}, '', langHref(siteRootPath()+url));
         }
       });
     }
@@ -1527,12 +1548,12 @@
       const card=propTrigger.closest('.prop');
       if(card && !document.getElementById('page-detalle')){
         var purl0=propertyUrlFor(card);
-        if(purl0){ e.preventDefault(); location.href=purl0; return; }
+        if(purl0){ e.preventDefault(); location.href=langHref(purl0); return; }
       }
       if(card){
         e.preventDefault(); previousView=activeView; openProperty(card);
         var purl=propertyUrlFor(card);
-        if(purl){ history.pushState({ocProperty:true}, '', purl); window.__cameFromPropertyLink=true; }
+        if(purl){ history.pushState({ocProperty:true}, '', langHref(purl)); window.__cameFromPropertyLink=true; }
         return;
       }
     }
@@ -1558,7 +1579,7 @@
           previousView='home';
           openProperty(cardEl);
           var purl2=propertyUrlFor(cardEl);
-          if(purl2){ history.pushState({ocProperty:true}, '', purl2); window.__cameFromPropertyLink=true; }
+          if(purl2){ history.pushState({ocProperty:true}, '', langHref(purl2)); window.__cameFromPropertyLink=true; }
           return;
         } else {
           if(refError) refError.classList.add('show');
@@ -1598,7 +1619,7 @@
         var heroOnlyTipo = tipo && !poblacion && !precio && !hab;
         var heroSlug = heroOnlyTipo ? (TIPO_SLUGS[tipo]||null) : null;
         var heroUrl = heroSlug ? 'comprar/'+heroSlug+'.html' : 'comprar.html';
-        history.pushState({ocListing:true}, '', siteRootPath()+heroUrl);
+        history.pushState({ocListing:true}, '', langHref(siteRootPath()+heroUrl));
       }
       return;
     }
@@ -1608,14 +1629,14 @@
         window.__openZona(window.__ZONA_CUR, true);
       } else if(previousView==='comprar'||previousView==='alquilar'){
         showPage(previousView);
-        if(previousView==='comprar') history.pushState({ocListing:true}, '', siteRootPath()+'comprar.html');
+        if(previousView==='comprar') history.pushState({ocListing:true}, '', langHref(siteRootPath()+'comprar.html'));
       } else {
         showHome();
       }
       return;
     }
     const page=t.getAttribute('data-page');
-    if(page && !viewPresent(page)){ if(!esEnlace(t)){ var pu=pageUrl(page); if(pu){ e.preventDefault(); location.href=pu; } } return; }
+    if(page && !viewPresent(page)){ if(!esEnlace(t)){ var pu=pageUrl(page); if(pu){ e.preventDefault(); location.href=langHref(pu); } } return; }
     if(page){
       e.preventDefault();
       previousView=activeView;
@@ -1648,17 +1669,17 @@
       if(page==='comprar'){
         var listingSlug = filterTipo ? (TIPO_SLUGS[filterTipo]||null) : null;
         var listingUrl = listingSlug ? 'comprar/'+listingSlug+'.html' : 'comprar.html';
-        history.pushState({ocListing:true}, '', siteRootPath()+listingUrl);
+        history.pushState({ocListing:true}, '', langHref(siteRootPath()+listingUrl));
       }
       if(page==='servicios'){
-        history.pushState({ocListing:true}, '', siteRootPath()+'servicios.html');
+        history.pushState({ocListing:true}, '', langHref(siteRootPath()+'servicios.html'));
       }
       if(LEGAL_URLS[page]){
-        history.pushState({ocListing:true}, '', siteRootPath()+LEGAL_URLS[page]);
+        history.pushState({ocListing:true}, '', langHref(siteRootPath()+LEGAL_URLS[page]));
       }
       if(page.indexOf('servicio-')===0){
         var servicioSlug = page.replace('servicio-','');
-        history.pushState({ocListing:true}, '', siteRootPath()+'servicios/'+servicioSlug+'.html');
+        history.pushState({ocListing:true}, '', langHref(siteRootPath()+'servicios/'+servicioSlug+'.html'));
       }
       return;
     }
@@ -1667,7 +1688,7 @@
       e.preventDefault();
       if(activeView.indexOf('servicio-')===0 && previousView==='servicios'){
         showPage('servicios');
-        history.pushState({ocListing:true}, '', siteRootPath()+'servicios.html');
+        history.pushState({ocListing:true}, '', langHref(siteRootPath()+'servicios.html'));
       } else {
         showHome();
       }
