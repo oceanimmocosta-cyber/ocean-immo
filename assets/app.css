@@ -178,8 +178,8 @@
     padding:8px 16px;border-radius:100px;margin-bottom:26px;backdrop-filter:blur(6px);
   }
   .hero-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--turquoise);box-shadow:0 0 0 4px rgba(3,155,165,.3)}
-  .hero h1{color:#fff;text-shadow:0 2px 18px rgba(10,20,32,.45);font-size:clamp(2.5rem,5.2vw,4.1rem);font-weight:700;margin-bottom:22px}
-  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero h1,.hero h2.pg-title{color:#fff;text-shadow:0 2px 18px rgba(10,20,32,.45);font-size:clamp(2.5rem,5.2vw,4.1rem);font-weight:700;margin-bottom:22px}
+  .hero h1 em,.hero h2.pg-title em{font-style:italic;color:var(--gold-soft)}
   .hero-sub{font-size:1.14rem;color:rgba(255,255,255,.95);text-shadow:0 1px 10px rgba(6,16,28,.55);margin-bottom:34px;max-width:460px;font-weight:300}
   .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap}
 
@@ -476,7 +476,7 @@
   .free-badge{display:inline-flex;align-items:center;gap:9px;background:var(--turquoise);color:#fff;font-weight:700;font-size:.92rem;padding:10px 20px;border-radius:100px;margin-top:20px}
   .free-badge svg{flex-shrink:0}
   .subpage-banner .eyebrow{color:var(--turquoise)}
-  .subpage-banner h1{color:#fff;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
+  .subpage-banner h1,.subpage-banner h2.pg-title{color:#fff;font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}
   .subpage-banner p{color:rgba(255,255,255,.85);max-width:580px;font-weight:300;font-size:1.05rem}
   .back-home{display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.8);font-weight:500;font-size:.9rem;margin-bottom:22px;cursor:pointer;background:none;border:none;font-family:var(--body);padding:0;transition:color .2s}
   .back-home:hover{color:#fff}
@@ -928,14 +928,14 @@
     .prop-grid.scrollable .prop{flex:0 0 82%;scroll-snap-align:center}
     .prop-scroll-hint{display:block;text-align:center;font-size:.82rem;color:var(--muted);margin-top:14px}
     /* Tipografía más contenida en móvil (los clamp() de arriba tenían un mínimo demasiado alto) */
-    .hero h1{font-size:1.9rem}
+    .hero h1,.hero h2.pg-title{font-size:1.9rem}
     .hero-copy p{font-size:.95rem}
     .sec-head h2{font-size:1.5rem}
     .sec-head p{font-size:.95rem}
     .val-copy h2{font-size:1.6rem}
     .about-copy h2{font-size:1.5rem}
     .news-copy h2{font-size:1.4rem}
-    .subpage-banner h1{font-size:1.6rem}
+    .subpage-banner h1,.subpage-banner h2.pg-title{font-size:1.6rem}
     .subpage-banner p{font-size:.92rem}
     .detail-title{font-size:1.4rem}
     .detail-price{font-size:1.3rem}
