@@ -34,9 +34,9 @@ const coincide = (p, z) => {
 const IDIOMAS = ['ca', 'en', 'fr'];            // español = carpeta zonas/ de la raíz
 const OG_LOCALE = { es: 'es_ES', ca: 'ca_ES', en: 'en_GB', fr: 'fr_FR' };
 const HOME_TITLE = {
-  ca: "Ocean Immo · La teva llar vora el mar a la Costa Brava | Immobiliària a Roses",
-  en: "Ocean Immo · Your home by the sea on the Costa Brava | Real estate agency in Roses",
-  fr: "Ocean Immo · Votre maison au bord de la mer sur la Costa Brava | Agence immobilière à Roses",
+  ca: "Immobiliària a Roses, Costa Brava · Ocean Immo",
+  en: "Real Estate Agency in Roses, Costa Brava · Ocean Immo",
+  fr: "Agence immobilière à Roses, Costa Brava · Ocean Immo",
 };
 const COMPRAR_TITLE = {
   ca: "Propietats en venda a Roses i la Costa Brava · Ocean Immo",

@@ -20,11 +20,11 @@ const OG_LOCALE = { es: 'es_ES', ca: 'ca_ES', en: 'en_GB', fr: 'fr_FR' };
 // Textos propios de cada idioma (título, descripción) para cada página.
 const TEXTOS = {
   home: {
-    ca: { title: "Ocean Immo · La teva llar vora el mar a la Costa Brava | Immobiliària a Roses",
+    ca: { title: "Immobiliària a Roses, Costa Brava · Ocean Immo",
           desc: "Ocean Immo, agència immobiliària a Roses (Costa Brava). Compravenda d'habitatges amb atenció en 4 idiomes. Més de 26 anys de coneixement local." },
-    en: { title: "Ocean Immo · Your home by the sea on the Costa Brava | Real estate agency in Roses",
+    en: { title: "Real Estate Agency in Roses, Costa Brava · Ocean Immo",
           desc: "Ocean Immo, real estate agency in Roses (Costa Brava). Homes for sale with service in 4 languages. Over 26 years of local knowledge." },
-    fr: { title: "Ocean Immo · Votre maison au bord de la mer sur la Costa Brava | Agence immobilière à Roses",
+    fr: { title: "Agence immobilière à Roses, Costa Brava · Ocean Immo",
           desc: "Ocean Immo, agence immobilière à Roses (Costa Brava). Vente de biens avec un service en 4 langues. Plus de 26 ans de connaissance locale." },
   },
   comprar: {

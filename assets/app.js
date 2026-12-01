@@ -614,7 +614,7 @@
     // En páginas generadas (comprar.html, propiedades/REF.html...) el <title> de la
     // pestaña viene sobrescrito para esa página en concreto; al volver a inicio hay
     // que restaurar el título real de la portada, si no se queda con el anterior.
-    document.title=window.__HOME_TITLE||'Ocean Immo · Tu hogar junto al mar en la Costa Brava | Inmobiliaria en Roses';
+    document.title=window.__HOME_TITLE||'Inmobiliaria en Roses, Costa Brava · Ocean Immo';
     if(typeof window.resetTrustStats==='function'){ window.resetTrustStats(); }
     if(scrollId){
       const el=document.getElementById(scrollId);
