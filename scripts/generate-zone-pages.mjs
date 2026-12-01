@@ -91,7 +91,9 @@ function main() {
 
   let indexHtml = fs.readFileSync(INDEX_FILE, 'utf8');
   indexHtml = indexHtml.replace(/<!--og-home-->[\s\S]*?<!--\/og-home-->\n?/, '');
-  const dict = leerDiccionario(indexHtml);
+  // El diccionario I18N vive ahora en assets/app.js (antes estaba dentro de index.html).
+  const fuenteDict = fs.existsSync('assets/app.js') ? fs.readFileSync('assets/app.js', 'utf8') : indexHtml;
+  const dict = leerDiccionario(fuenteDict);
   const tituloOriginal = indexHtml.match(/<title>[^<]*<\/title>/);
   const descOriginal = indexHtml.match(/<meta name="description" content="[^"]*">/);
   if (!tituloOriginal || !descOriginal) {
