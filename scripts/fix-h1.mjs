@@ -9,6 +9,8 @@
 //   - el <h1> de la página de inicio pasa a <h2>
 //
 // Se ejecuta AL FINAL, después de todos los generadores y del sitemap, desde la raíz del repo.
+// También ajusta los enlaces internos de /ca/, /en/ y /fr/ (ver fix-links.mjs).
+import './fix-links.mjs';
 import fs from 'fs';
 import path from 'path';
 

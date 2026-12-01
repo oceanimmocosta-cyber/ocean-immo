@@ -1178,7 +1178,7 @@
           '<div class="prop-zone">'+esc(zone)+'</div>' +
           '<div class="prop-ref">Ref. '+esc(ref)+'</div>' +
           '<div class="prop-specs">' + specsHtmlFor(m2,hab,banos,currentLang) + '</div>' +
-          '<a href="#" data-detalle class="btn btn-ghost">Ver detalles</a>' +
+          '<a href="'+esc(ref ? siteRootPath()+'propiedades/'+encodeURIComponent(ref)+'.html'+(currentLang && currentLang!=='es' ? '?lang='+currentLang : '') : '#')+'" data-detalle class="btn btn-ghost">Ver detalles</a>' +
         '</div>' +
       '</article>';
     }
