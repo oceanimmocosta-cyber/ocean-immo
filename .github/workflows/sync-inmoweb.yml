@@ -42,6 +42,9 @@ jobs:
           PROBAR_AVISO: ${{ inputs.probar_aviso }}
           REAVISAR: ${{ inputs.avisar_suscriptores_ahora }}
 
+
+      - name: Poner los títulos en minúsculas normales (SEO)
+        run: node scripts/normalizar-titulos.mjs
       - name: Generar páginas individuales por propiedad (SEO)
         run: node scripts/generate-property-pages.mjs
 
