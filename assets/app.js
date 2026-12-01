@@ -1128,7 +1128,7 @@
 
     function buildCard(p){
       var isVenta = (p.operacion||'').toLowerCase() === 'venta';
-      var photos = (p.fotos||[]).length ? p.fotos : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'];
+      var photos = (p.fotos||[]).length ? p.fotos : ['/assets/img/sin-foto.webp'];
       var galleryThumbs = photos.map(function(u){ return imgProxy(u, 700); });
       var galleryFull = photos.map(function(u){ return imgProxy(u, 1600); });
       var gallery = galleryThumbs.join('|');
@@ -1317,7 +1317,7 @@
       .then(function(r){ if(!r.ok) throw new Error('properties.json error ' + r.status); return r.json(); })
       .then(function(data){
         var records = (data && data.propiedades) || [];
-        if(!records.length) return; // keep example cards if the file is empty or missing
+        if(!records.length) return; // sin propiedades: las rejillas se quedan vacías
 
         var ventas = records.filter(function(p){ return (p.operacion||'').toLowerCase()==='venta'; });
         var alquileres = records.filter(function(p){ return (p.operacion||'').toLowerCase()==='alquiler'; });
@@ -1408,7 +1408,7 @@
         })();
       })
       .catch(function(err){
-        console.warn('No se pudo cargar properties.json, se muestran las propiedades de ejemplo.', err);
+        console.warn('No se pudo cargar properties.json.', err);
       });
   })();
   document.addEventListener('click', function(e){
