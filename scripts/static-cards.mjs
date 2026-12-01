@@ -45,7 +45,7 @@ function card(p) {
   if (reservado) ribbon = '<span class="corner-ribbon reserved"><span>Reservado</span></span>';
   const href = ref ? '/propiedades/' + encodeURIComponent(ref) + '.html' : '#';
   return `<article class="prop${vendido ? ' is-sold' : ''}${(vendido || reservado) ? ' has-ribbon' : ''}" data-vendido="${vendido}" data-reservado="${reservado}" data-poblacion="${esc(poblacion)}" data-tipo="${esc(p.tipo || '')}" data-title-es="${esc(title)}" data-m2="${esc(p.m2 || '')}" data-hab="${esc(p.habitaciones || '')}" data-banos="${esc(p.banos || '')}">` +
-    `<div class="prop-img" data-gallery="${esc(photos.join('|'))}" data-gallery-full="${esc(photos.join('|'))}">` +
+    `<div class="prop-img" data-gallery="${esc(photos[0])}" data-gallery-full="${esc(photos[0])}">` +
     `<img src="${esc(photos[0])}" alt="${esc(title)}" loading="lazy" decoding="async">${MINI_ARROWS}` +
     `<span class="prop-op ${opClass}">${isVenta ? 'Venta' : 'Alquiler'}</span>${modBadge}${ribbon}</div>` +
     `<div class="prop-body"><div class="prop-price">${esc(fmtPrice(p.precio))}${priceSuffix}</div>` +

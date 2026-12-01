@@ -595,7 +595,7 @@
   // Las páginas por idioma (/en/, /fr/, /ca/) traen sus propios títulos ya traducidos.
   if(window.__PAGE_TITLES){ for(var _k in window.__PAGE_TITLES) PAGE_TITLES[_k]=window.__PAGE_TITLES[_k]; }
   function showPage(name){
-    homeEl.style.display='none';
+    if(homeEl) homeEl.style.display='none';
     subpages.forEach(s=>s.style.display='none');
     const p=document.getElementById('page-'+name);
     if(p) p.style.display='block';
@@ -606,9 +606,14 @@
     if(PAGE_TITLES[name]) document.title=PAGE_TITLES[name];
     if(name!=='detalle' && name!=='comprar' && name!=='servicios' && name!=='zona' && !LEGAL_URLS[name] && name.indexOf('servicio-')!==0) resetPropertyUrlIfNeeded();
   }
+  // Cada URL lleva solo su propio contenido. Si la vista pedida no está en esta página,
+  // se deja que el navegador siga el enlace real (o se navega por código).
+  function viewPresent(name){ return name==='home' ? !!homeEl : !!document.getElementById('page-'+name); }
+  function homeUrl(){ var m=location.pathname.match(/^\/(en|fr|ca)\//); return '/'+(m?m[1]+'/':''); }
   function showHome(scrollId){
+    if(!homeEl){ location.href=homeUrl()+(scrollId?'#'+scrollId:''); return; }
     subpages.forEach(s=>s.style.display='none');
-    homeEl.style.display='';
+    if(homeEl) homeEl.style.display='';
     activeView='home';
     header.classList.remove('header-hidden');
     // En páginas generadas (comprar.html, propiedades/REF.html...) el <title> de la
@@ -1432,6 +1437,13 @@
   }, true);
 
   window.addEventListener('popstate', function(){
+    var pn=location.pathname, need=null, mm0;
+    if(/\/servicios\.html$/.test(pn)) need='servicios';
+    else if((mm0=pn.match(/\/servicios\/([^/]+)\.html$/))) need='servicio-'+mm0[1];
+    else if((mm0=pn.match(/\/(aviso-legal|privacidad|cookies)\.html$/))) need=mm0[1]==='aviso-legal'?'legal':mm0[1];
+    else if(/\/propiedades\/[^/]+\.html$/.test(pn)) need='detalle';
+    else if(/^\/((en|fr|ca)\/)?(index\.html)?$/.test(pn)) need='home';
+    if(need && !viewPresent(need)){ location.reload(); return; }
     syncingFromPopstate = true;
     var m = location.pathname.match(/\/propiedades\/([^/]+)\.html$/);
     if(m && window.__propertyData){
@@ -1502,6 +1514,10 @@
     const propTrigger=e.target.closest('[data-detalle],.prop-img,.prop-title');
     if(propTrigger){
       const card=propTrigger.closest('.prop');
+      if(card && !document.getElementById('page-detalle')){
+        var purl0=propertyUrlFor(card);
+        if(purl0){ e.preventDefault(); location.href=purl0; return; }
+      }
       if(card){
         e.preventDefault(); previousView=activeView; openProperty(card);
         var purl=propertyUrlFor(card);
@@ -1588,6 +1604,7 @@
       return;
     }
     const page=t.getAttribute('data-page');
+    if(page && !viewPresent(page)) return;
     if(page){
       e.preventDefault();
       previousView=activeView;
@@ -1634,6 +1651,7 @@
       }
       return;
     }
+    if(t.hasAttribute('data-home') && !homeEl) return;
     if(t.hasAttribute('data-home')){
       e.preventDefault();
       if(activeView.indexOf('servicio-')===0 && previousView==='servicios'){
