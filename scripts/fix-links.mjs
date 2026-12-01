@@ -30,7 +30,7 @@ function adaptar(html, lang) {
     tag.replace(/\bhref="([^"]*)"/, (m, url) => {
       if (url === '/') return `href="/${lang}/"`;
       if (url === '/comprar.html') return `href="/${lang}/comprar.html"`;
-      if (/^\/(comprar\/|servicios|propiedades\/)/.test(url) && !/[?#]/.test(url)) return `href="${url}?lang=${lang}"`;
+      if (/^\/(comprar\/|servicios|propiedades\/|aviso-legal|privacidad|cookies)/.test(url) && !/[?#]/.test(url)) return `href="${url}?lang=${lang}"`;
       return m;
     })
   );

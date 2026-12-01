@@ -15,7 +15,7 @@ import fs from 'fs';
 import path from 'path';
 
 const CARPETAS = ['propiedades', 'comprar', 'servicios', 'zonas', 'en', 'fr', 'ca'];
-const SUELTOS = ['comprar.html', 'servicios.html'];
+const SUELTOS = ['comprar.html', 'servicios.html', 'aviso-legal.html', 'privacidad.html', 'cookies.html'];
 
 function htmls(dir) {
   if (!fs.existsSync(dir)) return [];

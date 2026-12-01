@@ -136,6 +136,31 @@ function main() {
     fs.writeFileSync('servicios.html', pagina);
   }
 
+  // Páginas legales con URL propia (/aviso-legal.html, /privacidad.html, /cookies.html), junto a index.html.
+  const LEGALES = [
+    { archivo: 'aviso-legal.html', pagina: 'legal', titulo: 'Aviso legal', descripcion: 'Aviso legal de Ocean Immo, agencia inmobiliaria en Roses (Costa Brava): datos del titular, condiciones de uso y propiedad intelectual.' },
+    { archivo: 'privacidad.html', pagina: 'privacidad', titulo: 'Política de privacidad', descripcion: 'Política de privacidad de Ocean Immo: qué datos personales tratamos, para qué y cómo puedes ejercer tus derechos.' },
+    { archivo: 'cookies.html', pagina: 'cookies', titulo: 'Política de cookies', descripcion: 'Política de cookies de Ocean Immo: qué cookies utiliza la web y cómo configurarlas o rechazarlas.' },
+  ];
+  for (const l of LEGALES) {
+    let pagina = indexHtml;
+    pagina = pagina.replace(tituloOriginalMatch[0], `<title>${esc(l.titulo)} · Ocean Immo</title>`);
+    pagina = pagina.replace(descOriginalMatch[0], `<meta name="description" content="${esc(l.descripcion)}">`);
+    pagina = pagina.replace(`<meta name="description" content="${esc(l.descripcion)}">`, `<meta name="description" content="${esc(l.descripcion)}">\n${ogTags(l.titulo, l.descripcion, '/' + l.archivo)}`);
+    pagina = pagina.replace(
+      '</head>',
+      `<script>window.__OPEN_PAGE=${JSON.stringify(l.pagina)};</script>\n` +
+      `<style id="oc-preload">#home{display:none}#page-${l.pagina}{display:block}</style>\n</head>`
+    );
+    const bc = breadcrumbLd([
+      { name: 'Inicio', url: `${SITE_URL}/` },
+      { name: l.titulo },
+    ]);
+    pagina = pagina.replace('</head>', `${bc}\n</head>`);
+    fs.writeFileSync(l.archivo, pagina);
+  }
+  console.log(`Generadas ${LEGALES.length} páginas legales en la raíz`);
+
   // Página /comprar.html (sin filtro de tipo), al mismo nivel que index.html.
   {
     const titulo = 'Propiedades en venta en Roses y Costa Brava';

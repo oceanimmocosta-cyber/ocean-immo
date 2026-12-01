@@ -560,14 +560,14 @@
   var SLUG_TIPOS = {};
   Object.keys(TIPO_SLUGS).forEach(function(k){ SLUG_TIPOS[TIPO_SLUGS[k]] = k; });
   function siteRootPath(){
-    var m = location.pathname.match(/^(.*\/)(propiedades\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/)/);
+    var m = location.pathname.match(/^(.*\/)(propiedades\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/|aviso-legal\.html|privacidad\.html|cookies\.html)/);
     var r = m ? m[1] : location.pathname.replace(/index\.html$/, '');
     // Las propiedades, tipos y servicios no tienen versión por idioma: se enlazan siempre desde la raíz.
     return r.replace(/(^|\/)(?:en|fr|ca)\/$/, '$1');
   }
   function resetPropertyUrlIfNeeded(){
     if(syncingFromPopstate) return;
-    var m = location.pathname.match(/^(.*\/)(propiedades\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/)/);
+    var m = location.pathname.match(/^(.*\/)(propiedades\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/|aviso-legal\.html|privacidad\.html|cookies\.html)/);
     if(m){
       history.pushState(null, '', m[1] || '/');
     }
@@ -585,8 +585,13 @@
     'servicio-cedula-habitabilidad':'Cédula de habitabilidad en Roses y Costa Brava · Ocean Immo',
     'servicio-valoracion-gratuita':'Valoración gratuita de tu vivienda en Roses y Costa Brava · Ocean Immo',
     'servicio-seguros-hogar':'Seguros en Roses y Costa Brava: hogar, vida, coche y más · Ocean Immo',
-    'servicio-hipotecas':'Hipotecas en Roses y Costa Brava | Hipoteca joven al 100% · Ocean Immo'
+    'servicio-hipotecas':'Hipotecas en Roses y Costa Brava | Hipoteca joven al 100% · Ocean Immo',
+    'legal':'Aviso legal · Ocean Immo',
+    'privacidad':'Política de privacidad · Ocean Immo',
+    'cookies':'Política de cookies · Ocean Immo'
   };
+  // Páginas legales: página interna -> dirección propia
+  var LEGAL_URLS={'legal':'aviso-legal.html','privacidad':'privacidad.html','cookies':'cookies.html'};
   // Las páginas por idioma (/en/, /fr/, /ca/) traen sus propios títulos ya traducidos.
   if(window.__PAGE_TITLES){ for(var _k in window.__PAGE_TITLES) PAGE_TITLES[_k]=window.__PAGE_TITLES[_k]; }
   function showPage(name){
@@ -599,7 +604,7 @@
     window.scrollTo({top:0,left:0,behavior:'instant'});
     closeMenu();
     if(PAGE_TITLES[name]) document.title=PAGE_TITLES[name];
-    if(name!=='detalle' && name!=='comprar' && name!=='servicios' && name!=='zona' && name.indexOf('servicio-')!==0) resetPropertyUrlIfNeeded();
+    if(name!=='detalle' && name!=='comprar' && name!=='servicios' && name!=='zona' && !LEGAL_URLS[name] && name.indexOf('servicio-')!==0) resetPropertyUrlIfNeeded();
   }
   function showHome(scrollId){
     subpages.forEach(s=>s.style.display='none');
@@ -1469,6 +1474,12 @@
       syncingFromPopstate = false;
       return;
     }
+    var ml = location.pathname.match(/\/(aviso-legal|privacidad|cookies)\.html$/);
+    if(ml){
+      showPage(ml[1]==='aviso-legal' ? 'legal' : ml[1]);
+      syncingFromPopstate = false;
+      return;
+    }
     var ms = location.pathname.match(/\/servicios\/([^/]+)\.html$/);
     if(ms){
       showPage('servicio-'+ms[1]);
@@ -1613,6 +1624,9 @@
       }
       if(page==='servicios'){
         history.pushState({ocListing:true}, '', siteRootPath()+'servicios.html');
+      }
+      if(LEGAL_URLS[page]){
+        history.pushState({ocListing:true}, '', siteRootPath()+LEGAL_URLS[page]);
       }
       if(page.indexOf('servicio-')===0){
         var servicioSlug = page.replace('servicio-','');
