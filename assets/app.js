@@ -610,6 +610,17 @@
   // se deja que el navegador siga el enlace real (o se navega por código).
   function viewPresent(name){ return name==='home' ? !!homeEl : !!document.getElementById('page-'+name); }
   function homeUrl(){ var m=location.pathname.match(/^\/(en|fr|ca)\//); return '/'+(m?m[1]+'/':''); }
+  // URL real de una vista (para botones que no son enlaces cuando la vista no está en esta página)
+  function pageUrl(name){
+    var m=location.pathname.match(/^\/(en|fr|ca)\//), pre='/'+(m?m[1]+'/':'');
+    if(name==='comprar') return pre+'comprar.html';
+    if(name==='servicios') return '/servicios.html';
+    if(name.indexOf('servicio-')===0) return '/servicios/'+name.slice(9)+'.html';
+    if(name==='legal') return '/aviso-legal.html';
+    if(name==='privacidad'||name==='cookies') return '/'+name+'.html';
+    return null;
+  }
+  function esEnlace(t){ return t.tagName==='A' && t.getAttribute('href') && t.getAttribute('href').charAt(0)!=='#'; }
   function showHome(scrollId){
     if(!homeEl){ location.href=homeUrl()+(scrollId?'#'+scrollId:''); return; }
     subpages.forEach(s=>s.style.display='none');
@@ -1604,7 +1615,7 @@
       return;
     }
     const page=t.getAttribute('data-page');
-    if(page && !viewPresent(page)) return;
+    if(page && !viewPresent(page)){ if(!esEnlace(t)){ var pu=pageUrl(page); if(pu){ e.preventDefault(); location.href=pu; } } return; }
     if(page){
       e.preventDefault();
       previousView=activeView;
@@ -1651,7 +1662,7 @@
       }
       return;
     }
-    if(t.hasAttribute('data-home') && !homeEl) return;
+    if(t.hasAttribute('data-home') && !homeEl){ if(!esEnlace(t)){ e.preventDefault(); location.href=homeUrl(); } return; }
     if(t.hasAttribute('data-home')){
       e.preventDefault();
       if(activeView.indexOf('servicio-')===0 && previousView==='servicios'){
