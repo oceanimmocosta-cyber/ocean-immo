@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Partir de la plantilla completa de la portada
+        run: cp index.src.html index.html
+
       - name: Instalar dependencias
         run: npm install fast-xml-parser@4.5.3
 
@@ -59,6 +62,9 @@ jobs:
 
       - name: Escribir las propiedades reales en el HTML (SEO)
         run: node scripts/static-cards.mjs
+
+      - name: Cada página solo con su contenido (SEO)
+        run: node scripts/aislar-contenido.mjs
 
       - name: Guardar cambios en el repositorio
         run: |
