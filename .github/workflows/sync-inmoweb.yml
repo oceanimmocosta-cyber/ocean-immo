@@ -54,6 +54,9 @@ jobs:
       - name: Generar sitemap
         run: node scripts/generate-sitemap.mjs
 
+      - name: Ajustar un solo H1 por página (SEO)
+        run: node scripts/fix-h1.mjs
+
       - name: Guardar cambios en el repositorio
         run: |
           git config user.name "github-actions[bot]"
