@@ -105,7 +105,7 @@ function main() {
     let pagina = indexHtml;
 
     // 1) Título y descripción propios de la propiedad.
-    pagina = pagina.replace(tituloOriginalMatch[0], `<title>${titulo} · ${precio} · Ocean Immo</title>`);
+    pagina = pagina.replace(tituloOriginalMatch[0], `<title>${titulo}${precio ? ' · ' + precio : ''} · Ocean Immo</title>`);
     pagina = pagina.replace(
       descOriginalMatch[0],
       `<meta name="description" content="${descripcionCorta}">`
@@ -116,7 +116,7 @@ function main() {
     const ogTags = [
       `<link rel="canonical" href="${url}">`,
       `<meta property="og:type" content="website">`,
-      `<meta property="og:title" content="${titulo} · ${precio}">`,
+      `<meta property="og:title" content="${titulo}${precio ? ' · ' + precio : ''}">`,
       `<meta property="og:description" content="${descripcionCorta}">`,
       `<meta property="og:image" content="${esc(foto || SITE_URL + '/og-image.jpg')}">`,
       `<meta property="og:url" content="${url}">`,
