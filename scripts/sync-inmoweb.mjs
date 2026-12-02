@@ -132,6 +132,12 @@ async function main() {
       tipo,
       precio: textOf(p.precio),
       m2: primeraSuperficieValida(p.superficies?.construida, p.superficies?.habitable, p.superficies?.parcela),
+      // Metros de parcela, solo cuando son distintos de la superficie principal (en casas y chalets).
+      m2Parcela: (() => {
+        const parc = primeraSuperficieValida(p.superficies?.parcela);
+        const base = primeraSuperficieValida(p.superficies?.construida, p.superficies?.habitable, p.superficies?.parcela);
+        return parc && Number(parc) !== Number(base) ? Number(parc) : null;
+      })(),
       habitaciones: p.dormitorios ?? null,
       banos: banosNum || null,
       fotos: imgs,

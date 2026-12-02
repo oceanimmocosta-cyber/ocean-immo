@@ -135,6 +135,26 @@ function textosSeo(p) {
   return { title, desc, h1, alt };
 }
 
+
+// "Datos principales" (texto visible) y descripción de la ficha, en castellano.
+// El JS de la web los vuelve a pintar igual al cargar; aquí se escriben para que se vean sin ejecutar nada.
+const fmtMiles = (n) => String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+function datosPrincipales(p) {
+  const suelo = /solar|finca|garaje|parking|terreno/i.test(p.tipo || '');
+  const m2 = Number(p.m2) || 0, parc = Number(p.m2Parcela) || 0, hab = Number(p.habitaciones) || 0, ban = Number(p.banos) || 0;
+  const anio = String(p.anioConstruccion || '').trim();
+  const cl = String(p.certConsumoLetra || '').toUpperCase(), el = String(p.certEmisionesLetra || '').toUpperCase();
+  const ok = (x) => /^[A-G]$/.test(x);
+  const f = [];
+  if (m2 > 0) f.push([suelo ? 'Superficie' : 'Superficie construida', fmtMiles(m2) + ' m²']);
+  if (parc > 0) f.push(['Parcela', fmtMiles(parc) + ' m²']);
+  if (hab > 0) f.push(['Habitaciones', String(hab)]);
+  if (ban > 0) f.push(['Baños', String(ban)]);
+  if (/^\d{4}$/.test(anio)) f.push(['Año de construcción', anio]);
+  if (ok(cl) || ok(el)) f.push(['Certificado energético', (ok(cl) ? 'Consumo ' + cl : '') + (ok(cl) && ok(el) ? ' · ' : '') + (ok(el) ? 'Emisiones ' + el : '')]);
+  return f;
+}
+
 function jsonLd(obj) {
   return `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 }
@@ -231,14 +251,17 @@ function main() {
         addressCountry: 'ES',
       },
       floorSize: m2Num ? { '@type': 'QuantitativeValue', value: m2Num, unitCode: 'MTK' } : undefined,
-      numberOfRooms: p.habitaciones ? Number(p.habitaciones) || undefined : undefined,
+      lotSize: p.m2Parcela ? { '@type': 'QuantitativeValue', value: Number(p.m2Parcela), unitCode: 'MTK' } : undefined,
+      numberOfBedrooms: p.habitaciones ? Number(p.habitaciones) || undefined : undefined,
       numberOfBathroomsTotal: p.banos ? Number(p.banos) || undefined : undefined,
+      yearBuilt: /^\d{4}$/.test(String(p.anioConstruccion || '')) ? Number(p.anioConstruccion) : undefined,
       offers: {
         '@type': 'Offer',
         price: precioNum || undefined,
         priceCurrency: 'EUR',
         availability: vendido ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
         url,
+        seller: { '@type': 'RealEstateAgent', name: 'Ocean Immo', url: SITE_URL + '/' },
       },
     });
 
@@ -278,6 +301,18 @@ function main() {
     //      para que Google los vea sin ejecutar nada. El JS los vuelve a poner igual al cargar.
     pagina = pagina.replace(/(<h[12] class="detail-title pg-title" id="d-title">)(<\/h[12]>)/, `$1${esc(seo.h1)}$2`);
     pagina = pagina.replace('<img id="d-img" src="" alt="">', `<img id="d-img" src="" alt="${esc(seo.h1 + ((p.fotos || []).length > 1 ? ' – foto 1 de ' + p.fotos.length : ''))}">`);
+
+    // 3.6) Datos principales y descripción escritos en el HTML.
+    const filas = datosPrincipales(p);
+    if (filas.length) {
+      pagina = pagina.replace('<h2 class="detail-h2" id="d-facts-h2" style="display:none">', '<h2 class="detail-h2" id="d-facts-h2">');
+      pagina = pagina.replace('<dl class="detail-facts" id="d-facts"></dl>',
+        `<dl class="detail-facts" id="d-facts">${filas.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`);
+    }
+    const parrafos = descripcionLimpia.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+    if (parrafos.length) {
+      pagina = pagina.replace('<div class="detail-desc" id="d-desc"></div>', `<div class="detail-desc" id="d-desc">${parrafos.map((x) => `<p>${esc(x)}</p>`).join('')}</div>`);
+    }
 
     // 4) Esta página vive en una subcarpeta (propiedades/), un nivel más adentro
     //    que index.html en la raíz. Las rutas relativas del propio index.html

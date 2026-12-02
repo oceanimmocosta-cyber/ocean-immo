@@ -748,6 +748,37 @@
     });
   })();
 
+  // ---- "Datos principales" de la ficha: texto visible con superficie, parcela, habitaciones, baños, año y certificado.
+  // (El mismo bloque lo escribe ya en el HTML scripts/generate-property-pages.mjs, en castellano.)
+  var FACTS_L={
+    es:{h:'Datos principales',area:'Superficie construida',surf:'Superficie',parcela:'Parcela',hab:'Habitaciones',banos:'Baños',year:'Año de construcción',cert:'Certificado energético',cons:'Consumo',emi:'Emisiones'},
+    ca:{h:'Dades principals',area:'Superfície construïda',surf:'Superfície',parcela:'Parcel·la',hab:'Habitacions',banos:'Banys',year:'Any de construcció',cert:'Certificat energètic',cons:'Consum',emi:'Emissions'},
+    fr:{h:'Informations principales',area:'Surface construite',surf:'Surface',parcela:'Terrain',hab:'Chambres',banos:'Salles de bain',year:'Année de construction',cert:'Certificat énergétique',cons:'Consommation',emi:'Émissions'},
+    en:{h:'Key facts',area:'Built area',surf:'Area',parcela:'Plot',hab:'Bedrooms',banos:'Bathrooms',year:'Year built',cert:'Energy certificate',cons:'Consumption',emi:'Emissions'}
+  };
+  function fmtMiles(n){ return String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  function fillFacts(card){
+    var dl=document.getElementById('d-facts'), h2=document.getElementById('d-facts-h2');
+    if(!dl||!h2) return;
+    var L=FACTS_L[currentLang]||FACTS_L.es;
+    var tipo=(card.getAttribute('data-tipo')||'').trim().toLowerCase();
+    var esSuelo = /solar|finca|garaje|parking|terreno/.test(tipo);
+    var m2=Number(card.getAttribute('data-m2')||0), parc=Number(card.getAttribute('data-parcela')||0);
+    var hab=Number(card.getAttribute('data-hab')||0), ban=Number(card.getAttribute('data-banos')||0);
+    var year=(card.getAttribute('data-year')||'').trim();
+    var cl=(card.getAttribute('data-e-consl')||'').toUpperCase(), el=(card.getAttribute('data-e-emil')||'').toUpperCase();
+    var re=/^[A-G]$/;
+    var rows=[];
+    if(m2>0) rows.push([esSuelo?L.surf:L.area, fmtMiles(m2)+' m²']);
+    if(parc>0) rows.push([L.parcela, fmtMiles(parc)+' m²']);
+    if(hab>0) rows.push([L.hab, String(hab)]);
+    if(ban>0) rows.push([L.banos, String(ban)]);
+    if(/^\d{4}$/.test(year)) rows.push([L.year, year]);
+    if(re.test(cl)||re.test(el)) rows.push([L.cert, (re.test(cl)?L.cons+' '+cl:'')+(re.test(cl)&&re.test(el)?' · ':'')+(re.test(el)?L.emi+' '+el:'')]);
+    dl.innerHTML=rows.map(function(r){return '<div><dt>'+escHtml(r[0])+'</dt><dd>'+escHtml(r[1])+'</dd></div>';}).join('');
+    h2.textContent=L.h;
+    h2.style.display=rows.length?'':'none';
+  }
   function fillEnergyCert(card){
     var wrap=document.getElementById('d-energy-wrap'), grid=document.getElementById('d-energy');
     if(!wrap||!grid) return;
@@ -802,6 +833,7 @@
     document.getElementById('d-title').textContent=title;
     document.getElementById('d-price').innerHTML=priceHtml;
     document.getElementById('d-specs').innerHTML=specsHtml;
+    fillFacts(card);
     var badges=document.getElementById('d-badges'); badges.innerHTML='';
     ops.forEach(function(o){ var s=document.createElement('span'); s.className=o.className; s.textContent=o.textContent; badges.appendChild(s); });
     var isVenta = ops.length && /(^|\s)venta(\s|$)/.test(ops[0].className);
@@ -1248,7 +1280,7 @@
       var tipoVal = p.tipo || '';
 
       return '' +
-      '<article class="prop'+(vendido?' is-sold':'')+((vendido||reservado)?' has-ribbon':'')+'" data-vendido="'+(vendido?'true':'false')+'" data-reservado="'+(reservado?'true':'false')+'" data-poblacion="'+esc(poblacion)+'" data-tipo="'+esc(tipoVal)+'" data-year="'+esc(year)+'" data-feats="'+esc(featsAttr)+'" data-title-es="'+esc(title)+'" data-title-ca="'+esc(titleCa)+'" data-title-fr="'+esc(titleFr)+'" data-title-en="'+esc(titleEn)+'" data-desc="'+esc(descVal)+'" data-desc-ca="'+esc(descCaVal)+'" data-desc-fr="'+esc(descFrVal)+'" data-desc-en="'+esc(descEnVal)+'" data-m2="'+esc(m2||'')+'" data-hab="'+esc(hab||'')+'" data-banos="'+esc(banos||'')+'" data-e-consl="'+esc(eConsL)+'" data-e-consv="'+esc(eConsV)+'" data-e-emil="'+esc(eEmiL)+'" data-e-emiv="'+esc(eEmiV)+'">' +
+      '<article class="prop'+(vendido?' is-sold':'')+((vendido||reservado)?' has-ribbon':'')+'" data-vendido="'+(vendido?'true':'false')+'" data-reservado="'+(reservado?'true':'false')+'" data-poblacion="'+esc(poblacion)+'" data-tipo="'+esc(tipoVal)+'" data-year="'+esc(year)+'" data-feats="'+esc(featsAttr)+'" data-title-es="'+esc(title)+'" data-title-ca="'+esc(titleCa)+'" data-title-fr="'+esc(titleFr)+'" data-title-en="'+esc(titleEn)+'" data-desc="'+esc(descVal)+'" data-desc-ca="'+esc(descCaVal)+'" data-desc-fr="'+esc(descFrVal)+'" data-desc-en="'+esc(descEnVal)+'" data-m2="'+esc(m2||'')+'" data-hab="'+esc(hab||'')+'" data-banos="'+esc(banos||'')+'" data-parcela="'+esc(p.m2Parcela||'')+'" data-e-consl="'+esc(eConsL)+'" data-e-consv="'+esc(eConsV)+'" data-e-emil="'+esc(eEmiL)+'" data-e-emiv="'+esc(eEmiV)+'">' +
         '<div class="prop-img" data-gallery="'+esc(gallery)+'" data-gallery-full="'+esc(galleryFullAttr)+'">' +
           '<img src="'+esc(galleryThumbs[0])+'" alt="'+esc(titleShown)+'" loading="lazy" decoding="async">' +
           MINI_ARROWS +

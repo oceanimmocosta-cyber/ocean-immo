@@ -616,6 +616,11 @@
   .detail-specs .spec{font-size:.98rem}
   .detail-specs .spec svg{width:20px;height:20px}
   .detail-h2{font-size:1.4rem;margin:32px 0 14px}
+  .detail-facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:0 0 6px}
+  .detail-facts>div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+  .detail-facts dt{color:var(--muted)}
+  .detail-facts dd{margin:0;font-weight:600;text-align:right}
+  @media (max-width:640px){.detail-facts{grid-template-columns:1fr}}
   .detail-desc p{color:var(--muted);margin-bottom:14px;font-size:1.02rem}
   .detail-features{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
   .detail-features li{display:flex;align-items:flex-start;gap:10px;font-size:.96rem;color:var(--ink)}
