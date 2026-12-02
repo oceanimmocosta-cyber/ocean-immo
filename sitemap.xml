@@ -461,6 +461,76 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.oceanimmocosta.com/ca/servicios.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/ca/servicios/cedula-habitabilidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/ca/servicios/certificado-energetico.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/ca/servicios/hipotecas.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/ca/servicios/nie.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/ca/servicios/seguros-hogar.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/ca/servicios/valoracion-gratuita.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.oceanimmocosta.com/ca/zonas/empuriabrava.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/zonas/empuriabrava.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/zonas/empuriabrava.html"/>
@@ -1001,6 +1071,76 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.oceanimmocosta.com/en/servicios.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/en/servicios/cedula-habitabilidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/en/servicios/certificado-energetico.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/en/servicios/hipotecas.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/en/servicios/nie.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/en/servicios/seguros-hogar.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/en/servicios/valoracion-gratuita.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.oceanimmocosta.com/en/zonas/empuriabrava.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/zonas/empuriabrava.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/zonas/empuriabrava.html"/>
@@ -1491,6 +1631,76 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.oceanimmocosta.com/fr/servicios.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/servicios/cedula-habitabilidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/servicios/certificado-energetico.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/servicios/hipotecas.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/servicios/nie.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/servicios/seguros-hogar.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/servicios/valoracion-gratuita.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.oceanimmocosta.com/fr/zonas/empuriabrava.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/zonas/empuriabrava.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/zonas/empuriabrava.html"/>
@@ -1972,36 +2182,71 @@
   </url>
   <url>
     <loc>https://www.oceanimmocosta.com/servicios.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios.html"/>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/cedula-habitabilidad.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/cedula-habitabilidad.html"/>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.oceanimmocosta.com/servicios/certificado-energetico.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/certificado-energetico.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/certificado-energetico.html"/>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.oceanimmocosta.com/servicios/hipotecas.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/hipotecas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/hipotecas.html"/>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.oceanimmocosta.com/servicios/nie.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/nie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/nie.html"/>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.oceanimmocosta.com/servicios/seguros-hogar.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/seguros-hogar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/seguros-hogar.html"/>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/servicios/valoracion-gratuita.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/servicios/valoracion-gratuita.html"/>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
