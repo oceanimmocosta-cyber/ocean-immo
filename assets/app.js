@@ -664,7 +664,7 @@
 
   // Fill the detail page from a card (used on open and on language change)
   // ===== Property photo gallery (carousel) =====
-  var galImages=[], galIndex=0;
+  var galImages=[], galIndex=0, galAlt='';
   // Precarga de las fotos vecinas: mientras miras una, el navegador ya descarga las dos
   // siguientes y la anterior, para que al pasar de foto aparezcan al instante.
   var galPrecargadas = {};
@@ -687,6 +687,7 @@
   function renderGallery(){
     var img=document.getElementById('d-img');
     if(img && galImages.length) img.src=galImages[galIndex];
+    if(img && galAlt) img.alt = galAlt + (galImages.length>1 ? ' – foto '+(galIndex+1)+' de '+galImages.length : '');
     precargarVecinas();
     var dotsWrap=document.getElementById('d-gal-dots');
     if(dotsWrap){
@@ -705,6 +706,7 @@
   function initGallery(images, altBase){
     galImages = (images && images.length) ? images : [''];
     galIndex = 0;
+    galAlt = altBase || '';
     renderGallery();
   }
   (function(){
@@ -796,7 +798,6 @@
     var galAttr = imgWrap ? (imgWrap.getAttribute('data-gallery-full') || imgWrap.getAttribute('data-gallery')) : null;
     var gallery = galAttr ? galAttr.split('|') : (imgEl ? [imgEl.getAttribute('src')] : []);
     initGallery(gallery, title);
-    document.getElementById('d-img').alt=title;
     document.getElementById('d-zone').textContent=zone;
     document.getElementById('d-title').textContent=title;
     document.getElementById('d-price').innerHTML=priceHtml;
@@ -1088,7 +1089,9 @@
     lastCard=card; fillFromCard(card); resetVisitToggle(); showPage('detalle');
     var t=(document.getElementById('d-title')||{}).textContent||'';
     var pr=(document.getElementById('d-price')||{}).textContent||'';
-    if(t) document.title=(pr ? t+' · '+pr+' · Ocean Immo' : t+' · Ocean Immo');
+    var refCard=((card.querySelector('.prop-ref')||{}).textContent||'').replace(/^Ref\.\s*/i,'').trim();
+    if(window.__OPEN_PROPERTY_TITLE && refCard===String(window.__OPEN_PROPERTY_REF||'')) document.title=window.__OPEN_PROPERTY_TITLE;
+    else if(t) document.title=(pr ? t+' · '+pr+' · Ocean Immo' : t+' · Ocean Immo');
   }
   function propertyUrlFor(card){
     var refTxt=((card.querySelector('.prop-ref')||{}).textContent||'').trim();

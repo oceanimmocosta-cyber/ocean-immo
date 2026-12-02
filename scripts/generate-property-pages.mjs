@@ -25,10 +25,12 @@ function limpiarTexto(s) {
   return String(s).replace(/&#13;/g, '\n').replace(/\[iw\]/gi, '').trim();
 }
 
+function fmtNum(n) { return String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
 function fmtPrecio(n) {
   const num = typeof n === 'string' ? parseFloat(n.replace(/[^\d.,-]/g, '').replace(',', '.')) : n;
   if (isNaN(num)) return String(n ?? '');
-  return Math.round(num).toLocaleString('es-ES') + ' €';
+  return fmtNum(Math.round(num)) + ' €';
 }
 
 function slugRef(ref) {
@@ -53,6 +55,84 @@ function tipoBreadcrumb(pTipo) {
 function precioNumerico(n) {
   const num = typeof n === 'string' ? parseFloat(n.replace(/[^\d.,-]/g, '').replace(',', '.')) : n;
   return isNaN(num) ? null : Math.round(num);
+}
+
+
+// ---------- Textos SEO de la ficha (plan SEO, Fase 2) ----------
+const TIPO_NOMBRE = {
+  'piso': 'Piso', 'ático': 'Ático', 'atico': 'Ático', 'dúplex': 'Dúplex', 'duplex': 'Dúplex',
+  'estudio': 'Estudio', 'casa / chalet': 'Casa', 'casa adosada': 'Casa adosada',
+  'solar urbano': 'Terreno edificable', 'finca rústica': 'Terreno rústico', 'finca rustica': 'Terreno rústico',
+  'garaje / parking': 'Plaza de parking', 'local comercial': 'Local comercial',
+};
+function nombreTipo(t) {
+  const k = String(t || '').trim().toLowerCase();
+  return TIPO_NOMBRE[k] || (k ? k.charAt(0).toUpperCase() + k.slice(1) : 'Propiedad');
+}
+// Barrios conocidos de Roses (Inmoweb los escribe de varias formas)
+const BARRIOS = { 'santa margarita': 'Santa Margarida', 'santa margarida': 'Santa Margarida', 'mas mates': 'Mas Matas', 'mas matas': 'Mas Matas', 'puig rom': 'Puig Rom', 'mas oliva': 'Mas Oliva' };
+const POBLACIONES = { 'palau-saverdera': 'Palau-saverdera', 'sant marti de llémena': 'Sant Martí de Llémena', 'sant martí de llémana': 'Sant Martí de Llémena', 'pedret i marzà': 'Pedret i Marzà' };
+function limpiaLugar(s) { return String(s || '').trim(); }
+function lugares(p) {
+  const pob0 = limpiaLugar(p.poblacion);
+  let pob = POBLACIONES[pob0.toLowerCase()] || pob0 || 'Roses';
+  const z0 = limpiaLugar(p.zona);
+  let barrio = BARRIOS[z0.toLowerCase()] || '';
+  if (BARRIOS[pob.toLowerCase()]) { barrio = barrio || BARRIOS[pob.toLowerCase()]; pob = 'Roses'; }
+  return { pob, barrio };
+}
+function comarca(pob) { return /llémena/i.test(pob) ? 'Gironès' : 'Alt Empordà'; }
+function esTerreno(t) { return /solar|finca|rústica|rustica|terreno/i.test(t || ''); }
+function esGaraje(t) { return /garaje|parking/i.test(t || ''); }
+
+// Corta en el último espacio antes del límite (nunca a media palabra)
+function cortar(texto, max) {
+  if (texto.length <= max) return texto;
+  const t = texto.slice(0, max + 1);
+  const i = t.lastIndexOf(' ');
+  return (i > 0 ? t.slice(0, i) : t.slice(0, max)).replace(/[\s,;:.\-–]+$/, '');
+}
+
+function textosSeo(p) {
+  const { pob, barrio } = lugares(p);
+  const tipo = nombreTipo(p.tipo);
+  const m2 = p.m2 ? Number(p.m2) : null;
+  const hab = p.habitaciones ? Number(p.habitaciones) : null;
+  const precio = precioNumerico(p.precio) ? fmtPrecio(p.precio) : '';
+  const sitioCorto = barrio || pob;                       // Santa Margarida / Roses
+  const sitioLargo = barrio ? `${barrio}, ${pob}` : `${pob}, ${comarca(pob)}`;
+
+  // Rasgo clave: m² en terrenos y garajes; habitaciones en viviendas
+  let rasgo = '';
+  if (m2 && (esTerreno(p.tipo) || esGaraje(p.tipo))) rasgo = `de ${fmtNum(m2)} m²`;
+  else if (hab) rasgo = `de ${hab} hab.`;
+
+  // <title> ≤ 60: se van quitando piezas hasta que cabe
+  const intentos = [
+    `${tipo} ${rasgo} en venta en ${sitioCorto}${precio ? ' · ' + precio : ''}`,
+    `${tipo} ${rasgo} en venta en ${sitioCorto}`,
+    `${tipo} en venta en ${sitioCorto}${precio ? ' · ' + precio : ''}`,
+    `${tipo} en venta en ${sitioCorto}`,
+  ].map((x) => x.replace(/\s+/g, ' ').trim());
+  const title = intentos.find((x) => x.length <= 60) || cortar(intentos[intentos.length - 1], 60);
+
+  // Descripción ≤ 155: "{Tipo} de {m²} en {Zona}: {frase}. Ref. X. Visita con Ocean Immo."
+  const cab = `${tipo}${m2 ? ' de ' + fmtNum(m2) + ' m²' : ''}${hab && !esTerreno(p.tipo) && !esGaraje(p.tipo) ? ' con ' + hab + ' hab.' : ''} en ${sitioLargo}`;
+  const cola = ` Ref. ${p.referencia}. Visita con Ocean Immo.`;
+  const quitaEmoji = (x) => x.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim();
+  const resumen = quitaEmoji(limpiarTexto(p.descripcion));
+  const primera = (resumen.split(/(?<=[.!?])\s/)[0] || '').replace(/[.!?]+$/, '');
+  const rasgos = (p.caracteristicas || []).filter((c) => c && c.length < 28 && !/[(]/.test(c)).slice(0, 2).join(', ').toLowerCase();
+  const hueco = 155 - cab.length - 2 - cola.length;           // 2 = ": " y "."
+  let medio = '';
+  if (rasgos && rasgos.length <= hueco) medio = rasgos.charAt(0).toUpperCase() + rasgos.slice(1);
+  else if (primera && primera.length <= hueco && primera.length > 25) medio = primera;
+  let desc = medio ? `${cab}: ${medio}.${cola}` : `${cab}.${cola}`;
+  if (desc.length > 155) desc = `${cab}.${cola}`;
+
+  const h1 = limpiarTexto(p.titulo) || `${tipo} en venta en ${sitioLargo}`;
+  const alt = `${tipo} en ${sitioLargo.split(',')[0]}${barrio ? ', ' + pob : ''}`;
+  return { title, desc, h1, alt };
 }
 
 function jsonLd(obj) {
@@ -94,10 +174,10 @@ function main() {
     const ref = slugRef(p.referencia);
     if (!ref) continue;
 
-    const titulo = esc(p.titulo || 'Propiedad en venta');
-    const precio = fmtPrecio(p.precio);
+    const seo = textosSeo(p);
+    const titulo = esc(seo.title);
     const descripcionLimpia = limpiarTexto(p.descripcion);
-    const descripcionCorta = esc(descripcionLimpia.replace(/\n+/g, ' ').slice(0, 160));
+    const descripcionCorta = esc(seo.desc);
     const foto = (p.fotos && p.fotos[0]) || '';
     const url = `${SITE_URL}/${OUT_DIR}/${ref}.html`;
     const vendido = !!p.vendido;
@@ -105,7 +185,7 @@ function main() {
     let pagina = indexHtml;
 
     // 1) Título y descripción propios de la propiedad.
-    pagina = pagina.replace(tituloOriginalMatch[0], `<title>${titulo}${precio ? ' · ' + precio : ''} · Ocean Immo</title>`);
+    pagina = pagina.replace(tituloOriginalMatch[0], `<title>${titulo}</title>`);
     pagina = pagina.replace(
       descOriginalMatch[0],
       `<meta name="description" content="${descripcionCorta}">`
@@ -116,7 +196,7 @@ function main() {
     const ogTags = [
       `<link rel="canonical" href="${url}">`,
       `<meta property="og:type" content="website">`,
-      `<meta property="og:title" content="${titulo}${precio ? ' · ' + precio : ''}">`,
+      `<meta property="og:title" content="${titulo}">`,
       `<meta property="og:description" content="${descripcionCorta}">`,
       `<meta property="og:image" content="${esc(foto || SITE_URL + '/og-image.jpg')}">`,
       `<meta property="og:url" content="${url}">`,
@@ -189,9 +269,14 @@ function main() {
     //    la página de inicio al cargar o recargar esta URL directamente.
     pagina = pagina.replace(
       '</head>',
-      `<script>window.__OPEN_PROPERTY_REF=${JSON.stringify(p.referencia)};</script>\n` +
+      `<script>window.__OPEN_PROPERTY_REF=${JSON.stringify(p.referencia)};window.__OPEN_PROPERTY_TITLE=${JSON.stringify(seo.title)};</script>\n` +
       `<style id="oc-preload">#home{display:none}#page-detalle{display:block}</style>\n</head>`
     );
+
+    // 3.5) H1 y texto de la foto principal ya escritos en el HTML (antes solo los rellenaba el JS),
+    //      para que Google los vea sin ejecutar nada. El JS los vuelve a poner igual al cargar.
+    pagina = pagina.replace(/(<h[12] class="detail-title pg-title" id="d-title">)(<\/h[12]>)/, `$1${esc(seo.h1)}$2`);
+    pagina = pagina.replace('<img id="d-img" src="" alt="">', `<img id="d-img" src="" alt="${esc(seo.h1 + ((p.fotos || []).length > 1 ? ' – foto 1 de ' + p.fotos.length : ''))}">`);
 
     // 4) Esta página vive en una subcarpeta (propiedades/), un nivel más adentro
     //    que index.html en la raíz. Las rutas relativas del propio index.html
