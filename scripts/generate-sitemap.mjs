@@ -3,6 +3,7 @@
 // generate-listing-pages.mjs, desde la raíz del repositorio.
 import fs from 'fs';
 import path from 'path';
+import crypto from 'node:crypto';
 
 const SITE_URL = 'https://www.oceanimmocosta.com';
 // Solo se incluyen las páginas públicas de la web. Cualquier otro .html del
@@ -40,6 +41,20 @@ function buscarHtml() {
   return rutas.filter(indexable).map((ruta) => ({ ruta, mtime: fs.statSync(ruta).mtime }));
 }
 
+// Fecha de última modificación REAL: se guarda junto a cada URL (en un comentario del propio sitemap.xml)
+// una huella del contenido; solo si la huella cambia respecto al sitemap anterior se pone la fecha de hoy.
+const previo = new Map();
+if (fs.existsSync('sitemap.xml')) {
+  for (const b of fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = (b[1].match(/<loc>(.*?)<\/loc>/) || [])[1], lm = (b[1].match(/<lastmod>(.*?)<\/lastmod>/) || [])[1], h = (b[1].match(/<!--h:([0-9a-f]+)-->/) || [])[1];
+    if (loc && lm && h) previo.set(loc, { lm, h });
+  }
+}
+const hoy = new Date().toISOString().slice(0, 10);
+const huella = (ruta) => crypto.createHash('sha1')
+  .update(fs.readFileSync(ruta, 'utf8').replace(/"datePosted":"[^"]*"/g, '').replace(/\?v=\d+/g, ''))
+  .digest('hex').slice(0, 10);
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const paginas = buscarHtml().sort((a, b) => a.ruta.localeCompare(b.ruta));
 
@@ -68,7 +83,9 @@ const urls = paginas.map((p) => {
     ? grupo.map(([l, r]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(urlDe(r))}"/>`).join('') +
       `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(urlDe(grupo[0][1]))}"/>`
     : '';
-  return `  <url>\n    <loc>${esc(loc)}</loc>${alternos}\n    <lastmod>${p.mtime.toISOString().slice(0, 10)}</lastmod>\n    <priority>${prioridad}</priority>\n  </url>`;
+  const h = huella(p.ruta), ant = previo.get(esc(loc));
+  const lastmod = ant && ant.h === h ? ant.lm : hoy;
+  return `  <url>\n    <loc>${esc(loc)}</loc>${alternos}\n    <lastmod>${lastmod}</lastmod><!--h:${h}-->\n    <priority>${prioridad}</priority>\n  </url>`;
 });
 
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
