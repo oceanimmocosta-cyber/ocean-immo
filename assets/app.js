@@ -509,6 +509,11 @@
       if(['es','ca','fr','en'].indexOf(code)>=0){
         // En la portada y en Comprar hay una dirección propia por idioma (/en/, /fr/, /ca/):
         // allí cambiamos de dirección. En el resto de páginas se traduce sobre la marcha.
+        var pm = location.pathname.match(/^(.*?\/)(?:(?:en|fr|ca)\/)?(?:propiedades|properties|biens|propietats)\/([^\/]+\.html)$/);
+        if(pm && location.protocol!=='file:'){
+          var pdest = pm[1] + (code==='es' ? '' : code+'/') + ({es:'propiedades',ca:'propietats',en:'properties',fr:'biens'})[code] + '/' + pm[2];
+          if(pdest !== location.pathname){ location.href = pdest + location.search; return; }
+        }
         var zm = location.pathname.match(/^(.*?\/)(?:(?:en|fr|ca)\/)?(zonas\/[^\/]+\.html)$/);
         if(zm && location.protocol!=='file:'){
           var zdest = zm[1] + (code==='es' ? '' : code+'/') + zm[2];
@@ -560,14 +565,20 @@
   var SLUG_TIPOS = {};
   Object.keys(TIPO_SLUGS).forEach(function(k){ SLUG_TIPOS[TIPO_SLUGS[k]] = k; });
   function siteRootPath(){
-    var m = location.pathname.match(/^(.*\/)(propiedades\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/|aviso-legal\.html|privacidad\.html|cookies\.html)/);
+    var m = location.pathname.match(/^(.*\/)(propiedades\/|properties\/|biens\/|propietats\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/|aviso-legal\.html|privacidad\.html|cookies\.html)/);
     var r = m ? m[1] : location.pathname.replace(/index\.html$/, '');
     // Las propiedades, tipos y servicios no tienen versión por idioma: se enlazan siempre desde la raíz.
     return r.replace(/(^|\/)(?:en|fr|ca)\/$/, '$1');
   }
+  // Cada ficha tiene su dirección en cada idioma: /propiedades/, /ca/propietats/, /en/properties/, /fr/biens/
+  var PROP_SEG={es:'propiedades',ca:'propietats',en:'properties',fr:'biens'};
+  function propUrl(ref, lang){
+    var L=lang||currentLang||'es';
+    return siteRootPath()+(L==='es'?'':L+'/')+(PROP_SEG[L]||PROP_SEG.es)+'/'+encodeURIComponent(ref)+'.html';
+  }
   function resetPropertyUrlIfNeeded(){
     if(syncingFromPopstate) return;
-    var m = location.pathname.match(/^(.*\/)(propiedades\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/|aviso-legal\.html|privacidad\.html|cookies\.html)/);
+    var m = location.pathname.match(/^(.*\/)(propiedades\/|properties\/|biens\/|propietats\/|comprar\/|comprar\.html|servicios\/|servicios\.html|zonas\/|aviso-legal\.html|privacidad\.html|cookies\.html)/);
     if(m){
       history.pushState(null, '', m[1] || '/');
     }
@@ -1168,7 +1179,7 @@
     var refTxt=((card.querySelector('.prop-ref')||{}).textContent||'').trim();
     var ref=refTxt.replace(/^Ref\.\s*/i,'').trim();
     if(!ref) return null;
-    return siteRootPath()+'propiedades/'+encodeURIComponent(ref)+'.html';
+    return propUrl(ref);
   }
 
   // ===== Mini photo gallery on property cards (grid thumbnails) =====
@@ -1294,7 +1305,7 @@
           '<div class="prop-zone">'+esc(zone)+'</div>' +
           '<div class="prop-ref">Ref. '+esc(ref)+'</div>' +
           '<div class="prop-specs">' + specsHtmlFor(m2,hab,banos,currentLang) + '</div>' +
-          '<a href="'+esc(ref ? siteRootPath()+'propiedades/'+encodeURIComponent(ref)+'.html'+(currentLang && currentLang!=='es' ? '?lang='+currentLang : '') : '#')+'" data-detalle class="btn btn-ghost">Ver detalles</a>' +
+          '<a href="'+esc(ref ? propUrl(ref) : '#')+'" data-detalle class="btn btn-ghost">Ver detalles</a>' +
         '</div>' +
       '</article>';
     }
@@ -1496,8 +1507,8 @@
           tmp.innerHTML = buildCard(match);
           document.body.appendChild(tmp);
           openProperty(tmp.firstElementChild);
-          if(params.get('ref') && !/\/propiedades\//.test(location.pathname)){
-            history.replaceState({ocProperty:true}, '', siteRootPath()+'propiedades/'+encodeURIComponent(targetRef)+'.html');
+          if(params.get('ref') && !/\/(propiedades|properties|biens|propietats)\//.test(location.pathname)){
+            history.replaceState({ocProperty:true}, '', propUrl(targetRef));
           }
         })();
 
@@ -1547,11 +1558,11 @@
     if(/\/servicios\.html$/.test(pn)) need='servicios';
     else if((mm0=pn.match(/\/servicios\/([^/]+)\.html$/))) need='servicio-'+mm0[1];
     else if((mm0=pn.match(/\/(aviso-legal|privacidad|cookies)\.html$/))) need=mm0[1]==='aviso-legal'?'legal':mm0[1];
-    else if(/\/propiedades\/[^/]+\.html$/.test(pn)) need='detalle';
+    else if(/\/(propiedades|properties|biens|propietats)\/[^/]+\.html$/.test(pn)) need='detalle';
     else if(/^\/((en|fr|ca)\/)?(index\.html)?$/.test(pn)) need='home';
     if(need && !viewPresent(need)){ location.reload(); return; }
     syncingFromPopstate = true;
-    var m = location.pathname.match(/\/propiedades\/([^/]+)\.html$/);
+    var m = location.pathname.match(/\/(?:propiedades|properties|biens|propietats)\/([^/]+)\.html$/);
     if(m && window.__propertyData){
       var ref = decodeURIComponent(m[1]);
       var pd = window.__propertyData;

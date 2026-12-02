@@ -12,6 +12,8 @@ const CARPETAS_PUBLICAS = ['comprar', 'servicios', 'propiedades', 'zonas'];
 // Versiones por idioma de la portada y de Comprar (las genera generate-language-pages.mjs).
 const IDIOMAS = ['ca', 'en', 'fr'];
 const PAGINAS_IDIOMA = ['index.html', 'comprar.html'];
+// Fichas por idioma: propiedades/REF.html, ca/propietats/REF.html, en/properties/REF.html, fr/biens/REF.html
+const SEG = { ca: 'propietats', en: 'properties', fr: 'biens' };
 
 function listarHtml(carpeta) {
   if (!fs.existsSync(carpeta)) return [];
@@ -26,6 +28,7 @@ function buscarHtml() {
   for (const l of IDIOMAS) for (const f of PAGINAS_IDIOMA) if (fs.existsSync(`${l}/${f}`)) rutas.push(`${l}/${f}`);
   // Páginas de zona en cada idioma: ca/zonas/x.html, en/zonas/x.html, fr/zonas/x.html
   for (const l of IDIOMAS) rutas.push(...listarHtml(`${l}/zonas`));
+  for (const l of IDIOMAS) rutas.push(...listarHtml(`${l}/${SEG[l]}`));
   // Las páginas marcadas "noindex" (p. ej. propiedades vendidas) no deben estar en el sitemap:
   // Google avisa de "Excluida por una etiqueta noindex" si una URL del sitemap no se puede indexar.
   const indexable = (ruta) => {
@@ -45,18 +48,19 @@ const urlDe = (ruta) => {
 };
 // Grupos de idiomas: la portada y Comprar existen en español (raíz) y en cada idioma.
 const grupoDe = (ruta) => {
-  const base = ruta.replace(/^(?:ca|en|fr)\//, '');
-  if (!PAGINAS_IDIOMA.includes(base) && !base.startsWith('zonas/')) return null;
+  const base = ruta.replace(/^(?:ca|en|fr)\//, '').replace(/^(?:propietats|properties|biens)\//, 'propiedades/');
+  if (!PAGINAS_IDIOMA.includes(base) && !base.startsWith('zonas/') && !base.startsWith('propiedades/')) return null;
   const versiones = [['es', base]];
-  for (const l of IDIOMAS) if (fs.existsSync(`${l}/${base}`)) versiones.push([l, `${l}/${base}`]);
+  const enIdioma = (l) => (base.startsWith('propiedades/') ? `${l}/${SEG[l]}/${base.slice('propiedades/'.length)}` : `${l}/${base}`);
+  for (const l of IDIOMAS) if (fs.existsSync(enIdioma(l))) versiones.push([l, enIdioma(l)]);
   return versiones.length > 1 ? versiones : null;
 };
 
 const urls = paginas.map((p) => {
-  const base = p.ruta.replace(/^(?:ca|en|fr)\//, '');
+  const base = p.ruta.replace(/^(?:ca|en|fr)\//, '').replace(/^(?:propietats|properties|biens)\//, 'propiedades/');
   const esInicio = base === 'index.html';
   const loc = urlDe(p.ruta);
-  const prioridad = esInicio ? '1.0' : p.ruta.startsWith('propiedades/') ? '0.7' : '0.8';
+  const prioridad = esInicio ? '1.0' : base.startsWith('propiedades/') ? '0.7' : '0.8';
   const grupo = grupoDe(p.ruta);
   const alternos = grupo
     ? grupo.map(([l, r]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${esc(urlDe(r))}"/>`).join('') +

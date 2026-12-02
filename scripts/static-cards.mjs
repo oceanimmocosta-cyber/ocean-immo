@@ -4,6 +4,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+// Textos fijos por idioma (del diccionario de assets/app.js) para las fichas en ca/en/fr
+const DICT = (() => { try { return JSON.parse(fs.readFileSync('assets/app.js', 'utf8').match(/const I18N = (\{[\s\S]*?\});\n/)[1]); } catch { return {}; } })();
+const T = (k, lang) => (lang === 'es' ? k : (DICT[lang] && DICT[lang][k]) || k);
+const SEG = { es: 'propiedades', ca: 'propietats', en: 'properties', fr: 'biens' };
+const SPEC_HAB = { es: 'hab', ca: 'hab', fr: 'ch', en: 'bed' };
+const SPEC_BAN = { es: ['baño', 'baños'], ca: ['bany', 'banys'], fr: ['sdb', 'sdb'], en: ['bath', 'bath'] };
+const tituloDe = (p, lang) => (lang === 'ca' ? p.tituloCa : lang === 'en' ? p.tituloEn : lang === 'fr' ? p.tituloFr : '') || p.titulo || '';
 const ICONS = {
   m2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/></svg>',
   hab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3M2 11h20v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>',
@@ -21,37 +28,37 @@ function fmtPrice(n) {
   if (isNaN(num)) return String(n);
   return Math.round(num).toLocaleString('es-ES') + ' €';
 }
-function specs(m2, hab, banos) {
-  const b = Number(banos) === 1 ? 'baño' : 'baños';
+function specs(m2, hab, banos, lang = 'es') {
+  const b = SPEC_BAN[lang][Number(banos) === 1 ? 0 : 1];
   return (m2 ? `<span class="spec">${ICONS.m2}${esc(m2)} m²</span>` : '') +
-    (hab ? `<span class="spec">${ICONS.hab}${esc(hab)} hab</span>` : '') +
+    (hab ? `<span class="spec">${ICONS.hab}${esc(hab)} ${SPEC_HAB[lang]}</span>` : '') +
     (banos ? `<span class="spec">${ICONS.bath}${esc(banos)} ${b}</span>` : '');
 }
-function card(p) {
+function card(p, lang = 'es') {
   const isVenta = (p.operacion || '').toLowerCase() === 'venta';
   const photos = (p.fotos || []).length ? p.fotos : ['/assets/img/sin-foto.webp'];
   const opClass = isVenta ? 'venta' : 'alquiler';
   const modalidad = p.modalidad || '';
   const modBadge = (!isVenta && modalidad) ? `<span class="prop-op ${modalidad === 'Local' ? 'local' : opClass}" style="right:auto;left:14px;top:auto;bottom:14px">${esc(modalidad)}</span>` : '';
   const priceSuffix = !isVenta ? ' <small>/ mes</small>' : ' <small></small>';
-  const title = p.titulo || '';
+  const title = tituloDe(p, lang);
   let zone = p.zona || '';
   const poblacion = p.poblacion || '';
   if (zone.trim().toLowerCase() === 'centro') zone = poblacion || 'Roses';
   const ref = p.referencia || '';
   const vendido = !!p.vendido;
   const reservado = !!p.reservado && !vendido;
-  let ribbon = vendido ? '<span class="corner-ribbon sold"><span>Vendido</span></span>' : '';
-  if (reservado) ribbon = '<span class="corner-ribbon reserved"><span>Reservado</span></span>';
-  const href = ref ? '/propiedades/' + encodeURIComponent(ref) + '.html' : '#';
+  let ribbon = vendido ? `<span class="corner-ribbon sold"><span>${T('Vendido', lang)}</span></span>` : '';
+  if (reservado) ribbon = `<span class="corner-ribbon reserved"><span>${T('Reservado', lang)}</span></span>`;
+  const href = ref ? '/' + (lang === 'es' ? '' : lang + '/') + SEG[lang] + '/' + encodeURIComponent(ref) + '.html' : '#';
   return `<article class="prop${vendido ? ' is-sold' : ''}${(vendido || reservado) ? ' has-ribbon' : ''}" data-vendido="${vendido}" data-reservado="${reservado}" data-poblacion="${esc(poblacion)}" data-tipo="${esc(p.tipo || '')}" data-title-es="${esc(title)}" data-m2="${esc(p.m2 || '')}" data-hab="${esc(p.habitaciones || '')}" data-banos="${esc(p.banos || '')}">` +
     `<div class="prop-img" data-gallery="${esc(photos[0])}" data-gallery-full="${esc(photos[0])}">` +
     `<img src="${esc(photos[0])}" alt="${esc(title)}" loading="lazy" decoding="async">${MINI_ARROWS}` +
-    `<span class="prop-op ${opClass}">${isVenta ? 'Venta' : 'Alquiler'}</span>${modBadge}${ribbon}</div>` +
+    `<span class="prop-op ${opClass}">${isVenta ? T('Venta', lang) : T('Alquiler', lang)}</span>${modBadge}${ribbon}</div>` +
     `<div class="prop-body"><div class="prop-price">${esc(fmtPrice(p.precio))}${priceSuffix}</div>` +
     `<div class="prop-title">${esc(title)}</div><div class="prop-zone">${esc(zone)}</div><div class="prop-ref">Ref. ${esc(ref)}</div>` +
-    `<div class="prop-specs">${specs(p.m2, p.habitaciones, p.banos)}</div>` +
-    `<a href="${esc(href)}" data-detalle class="btn btn-ghost">Ver detalles</a></div></article>`;
+    `<div class="prop-specs">${specs(p.m2, p.habitaciones, p.banos, lang)}</div>` +
+    `<a href="${esc(href)}" data-detalle class="btn btn-ghost">${T('Ver detalles', lang)}</a></div></article>`;
 }
 
 const data = JSON.parse(fs.readFileSync('properties.json', 'utf8'));
@@ -60,13 +67,13 @@ const ventas = records.filter((p) => (p.operacion || '').toLowerCase() === 'vent
 const destacadas = records.filter((p) => !p.vendido).slice(0, 6);
 
 // Rellena un contenedor entre marcadores (idempotente).
-function rellenar(html, openRe, cards) {
+function rellenar(html, openRe, cards, lang = 'es') {
   const m = html.match(openRe);
   if (!m) return null;
   const i = m.index + m[0].length;
   const resto = html.slice(i);
   const marc = resto.match(/^<!--sc-->[\s\S]*?<!--\/sc-->/);
-  const bloque = `<!--sc-->${cards.map(card).join('')}<!--/sc-->`;
+  const bloque = `<!--sc-->${cards.map((c) => card(c, lang)).join('')}<!--/sc-->`;
   return html.slice(0, i) + bloque + (marc ? resto.slice(marc[0].length) : resto);
 }
 
@@ -165,23 +172,26 @@ function similares(p) {
     .slice(0, 6).map((x) => x.q);
 }
 let nSim = 0;
-if (fs.existsSync('propiedades')) {
-  const porRef = new Map(records.map((p) => [String(p.referencia || '').replace(/[^a-zA-Z0-9_-]/g, ''), p]));
-  for (const f of fs.readdirSync('propiedades')) {
+const porRef = new Map(records.map((p) => [String(p.referencia || '').replace(/[^a-zA-Z0-9_-]/g, ''), p]));
+for (const lang of ['es', 'ca', 'en', 'fr']) {
+  const dir = lang === 'es' ? 'propiedades' : `${lang}/${SEG[lang]}`;
+  if (!fs.existsSync(dir)) continue;
+  const pre = lang === 'es' ? '' : `/${lang}`;
+  for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.html')) continue;
     const p = porRef.get(f.slice(0, -5));
-    const file = path.join('propiedades', f);
+    const file = path.join(dir, f);
     let html = fs.readFileSync(file, 'utf8');
     if (!p || (p.operacion || '').toLowerCase() !== 'venta' || !html.includes('id="d-similar-grid"')) continue;
-    const r = rellenar(html, /<div class="prop-grid scrollable" id="d-similar-grid">/, similares(p));
+    const r = rellenar(html, /<div class="prop-grid scrollable" id="d-similar-grid">/, similares(p), lang);
     if (!r) continue;
     html = r.replace('<section class="sec similar-section" id="d-similar" style="display:none">', '<section class="sec similar-section" id="d-similar">');
     // enlace "Ver todas las propiedades en <zona>" (solo si esa página de zona existe)
     const slug = zonaSlugDe(p);
-    const hayZona = slug && fs.existsSync(`zonas/${slug}.html`);
+    const hayZona = slug && fs.existsSync(`${lang === 'es' ? '' : lang + '/'}zonas/${slug}.html`);
     const enlace = hayZona
-      ? `<p class="similar-more" id="d-similar-more"><a id="d-similar-more-link" href="/zonas/${slug}.html"><span>Ver todas las propiedades en</span><span id="d-similar-more-name"> ${ZONAS_SIM[slug]}</span></a></p>`
-      : `<p class="similar-more" id="d-similar-more"><a id="d-similar-more-link" href="/comprar.html"><span>Ver todas las propiedades en venta</span><span id="d-similar-more-name"></span></a></p>`;
+      ? `<p class="similar-more" id="d-similar-more"><a id="d-similar-more-link" href="${pre}/zonas/${slug}.html"><span>${T('Ver todas las propiedades en', lang)}</span><span id="d-similar-more-name"> ${ZONAS_SIM[slug]}</span></a></p>`
+      : `<p class="similar-more" id="d-similar-more"><a id="d-similar-more-link" href="${pre}/comprar.html"><span>${T('Ver todas las propiedades en venta', lang)}</span><span id="d-similar-more-name"></span></a></p>`;
     html = html.replace(/<p class="similar-more" id="d-similar-more"[^>]*>[\s\S]*?<\/p>/, enlace);
     fs.writeFileSync(file, html);
     nSim++;
