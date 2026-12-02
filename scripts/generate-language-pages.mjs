@@ -42,6 +42,94 @@ const MIGAS = {
   fr: { inicio: 'Accueil', comprar: 'Acheter' },
 };
 
+
+// ---------- Servicios y páginas legales en cada idioma ----------
+// Rutas: /<lang>/servicios.html, /<lang>/servicios/<slug>.html, /<lang>/aviso-legal.html, /<lang>/privacidad.html, /<lang>/cookies.html
+const SERVICIOS_TXT = {
+  servicios: {
+    es: { t: 'Servicios inmobiliarios en Roses: NIE y cédula', d: 'Valoración gratuita, NIE, cédula de habitabilidad, certificado energético, seguros e hipotecas en Roses y la Costa Brava. Te acompañamos.' },
+    ca: { t: 'Serveis immobiliaris a Roses: NIE i cèdula', d: "Valoració gratuïta, NIE, cèdula d'habitabilitat, certificat energètic, assegurances i hipoteques a Roses i la Costa Brava. T'acompanyem." },
+    en: { t: 'Real estate services in Roses: NIE & permits', d: 'Free valuation, NIE number, habitability certificate, energy certificate, insurance and mortgages in Roses and the Costa Brava. We guide you through it.' },
+    fr: { t: 'Services immobiliers à Roses : NIE et permis', d: "Estimation gratuite, NIE, certificat d'habitabilité, certificat énergétique, assurances et prêts à Roses et sur la Costa Brava. Nous vous accompagnons." },
+  },
+  'certificado-energetico': {
+    ca: { t: 'Certificat energètic a Roses i la Costa Brava', d: "Gestionem el certificat d'eficiència energètica del teu habitatge a Roses i la Costa Brava: visita tècnica, registre a l'ICAEN i lliurament del document." },
+    en: { t: 'Energy certificate in Roses and Costa Brava', d: "We arrange your home's energy efficiency certificate in Roses and the Costa Brava: technical visit, registration with ICAEN and delivery of the document." },
+    fr: { t: 'Certificat énergétique à Roses et Costa Brava', d: "Nous gérons le certificat énergétique de votre logement à Roses et sur la Costa Brava : visite technique, enregistrement à l'ICAEN et remise du document." },
+  },
+  nie: {
+    ca: { t: 'Gestió del NIE a Roses i la Costa Brava', d: "T'acompanyem en tot el tràmit del NIE a Roses i la Costa Brava, pas imprescindible per comprar, treballar o instal·lar-te a Espanya." },
+    en: { t: 'NIE number service in Roses and Costa Brava', d: 'We guide you through the whole NIE process in Roses and the Costa Brava, an essential step to buy, work or settle in Spain.' },
+    fr: { t: 'Obtention du NIE à Roses et Costa Brava', d: "Nous vous accompagnons dans toute la démarche du NIE à Roses et sur la Costa Brava, étape indispensable pour acheter, travailler ou s'installer en Espagne." },
+  },
+  'cedula-habitabilidad': {
+    ca: { t: "Cèdula d'habitabilitat a Roses i la Costa Brava", d: "Gestionem la cèdula d'habitabilitat del teu habitatge a Roses i la Costa Brava, document clau per vendre, llogar o donar d'alta els subministraments." },
+    en: { t: 'Habitability certificate in Roses, Costa Brava', d: 'We arrange the habitability certificate (cédula) for your home in Roses and the Costa Brava, a key document to sell, rent or connect utilities.' },
+    fr: { t: "Certificat d'habitabilité à Roses, Costa Brava", d: "Nous gérons le certificat d'habitabilité (cédula) de votre logement à Roses et sur la Costa Brava, clé pour vendre, louer ou ouvrir les compteurs." },
+  },
+  'valoracion-gratuita': {
+    ca: { t: 'Valoració gratuïta del teu habitatge a Roses', d: 'Valoració gratuïta i sense compromís de la teva propietat a Roses i la Costa Brava, basada en vendes reals recents de la zona.' },
+    en: { t: 'Free home valuation in Roses and Costa Brava', d: 'Free, no-obligation valuation of your property in Roses and the Costa Brava, based on recent real sales in the area.' },
+    fr: { t: 'Estimation gratuite de votre bien à Roses', d: "Estimation gratuite et sans engagement de votre bien à Roses et sur la Costa Brava, basée sur des ventes réelles récentes dans la zone." },
+  },
+  'seguros-hogar': {
+    ca: { t: 'Assegurances a Roses: llar, vida, cotxe i més', d: "T'ajudem a contractar qualsevol tipus d'assegurança a Roses i la Costa Brava: llar, vida, comunitat, cotxe, salut i decessos, amb les millors condicions." },
+    en: { t: 'Insurance in Roses: home, life, car & more', d: 'We help you take out any type of insurance in Roses and the Costa Brava: home, life, community, car, health and funeral cover, on the best terms.' },
+    fr: { t: 'Assurances à Roses : habitation, vie, auto…', d: "Nous vous aidons à souscrire tout type d'assurance à Roses et sur la Costa Brava : habitation, vie, copropriété, auto, santé, obsèques." },
+  },
+  hipotecas: {
+    ca: { t: 'Hipoteques a Roses i Costa Brava, fins al 100%', d: 'Hipoteques a Roses i la Costa Brava, per a residents i estrangers. Assessorament financer i broker hipotecari, inclosa la hipoteca jove fins al 100%.' },
+    en: { t: 'Mortgages in Roses and Costa Brava, up to 100%', d: 'Mortgages in Roses and the Costa Brava for residents and foreigners. Financial advice and brokerage, including young-buyer loans up to 100%.' },
+    fr: { t: 'Prêts immobiliers à Roses, jusqu\'à 100 %', d: "Prêts immobiliers à Roses et sur la Costa Brava, pour résidents et étrangers. Conseil financier et courtage, dont le prêt jeune jusqu'à 100 %." },
+  },
+};
+const SLUGS_SERVICIO = ['certificado-energetico', 'nie', 'cedula-habitabilidad', 'valoracion-gratuita', 'seguros-hogar', 'hipotecas'];
+const LEGALES_TXT = {
+  'aviso-legal': { vista: 'legal', ca: { t: 'Avís legal', d: "Avís legal d'Ocean Immo, agència immobiliària a Roses (Costa Brava): dades del titular, condicions d'ús i protecció de dades." },
+    en: { t: 'Legal notice', d: 'Legal notice of Ocean Immo, real estate agency in Roses (Costa Brava): owner details, terms of use and data protection.' },
+    fr: { t: 'Mentions légales', d: "Mentions légales d'Ocean Immo, agence immobilière à Roses (Costa Brava) : titulaire du site, conditions d'utilisation et protection des données." } },
+  privacidad: { vista: 'privacidad', ca: { t: 'Política de privadesa', d: "Política de privadesa d'Ocean Immo: quines dades personals tractem, per a què i com pots exercir els teus drets." },
+    en: { t: 'Privacy policy', d: 'Ocean Immo privacy policy: what personal data we process, why, and how you can exercise your rights.' },
+    fr: { t: 'Politique de confidentialité', d: "Politique de confidentialité d'Ocean Immo : quelles données personnelles nous traitons, pourquoi et comment exercer vos droits." } },
+  cookies: { vista: 'cookies', ca: { t: 'Política de cookies', d: "Política de cookies d'Ocean Immo: quines cookies utilitza la web i com configurar-les o rebutjar-les." },
+    en: { t: 'Cookie policy', d: 'Ocean Immo cookie policy: which cookies this website uses and how to configure or reject them.' },
+    fr: { t: 'Politique de cookies', d: "Politique de cookies d'Ocean Immo : quels cookies utilise ce site et comment les configurer ou les refuser." } },
+};
+const MIGA_SERV = { ca: 'Serveis', en: 'Services', fr: 'Services' };
+const rutaSub = (lang, ruta) => `${lang === 'es' ? '' : lang + '/'}${ruta}`;
+function hreflangsSub(ruta) {
+  const filas = ['es', ...IDIOMAS].map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE_URL}/${rutaSub(l, ruta)}">`);
+  filas.push(`<link rel="alternate" hreflang="x-default" href="${SITE_URL}/${rutaSub('es', ruta)}">`);
+  return filas.join('\n');
+}
+function paginaSub(base, tr, lang, ruta, titulo, desc, vista, migas, nivel, conSufijo = true) {
+  const tituloFull = conSufijo ? `${titulo} · Ocean Immo` : titulo;
+  const url = `${SITE_URL}/${rutaSub(lang, ruta)}`;
+  let html = tr.replace('<html lang="es">', `<html lang="${lang}">`);
+  html = html.replace(base.tituloOrig, `<title>${esc(tituloFull)}</title>`);
+  const tags = [
+    `<meta name="description" content="${esc(desc)}">`,
+    `<link rel="canonical" href="${url}">`,
+    hreflangsSub(ruta),
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Ocean Immo">`,
+    `<meta property="og:locale" content="${OG_LOCALE[lang]}">`,
+    `<meta property="og:title" content="${esc(tituloFull)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:image" content="${SITE_URL}/og-image.jpg">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ].join('\n');
+  html = html.replace(base.descOrig, tags);
+  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.name, ...(m.url ? { item: m.url } : {}) })) };
+  const inyeccion = `<script>window.__LANG=${JSON.stringify(lang)};window.__HOME_TITLE=${JSON.stringify(TEXTOS.home[lang].title)};window.__PAGE_TITLES=${JSON.stringify({ [vista]: tituloFull })};window.__OPEN_PAGE=${JSON.stringify(vista)};</script>\n` +
+    `<style id="oc-preload">#home{display:none}#page-${vista}{display:block}</style>\n` +
+    `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`;
+  html = html.replace('</head>', `${inyeccion}</head>`);
+  html = html.replace(/(["'(])\.\//g, `$1${nivel}`);
+  return html;
+}
+
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -159,6 +247,46 @@ function main() {
       fs.writeFileSync(salida, html);
       console.log(`${salida}: ${tr.traducidos} textos traducidos`);
     }
+  }
+
+  // ---- Servicios y legales por idioma ----
+  {
+    const base = { tituloOrig: tituloOrig[0], descOrig: descOrig[0] };
+    let nSub = 0;
+    for (const lang of IDIOMAS) {
+      const tr = traducirHtml(indexHtml, dict[lang]).html;
+      const raiz = `${SITE_URL}/${lang}/`;
+      fs.mkdirSync(`${lang}/servicios`, { recursive: true });
+      // /<lang>/servicios.html
+      {
+        const t = SERVICIOS_TXT.servicios[lang];
+        fs.writeFileSync(`${lang}/servicios.html`, paginaSub(base, tr, lang, 'servicios.html', t.t, t.d, 'servicios',
+          [{ name: MIGAS[lang].inicio, url: raiz }, { name: MIGA_SERV[lang] }], '../'));
+        nSub++;
+      }
+      for (const slug of SLUGS_SERVICIO) {
+        const t = SERVICIOS_TXT[slug][lang];
+        fs.writeFileSync(`${lang}/servicios/${slug}.html`, paginaSub(base, tr, lang, `servicios/${slug}.html`, t.t, t.d, `servicio-${slug}`,
+          [{ name: MIGAS[lang].inicio, url: raiz }, { name: MIGA_SERV[lang], url: `${raiz}servicios.html` }, { name: t.t }], '../../'));
+        nSub++;
+      }
+      for (const [archivo, L] of Object.entries(LEGALES_TXT)) {
+        const t = L[lang];
+        fs.writeFileSync(`${lang}/${archivo}.html`, paginaSub(base, tr, lang, `${archivo}.html`, t.t, t.d, L.vista,
+          [{ name: MIGAS[lang].inicio, url: raiz }, { name: t.t }], '../'));
+        nSub++;
+      }
+    }
+    // hreflang en las páginas en español (se generan antes en generate-listing-pages.mjs)
+    const esRutas = ['servicios.html', ...SLUGS_SERVICIO.map((x) => `servicios/${x}.html`), ...Object.keys(LEGALES_TXT).map((x) => `${x}.html`)];
+    for (const ruta of esRutas) {
+      if (!fs.existsSync(ruta)) continue;
+      let c = fs.readFileSync(ruta, 'utf8');
+      c = c.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?/g, '');
+      c = c.replace(/(<link rel="canonical" href="[^"]*">\n)/, `$1${hreflangsSub(ruta)}\n`);
+      fs.writeFileSync(ruta, c);
+    }
+    console.log(`Servicios y legales por idioma: ${nSub} páginas (${IDIOMAS.length} idiomas)`);
   }
 
   // hreflang en /comprar.html (español), generado antes por generate-listing-pages.mjs.

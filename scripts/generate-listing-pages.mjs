@@ -48,7 +48,7 @@ const SERVICIOS = [
     slug: 'certificado-energetico',
     label: 'Certificado energético',
     titulo: 'Certificado energético en Roses y Costa Brava',
-    descripcion: 'Gestionamos el certificado de eficiencia energética de tu vivienda en Roses y la Costa Brava: visita técnica, registro ante el ICAEN y entrega del documento.',
+    descripcion: 'Gestionamos el certificado de eficiencia energética de tu vivienda en Roses y la Costa Brava: visita técnica, registro en el ICAEN y entrega del documento.',
   },
   {
     slug: 'nie',
@@ -65,20 +65,20 @@ const SERVICIOS = [
   {
     slug: 'valoracion-gratuita',
     label: 'Valoración gratuita',
-    titulo: 'Valoración gratuita de tu vivienda en Roses y Costa Brava',
+    titulo: 'Valoración gratuita de tu vivienda en Roses',
     descripcion: 'Valoración gratuita y sin compromiso de tu propiedad en Roses y la Costa Brava, basada en ventas reales recientes de la zona.',
   },
   {
     slug: 'seguros-hogar',
     label: 'Seguros',
-    titulo: 'Seguros en Roses y Costa Brava: hogar, vida, coche y más',
+    titulo: 'Seguros en Roses: hogar, vida, coche y más',
     descripcion: 'Te ayudamos a contratar cualquier tipo de seguro en Roses y la Costa Brava: hogar, vida, comunidad, coche, salud y decesos, con las mejores condiciones.',
   },
   {
     slug: 'hipotecas',
     label: 'Hipotecas',
-    titulo: 'Hipotecas en Roses y Costa Brava | Hipoteca joven al 100%',
-    descripcion: 'Hipotecas en Roses y la Costa Brava, para residentes y extranjeros. Asesoramiento financiero y broker hipotecario, incluida la hipoteca joven hasta el 100%.',
+    titulo: 'Hipotecas en Roses y Costa Brava, hasta el 100%',
+    descripcion: 'Hipotecas en Roses y la Costa Brava, para residentes y extranjeros. Asesoramiento financiero y broker hipotecario, incluida la hipoteca joven al 100%.',
   },
 ];
 

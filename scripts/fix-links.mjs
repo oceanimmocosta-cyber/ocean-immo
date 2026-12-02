@@ -30,7 +30,9 @@ function adaptar(html, lang) {
     tag.replace(/\bhref="([^"]*)"/, (m, url) => {
       if (url === '/') return `href="/${lang}/"`;
       if (url === '/comprar.html') return `href="/${lang}/comprar.html"`;
-      if (/^\/(comprar\/|servicios|propiedades\/|aviso-legal|privacidad|cookies)/.test(url) && !/[?#]/.test(url)) return `href="${url}?lang=${lang}"`;
+      // Servicios y páginas legales tienen carpeta propia por idioma: /en/servicios.html, /en/aviso-legal.html...
+      if (/^\/(servicios|aviso-legal|privacidad|cookies)/.test(url)) return `href="/${lang}${url}"`;
+      if (/^\/(comprar\/|propiedades\/)/.test(url) && !/[?#]/.test(url)) return `href="${url}?lang=${lang}"`;
       return m;
     })
   );
