@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-02T09:53:46.785Z",
+  "actualizado": "2026-12-02T10:07:31.894Z",
   "propiedades": [
     {
       "referencia": "CHA0009",
@@ -17,6 +17,7 @@
       "tipo": "Casa / Chalet",
       "precio": "649000",
       "m2": 200,
+      "m2Parcela": 307,
       "habitaciones": 4,
       "banos": 3,
       "fotos": [
@@ -104,6 +105,7 @@
       "tipo": "Solar Urbano",
       "precio": "85000",
       "m2": 450,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -153,6 +155,7 @@
       "tipo": "Casa / Chalet",
       "precio": "495000",
       "m2": 130,
+      "m2Parcela": 435,
       "habitaciones": 2,
       "banos": 2,
       "fotos": [
@@ -242,6 +245,7 @@
       "tipo": "Casa / Chalet",
       "precio": "270500",
       "m2": null,
+      "m2Parcela": null,
       "habitaciones": 3,
       "banos": 2,
       "fotos": [
@@ -303,6 +307,7 @@
       "tipo": "Piso",
       "precio": "169000",
       "m2": 69,
+      "m2Parcela": null,
       "habitaciones": 2,
       "banos": 1,
       "fotos": [
@@ -357,6 +362,7 @@
       "tipo": "Ático",
       "precio": "420000",
       "m2": 140,
+      "m2Parcela": null,
       "habitaciones": 3,
       "banos": 2,
       "fotos": [
@@ -436,6 +442,7 @@
       "tipo": "Finca rústica",
       "precio": "159100",
       "m2": 18671,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -475,6 +482,7 @@
       "tipo": "Piso",
       "precio": "196200",
       "m2": 47,
+      "m2Parcela": null,
       "habitaciones": 1,
       "banos": 1,
       "fotos": [
@@ -545,6 +553,7 @@
       "tipo": "Piso",
       "precio": "",
       "m2": null,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -606,6 +615,7 @@
       "tipo": "Piso",
       "precio": "224000",
       "m2": 91,
+      "m2Parcela": null,
       "habitaciones": 3,
       "banos": 1,
       "fotos": [
@@ -660,6 +670,7 @@
       "tipo": "Piso",
       "precio": "220000",
       "m2": 148,
+      "m2Parcela": null,
       "habitaciones": 4,
       "banos": 2,
       "fotos": [
@@ -746,6 +757,7 @@
       "tipo": "Solar Urbano",
       "precio": "180000",
       "m2": 567,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -793,6 +805,7 @@
       "tipo": "Piso",
       "precio": "235000",
       "m2": 116,
+      "m2Parcela": null,
       "habitaciones": 3,
       "banos": 2,
       "fotos": [
@@ -861,6 +874,7 @@
       "tipo": "Finca rústica",
       "precio": "17000",
       "m2": 374,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -914,6 +928,7 @@
       "tipo": "Finca rústica",
       "precio": "8000",
       "m2": 130,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -955,6 +970,7 @@
       "tipo": "Piso",
       "precio": "380000",
       "m2": 68,
+      "m2Parcela": null,
       "habitaciones": 2,
       "banos": 2,
       "fotos": [
@@ -1029,6 +1045,7 @@
       "tipo": "Garaje / Parking",
       "precio": "22000",
       "m2": 25,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1063,6 +1080,7 @@
       "tipo": "Garaje / Parking",
       "precio": "18000",
       "m2": 15,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1096,6 +1114,7 @@
       "tipo": "Casa adosada",
       "precio": "254520",
       "m2": 168,
+      "m2Parcela": 183,
       "habitaciones": 4,
       "banos": 3,
       "fotos": [
@@ -1178,6 +1197,7 @@
       "tipo": "Local comercial",
       "precio": "155000",
       "m2": 67,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": 1,
       "fotos": [
@@ -1219,6 +1239,7 @@
       "tipo": "Estudio",
       "precio": "114500",
       "m2": 30,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": 1,
       "fotos": [
@@ -1275,6 +1296,7 @@
       "tipo": "Piso",
       "precio": "240000",
       "m2": 190,
+      "m2Parcela": null,
       "habitaciones": 2,
       "banos": 1,
       "fotos": [
@@ -1330,6 +1352,7 @@
       "tipo": "Piso",
       "precio": "188700",
       "m2": 113,
+      "m2Parcela": null,
       "habitaciones": 3,
       "banos": 2,
       "fotos": [
@@ -1399,6 +1422,7 @@
       "tipo": "Finca rústica",
       "precio": "40000",
       "m2": 11068,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1451,6 +1475,7 @@
       "tipo": "Estudio",
       "precio": "94300",
       "m2": 35,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1499,6 +1524,7 @@
       "tipo": "Piso",
       "precio": "199000",
       "m2": 85,
+      "m2Parcela": null,
       "habitaciones": 2,
       "banos": 2,
       "fotos": [
@@ -1557,6 +1583,7 @@
       "tipo": "Solar Urbano",
       "precio": "100000",
       "m2": 803,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1625,6 +1652,7 @@
       "tipo": "Finca rústica",
       "precio": "55000",
       "m2": 7299,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1670,6 +1698,7 @@
       "tipo": "Finca rústica",
       "precio": "67000",
       "m2": 7423,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1713,6 +1742,7 @@
       "tipo": "Piso",
       "precio": "185500",
       "m2": 110,
+      "m2Parcela": null,
       "habitaciones": 3,
       "banos": 1,
       "fotos": [
@@ -1773,6 +1803,7 @@
       "tipo": "Piso",
       "precio": "135000",
       "m2": 47,
+      "m2Parcela": null,
       "habitaciones": 2,
       "banos": 1,
       "fotos": [
@@ -1837,6 +1868,7 @@
       "tipo": "Finca rústica",
       "precio": "35000",
       "m2": 9772,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1885,6 +1917,7 @@
       "tipo": "Dúplex",
       "precio": "299000",
       "m2": 103,
+      "m2Parcela": null,
       "habitaciones": 3,
       "banos": 2,
       "fotos": [
@@ -1944,6 +1977,7 @@
       "tipo": "Finca rústica",
       "precio": "24000",
       "m2": 799,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -1994,6 +2028,7 @@
       "tipo": "Finca rústica",
       "precio": "45000",
       "m2": 15084,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -2053,6 +2088,7 @@
       "tipo": "Estudio",
       "precio": "118000",
       "m2": 42,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": 1,
       "fotos": [
@@ -2110,6 +2146,7 @@
       "tipo": "Casa / Chalet",
       "precio": "995000",
       "m2": 308,
+      "m2Parcela": 361,
       "habitaciones": 4,
       "banos": 3,
       "fotos": [
@@ -2169,6 +2206,7 @@
       "tipo": "Garaje / Parking",
       "precio": "29000",
       "m2": 23,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -2212,6 +2250,7 @@
       "tipo": "Piso",
       "precio": "144000",
       "m2": 56,
+      "m2Parcela": null,
       "habitaciones": 1,
       "banos": 1,
       "fotos": [
@@ -2259,6 +2298,7 @@
       "tipo": "Piso",
       "precio": "160000",
       "m2": 62,
+      "m2Parcela": null,
       "habitaciones": 1,
       "banos": 1,
       "fotos": [
@@ -2322,6 +2362,7 @@
       "tipo": "Piso",
       "precio": "140000",
       "m2": 53,
+      "m2Parcela": null,
       "habitaciones": 1,
       "banos": 1,
       "fotos": [
@@ -2382,6 +2423,7 @@
       "tipo": "Finca rústica",
       "precio": "55000",
       "m2": 12900,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -2424,6 +2466,7 @@
       "tipo": "Garaje / Parking",
       "precio": "250000",
       "m2": 485,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
@@ -2475,6 +2518,7 @@
       "tipo": "Finca rústica",
       "precio": "35000",
       "m2": 4968,
+      "m2Parcela": null,
       "habitaciones": "",
       "banos": null,
       "fotos": [
