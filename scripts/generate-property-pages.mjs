@@ -218,10 +218,14 @@ function textosSeoLang(p, lang) {
     else if (conRasgo && hab) r = ` de ${hab} hab.`;
     return `${tipo}${r} en venda a ${sitioCorto}`;
   };
+  // Variante corta (sin "en venta"): conserva el precio, que es lo que distingue fichas parecidas
+  const corta = (conRasgo) => venta(conRasgo).replace(lang === 'en' ? ' for sale in ' : lang === 'fr' ? ' à vendre à ' : ' en venda a ', lang === 'en' ? ' in ' : lang === 'fr' ? ' à ' : ' a ');
   const intentos = [
     venta(true) + (precio ? ' · ' + precio : ''),
+    corta(true) + (precio ? ' · ' + precio : ''),
     venta(true),
     venta(false) + (precio ? ' · ' + precio : ''),
+    corta(false) + (precio ? ' · ' + precio : ''),
     venta(false),
   ].map((x) => x.replace(/\s+/g, ' ').trim());
   let title = intentos.find((x) => x.length <= 60) || cortar(intentos[intentos.length - 1], 60);
