@@ -60,6 +60,12 @@ for (const p of data.propiedades || []) {
     if (nuevo !== p[campo]) { p[campo] = nuevo; cambios++; }
   }
   if (!String(p.titulo || '').trim()) { p.titulo = tituloPorDefecto(p); rellenados++; }
+  // Nombres de barrio unificados en los datos: Santa Margarida (no Margarita) y Mas Matas (no Mates)
+  for (const campo of ['zona', 'poblacion']) {
+    if (typeof p[campo] !== 'string') continue;
+    const n = p[campo].replace(/Santa\s+Margarita/gi, 'Santa Margarida').replace(/\bMas\s+Mates\b/gi, 'Mas Matas');
+    if (n !== p[campo]) { p[campo] = n; cambios++; }
+  }
 }
 fs.writeFileSync(FILE, JSON.stringify(data, null, 2));
 console.log(`Títulos normalizados: ${cambios} cambios, ${rellenados} títulos vacíos rellenados`);

@@ -175,6 +175,7 @@ function main() {
     if (!ref) continue;
 
     const seo = textosSeo(p);
+    if (p.vendido) seo.title = cortar('Vendida · ' + seo.title.replace(/ · [\d.]+ €$/, '').replace(' en venta en ', ' en '), 60);
     const titulo = esc(seo.title);
     const descripcionLimpia = limpiarTexto(p.descripcion);
     const descripcionCorta = esc(seo.desc);
@@ -201,7 +202,7 @@ function main() {
       `<meta property="og:image" content="${esc(foto || SITE_URL + '/og-image.jpg')}">`,
       `<meta property="og:url" content="${url}">`,
       `<meta name="twitter:card" content="summary_large_image">`,
-      `<meta name="robots" content="${vendido ? 'noindex,follow' : 'index,follow'}">`,
+      `<meta name="robots" content="index,follow">`,
     ].filter(Boolean).join('\n');
     pagina = pagina.replace(
       `<meta name="description" content="${descripcionCorta}">`,

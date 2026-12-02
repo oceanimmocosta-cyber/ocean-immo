@@ -789,6 +789,8 @@
   }
   .similar-section{background:var(--sand);border-top:1px solid var(--sand-deep)}
   .similar-sub{color:var(--muted);margin-bottom:26px;margin-top:-6px}
+  .similar-more{margin-top:22px;text-align:center}
+  .similar-more a{font-weight:600;color:var(--teal,#0e8a96);text-decoration:underline;text-underline-offset:3px}
   .energy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
   .energy-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
   .energy-letter{

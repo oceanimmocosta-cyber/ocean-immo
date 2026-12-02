@@ -133,5 +133,59 @@ for (const f of ['servicios.html', 'aviso-legal.html', 'privacidad.html', 'cooki
   const h2 = vaciar(vaciar(h, /<div class="prop-grid scrollable" id="propGrid">/), /<div[^>]*id="comprar-grid"[^>]*>/);
   if (h2 !== h) fs.writeFileSync(f, h2);
 }
+
+// ---------- Propiedades similares en cada ficha (propiedades/REF.html) ----------
+// 6 fichas con enlace real: primero de la misma zona, luego del mismo tipo, luego de precio parecido,
+// más un enlace a la página de la zona. (Mismos criterios que fillSimilarProperties() en assets/app.js.)
+const normTxt = (x) => String(x == null ? '' : x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/margarita/g, 'margarida');
+const zonaClave = (p) => { const z = normTxt(p.zona); return (z === 'centro' || !z) ? normTxt(p.poblacion) : z; };
+function tipoGrupo(p) {
+  const t = normTxt(p.tipo);
+  if (/piso|atico|duplex|estudio|casa|chalet|adosad/.test(t)) return 'vivienda';
+  if (/finca|solar|rustica|urbano|terreno/.test(t)) return 'terreno';
+  if (/garaje|parking/.test(t)) return 'garaje';
+  return t || 'otro';
+}
+const tipoExacto = (p) => { const t = normTxt(p.tipo); return /casa|chalet|adosad/.test(t) ? 'casa' : /piso|atico|duplex|estudio/.test(t) ? 'piso' : t; };
+const precioDe = (p) => { const n = typeof p.precio === 'string' ? parseFloat(p.precio.replace(/[^\d.,-]/g, '').replace(',', '.')) : p.precio; return isNaN(n) ? null : n; };
+const ZONAS_SIM = { 'santa-margarida': 'Santa Margarida', empuriabrava: 'Empuriabrava', roses: 'Roses' };
+function zonaSlugDe(p) {
+  const z = normTxt(p.zona), pob = normTxt(p.poblacion);
+  if (z.includes('margarida') || pob.includes('margarida')) return 'santa-margarida';
+  if (z.includes('empuriabrava') || pob.includes('empuriabrava')) return 'empuriabrava';
+  if (pob === 'roses' || z === 'roses') return 'roses';
+  return null;
+}
+function similares(p) {
+  const zc = zonaClave(p), tg = tipoGrupo(p), te = tipoExacto(p), pr = precioDe(p);
+  return ventas
+    .filter((q) => q.referencia !== p.referencia && !q.vendido)
+    .map((q) => { const d = precioDe(q); return { q, sc: (zonaClave(q) === zc ? 0 : 8) + (tipoGrupo(q) === tg ? 0 : 4) + (tipoExacto(q) === te ? 0 : 1), pd: (d == null || pr == null) ? 1e12 : Math.abs(d - pr) }; })
+    .sort((a, b) => (a.sc - b.sc) || (a.pd - b.pd))
+    .slice(0, 6).map((x) => x.q);
+}
+let nSim = 0;
+if (fs.existsSync('propiedades')) {
+  const porRef = new Map(records.map((p) => [String(p.referencia || '').replace(/[^a-zA-Z0-9_-]/g, ''), p]));
+  for (const f of fs.readdirSync('propiedades')) {
+    if (!f.endsWith('.html')) continue;
+    const p = porRef.get(f.slice(0, -5));
+    const file = path.join('propiedades', f);
+    let html = fs.readFileSync(file, 'utf8');
+    if (!p || (p.operacion || '').toLowerCase() !== 'venta' || !html.includes('id="d-similar-grid"')) continue;
+    const r = rellenar(html, /<div class="prop-grid scrollable" id="d-similar-grid">/, similares(p));
+    if (!r) continue;
+    html = r.replace('<section class="sec similar-section" id="d-similar" style="display:none">', '<section class="sec similar-section" id="d-similar">');
+    // enlace "Ver todas las propiedades en <zona>" (solo si esa página de zona existe)
+    const slug = zonaSlugDe(p);
+    const hayZona = slug && fs.existsSync(`zonas/${slug}.html`);
+    const enlace = hayZona
+      ? `<p class="similar-more" id="d-similar-more"><a id="d-similar-more-link" href="/zonas/${slug}.html"><span>Ver todas las propiedades en</span><span id="d-similar-more-name"> ${ZONAS_SIM[slug]}</span></a></p>`
+      : `<p class="similar-more" id="d-similar-more"><a id="d-similar-more-link" href="/comprar.html"><span>Ver todas las propiedades en venta</span><span id="d-similar-more-name"></span></a></p>`;
+    html = html.replace(/<p class="similar-more" id="d-similar-more"[^>]*>[\s\S]*?<\/p>/, enlace);
+    fs.writeFileSync(file, html);
+    nSim++;
+  }
+}
 for (const d of ['propiedades', 'servicios', 'zonas', 'en', 'fr', 'ca']) limpiar(d, true);
-console.log(`Tarjetas de propiedades escritas en el HTML de ${n} páginas`);
+console.log(`Tarjetas de propiedades escritas en el HTML de ${n} páginas · similares en ${nSim} fichas`);

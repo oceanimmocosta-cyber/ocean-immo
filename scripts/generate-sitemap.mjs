@@ -28,7 +28,10 @@ function buscarHtml() {
   for (const l of IDIOMAS) rutas.push(...listarHtml(`${l}/zonas`));
   // Las páginas marcadas "noindex" (p. ej. propiedades vendidas) no deben estar en el sitemap:
   // Google avisa de "Excluida por una etiqueta noindex" si una URL del sitemap no se puede indexar.
-  const indexable = (ruta) => !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(fs.readFileSync(ruta, 'utf8'));
+  const indexable = (ruta) => {
+    const h = fs.readFileSync(ruta, 'utf8');
+    return !/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(h) && !h.includes('<!--oc-redirect-->');
+  };
   return rutas.filter(indexable).map((ruta) => ({ ruta, mtime: fs.statSync(ruta).mtime }));
 }
 
