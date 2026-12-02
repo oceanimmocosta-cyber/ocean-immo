@@ -30,10 +30,10 @@ const TEXTOS = {
   comprar: {
     ca: { title: "Propietats en venda a Roses i la Costa Brava",
           desc: "Pisos, cases, terrenys i locals en venda a Roses i la Costa Brava. Cartera actualitzada cada dia, amb atenció en espanyol, català, francès i anglès." },
-    en: { title: "Properties for sale in Roses and the Costa Brava",
-          desc: "Apartments, houses, land and commercial premises for sale in Roses and the Costa Brava. Portfolio updated daily, with service in Spanish, Catalan, French and English." },
-    fr: { title: "Biens immobiliers à vendre à Roses et sur la Costa Brava",
-          desc: "Appartements, maisons, terrains et locaux commerciaux à vendre à Roses et sur la Costa Brava. Portefeuille mis à jour chaque jour, avec un service en espagnol, catalan, français et anglais." },
+    en: { title: "Properties for sale in Roses, Costa Brava",
+          desc: "Apartments, houses, land and commercial premises for sale in Roses and the Costa Brava. Updated daily. Service in Spanish, Catalan, French, English." },
+    fr: { title: "Biens à vendre à Roses et sur la Costa Brava",
+          desc: "Appartements, maisons, terrains et locaux à vendre à Roses et sur la Costa Brava. Mis à jour chaque jour. Service en espagnol, catalan, français, anglais." },
   },
 };
 const MIGAS = {

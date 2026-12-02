@@ -117,8 +117,8 @@ function main() {
 
   // Página /servicios.html (sin filtro), al mismo nivel que index.html.
   {
-    const titulo = 'Servicios inmobiliarios en Roses: NIE, cédula, certificado energético';
-    const descripcion = 'Valoraciones gratuitas, gestión de NIE, cédula de habitabilidad, certificado energético, seguros e hipotecas. Ocean Immo te acompaña en todo el proceso en Roses y la Costa Brava.';
+    const titulo = 'Servicios inmobiliarios en Roses: NIE y cédula';
+    const descripcion = 'Valoración gratuita, NIE, cédula de habitabilidad, certificado energético, seguros e hipotecas en Roses y la Costa Brava. Te acompañamos.';
     let pagina = indexHtml;
     pagina = pagina.replace(tituloOriginalMatch[0], `<title>${esc(titulo)} · Ocean Immo</title>`);
     pagina = pagina.replace(descOriginalMatch[0], `<meta name="description" content="${esc(descripcion)}">`);

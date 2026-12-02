@@ -40,8 +40,8 @@ const HOME_TITLE = {
 };
 const COMPRAR_TITLE = {
   ca: "Propietats en venda a Roses i la Costa Brava · Ocean Immo",
-  en: "Properties for sale in Roses and the Costa Brava · Ocean Immo",
-  fr: "Biens immobiliers à vendre à Roses et sur la Costa Brava · Ocean Immo",
+  en: "Properties for sale in Roses, Costa Brava · Ocean Immo",
+  fr: "Biens à vendre à Roses et sur la Costa Brava · Ocean Immo",
 };
 const MIGAS_FALLBACK = { es: { inicio: 'Inicio', comprar: 'Comprar' } };
 
@@ -167,10 +167,12 @@ function main() {
             url,
           }) + '\n</head>'
       );
+      // El título de la zona (H1 de la página) ya escrito en el HTML; antes lo rellenaba solo el JavaScript.
+      pagina = pagina.replace('<h2 id="zona-h1" class="pg-title"></h2>', () => `<h2 id="zona-h1" class="pg-title">${esc(z.h1)}</h2>`);
       // Contenido visible también sin JavaScript (buscadores simples, vistas previas).
       pagina = pagina.replace(
         '</body>',
-        () => `<noscript><div style="max-width:760px;margin:0 auto;padding:120px 20px 60px;font-family:sans-serif"><h1>${esc(z.h1)}</h1><p>${esc(z.lead)}</p><h2>${esc(z.h2texto)}</h2>${z.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<p><a href="${nivel}${lang === 'es' ? '' : lang + '/'}comprar.html">${esc(ui.verTodas || 'Ver todas las propiedades')}</a></p></div></noscript>\n</body>`
+        () => `<noscript><div style="max-width:760px;margin:0 auto;padding:120px 20px 60px;font-family:sans-serif"><h2>${esc(z.h1)}</h2><p>${esc(z.lead)}</p><h2>${esc(z.h2texto)}</h2>${z.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<p><a href="${nivel}${lang === 'es' ? '' : lang + '/'}comprar.html">${esc(ui.verTodas || 'Ver todas las propiedades')}</a></p></div></noscript>\n</body>`
       );
       // Más adentro que index.html: subimos las rutas relativas (1 nivel en español, 2 en los otros idiomas).
       pagina = pagina.replace(/(["'(])\.\//g, `$1${nivel}`);

@@ -701,6 +701,7 @@
     var lbImg=document.getElementById('d-lightbox-img');
     if(lbImg && galImages.length && document.getElementById('d-lightbox').classList.contains('open')){
       lbImg.src=galImages[galIndex];
+      lbImg.alt=(galAlt||'')+(galImages.length>1?' – foto '+(galIndex+1)+' de '+galImages.length:'');
     }
   }
   function initGallery(images, altBase){
@@ -732,6 +733,7 @@
       if(e){ e.preventDefault(); e.stopPropagation(); }
       if(!galImages.length) return;
       document.getElementById('d-lightbox-img').src = galImages[galIndex];
+      document.getElementById('d-lightbox-img').alt = (galAlt||'')+(galImages.length>1?' – foto '+(galIndex+1)+' de '+galImages.length:'');
       lb.classList.add('open');
     }
     function closeLightbox(){ lb.classList.remove('open'); }
