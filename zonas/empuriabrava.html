@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=5">
+<link rel="stylesheet" href="/assets/app.css?v=6">
 <link rel="stylesheet" href="/assets/navidad.css?v=1" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/navidad.css?v=1"></noscript>
 <script type="application/ld+json">
@@ -191,14 +191,24 @@
       <button class="back-home" data-zona-back="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver</button>
       <span class="eyebrow" id="zona-eyebrow">Zonas</span>
       <h1 id="zona-h1" class="pg-title">Casas y pisos en venta en Empuriabrava</h1>
-      <p id="zona-lead"></p>
+      <p id="zona-lead">La mayor marina residencial de Europa: canales navegables y, en muchas casas, el amarre en la puerta.</p>
     </div>
   </section>
-  <section class="sec" style="padding-bottom:40px">
+  <section class="sec" style="padding-top:10px;padding-bottom:30px">
+    <div class="wrap">
+      <div class="zona-head">
+        <div><h2 id="zona-h2props">Propiedades en venta en Empuriabrava</h2><p id="zona-count"></p></div>
+        <a href="/comprar.html" data-page="comprar" class="btn btn-ghost" id="zona-vertodas">Ver todas las propiedades</a>
+      </div>
+      <div class="prop-grid" id="zona-grid"></div>
+      <div class="pagination" id="zona-pagination"></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:30px;padding-bottom:40px">
     <div class="wrap zona-grid">
       <div class="zona-text">
-        <h2 id="zona-h2texto"></h2>
-        <div id="zona-texto"></div>
+        <h2 id="zona-h2texto">Cómo es vivir en Empuriabrava</h2>
+        <div id="zona-texto"><p>Empuriabrava, en el término de Castelló d&#39;Empúries, es considerada la mayor marina residencial de Europa. Se proyectó en 1964 y se terminó en 1975, y está atravesada por decenas de kilómetros de canales navegables, con muchas casas que tienen amarre propio.</p><p>Está rodeada por el Parque Natural dels Aiguamolls de l&#39;Empordà y tiene un aeródromo con paracaidismo y otros deportes aéreos. Encaja con quien quiere tener el barco en la puerta de casa, ya sea para segunda residencia o para jubilarse.</p></div>
       </div>
       <aside class="zona-facts">
         <h3 id="zona-h2datos"></h3>
@@ -206,14 +216,12 @@
       </aside>
     </div>
   </section>
-  <section class="sec" style="padding-top:30px">
+  <section class="sec zona-extra" id="zona-extra" hidden style="padding-top:0;padding-bottom:40px">
     <div class="wrap">
-      <div class="zona-head">
-        <div><h2 id="zona-h2props"></h2><p id="zona-count"></p></div>
-        <a href="/comprar.html" data-page="comprar" class="btn btn-ghost" id="zona-vertodas">Ver todas las propiedades</a>
-      </div>
-      <div class="prop-grid" id="zona-grid"></div>
-      <div class="pagination" id="zona-pagination"></div>
+      <div id="zona-dist"></div>
+      <div id="zona-faq"></div>
+      <div id="zona-val"></div>
+      <div id="zona-fuentes"></div>
     </div>
   </section>
   <section class="sec" id="zona-otras" style="padding-top:0;padding-bottom:60px">
@@ -378,7 +386,7 @@
 </div>
 
 <script src="/assets/app.js?v=17"></script>
-<script src="/assets/extras.js?v=1"></script>
+<script src="/assets/extras.js?v=2"></script>
 
 
 <!-- ===== DECORACIÓN NAVIDEÑA (quitar este bloque entero para desactivarla) ===== -->
@@ -386,6 +394,5 @@
 <canvas id="oi-snow" aria-hidden="true"></canvas>
 <script src="/assets/navidad.js?v=1"></script>
 <!-- ===== FIN DECORACIÓN NAVIDEÑA ===== -->
-<noscript><div style="max-width:760px;margin:0 auto;padding:120px 20px 60px;font-family:sans-serif"><h2>Casas y pisos en venta en Empuriabrava</h2><p>La mayor marina residencial de Europa: canales navegables y, en muchas casas, el amarre en la puerta.</p><h2>Cómo es vivir en Empuriabrava</h2><p>Empuriabrava, en el término de Castelló d&#39;Empúries, es considerada la mayor marina residencial de Europa. Se proyectó en 1964 y se terminó en 1975, y está atravesada por decenas de kilómetros de canales navegables, con muchas casas que tienen amarre propio.</p><p>Está rodeada por el Parque Natural dels Aiguamolls de l&#39;Empordà y tiene un aeródromo con paracaidismo y otros deportes aéreos. Encaja con quien quiere tener el barco en la puerta de casa, ya sea para segunda residencia o para jubilarse.</p><p><a href="../comprar.html">Ver todas las propiedades</a></p></div></noscript>
 </body>
 </html>

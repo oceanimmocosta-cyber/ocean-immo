@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=5">
+<link rel="stylesheet" href="/assets/app.css?v=6">
 <link rel="stylesheet" href="/assets/navidad.css?v=1" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/navidad.css?v=1"></noscript>
 <script type="application/ld+json">
@@ -187,7 +187,17 @@
       <p id="zona-lead"></p>
     </div>
   </section>
-  <section class="sec" style="padding-bottom:40px">
+  <section class="sec" style="padding-top:10px;padding-bottom:30px">
+    <div class="wrap">
+      <div class="zona-head">
+        <div><h2 id="zona-h2props"></h2><p id="zona-count"></p></div>
+        <a href="/comprar.html" data-page="comprar" class="btn btn-ghost" id="zona-vertodas">Ver todas las propiedades</a>
+      </div>
+      <div class="prop-grid" id="zona-grid"></div>
+      <div class="pagination" id="zona-pagination"></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:30px;padding-bottom:40px">
     <div class="wrap zona-grid">
       <div class="zona-text">
         <h2 id="zona-h2texto"></h2>
@@ -199,14 +209,12 @@
       </aside>
     </div>
   </section>
-  <section class="sec" style="padding-top:30px">
+  <section class="sec zona-extra" id="zona-extra" hidden style="padding-top:0;padding-bottom:40px">
     <div class="wrap">
-      <div class="zona-head">
-        <div><h2 id="zona-h2props"></h2><p id="zona-count"></p></div>
-        <a href="/comprar.html" data-page="comprar" class="btn btn-ghost" id="zona-vertodas">Ver todas las propiedades</a>
-      </div>
-      <div class="prop-grid" id="zona-grid"></div>
-      <div class="pagination" id="zona-pagination"></div>
+      <div id="zona-dist"></div>
+      <div id="zona-faq"></div>
+      <div id="zona-val"></div>
+      <div id="zona-fuentes"></div>
     </div>
   </section>
   <section class="sec" id="zona-otras" style="padding-top:0;padding-bottom:60px">
@@ -371,7 +379,7 @@
 </div>
 
 <script src="/assets/app.js?v=17"></script>
-<script src="/assets/extras.js?v=1"></script>
+<script src="/assets/extras.js?v=2"></script>
 
 
 <!-- ===== DECORACIÓN NAVIDEÑA (quitar este bloque entero para desactivarla) ===== -->
