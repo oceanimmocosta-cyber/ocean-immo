@@ -895,7 +895,7 @@
     if(featsH2) featsH2.style.display = feats.length ? '' : 'none';
     var mapPoblacion = poblacion || 'Roses';
     var mapQuery = (zone && zone.trim().toLowerCase()!==mapPoblacion.trim().toLowerCase()) ? (zone+', '+mapPoblacion) : mapPoblacion;
-    document.getElementById('d-map').src='https://www.google.com/maps?q='+encodeURIComponent(mapQuery+', Girona')+'&output=embed';
+    document.getElementById('d-map').src='https://maps.google.com/maps?q='+encodeURIComponent(mapQuery+', Girona')+'&hl=es&z=15&output=embed';
     fillEnergyCert(card);
     var msg=document.getElementById('d-cta-msg'); if(msg) msg.value=buildMsg(refTxt||title);
     var propField=document.getElementById('d-cta-prop'); if(propField) propField.value=title+(refTxt?' – '+refTxt:'')+(zone?' ('+zone+')':'');
