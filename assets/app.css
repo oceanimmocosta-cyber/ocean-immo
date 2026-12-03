@@ -2,7 +2,7 @@
   :root{
     --navy:#1A2E43;
     --navy-deep:#101D2A;
-    --turquoise:#039BA5;
+    --turquoise:#02838C;
     --turquoise-dark:#027981;
     --gold:#FBC647;
     --gold-soft:#FCD67B;
@@ -61,7 +61,7 @@
   .btn-navy:hover{background:var(--navy-deep)}
   .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
   .btn-ghost:hover{border-color:var(--turquoise);color:var(--turquoise-dark)}
-  .btn-wa{background:var(--whatsapp);color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.32)}
+  .btn-wa{background:var(--whatsapp);color:var(--navy-deep);box-shadow:0 10px 24px rgba(37,211,102,.32)}
   .btn-wa:hover{background:#1EBE5A}
 
   /* ===== HEADER ===== */
@@ -187,7 +187,7 @@
   .search-card{
     background:#fff;border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow-lg);
   }
-  .search-card h3{font-size:1.24rem;margin-bottom:6px}
+  .search-card h2,.search-card h3{font-size:1.24rem;margin-bottom:6px}
   .search-card .sc-sub{font-size:.88rem;color:var(--muted);margin-bottom:22px}
   .search-tabs{display:flex;background:var(--sand);border-radius:100px;padding:4px;margin-bottom:20px}
   .search-tabs button{
@@ -526,7 +526,7 @@
   .corner-ribbon span{position:absolute;display:block;width:190px;left:-50px;top:30px;transform:rotate(-45deg);padding:5px 0;text-align:center;
     color:#fff;font-size:.86rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 3px 8px rgba(0,0,0,.28)}
   .corner-ribbon.sold span{background:#D93025}
-  .corner-ribbon.reserved span{background:#F2A900;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .corner-ribbon.reserved span{background:#F2A900;color:#1A2E43;text-shadow:none}
 
   .sold-notice{
     background:#FBEAE9;border:1px solid #E8B4AF;color:#8a2d24;border-radius:var(--radius);
@@ -795,7 +795,7 @@
   .similar-section{background:var(--sand);border-top:1px solid var(--sand-deep)}
   .similar-sub{color:var(--muted);margin-bottom:26px;margin-top:-6px}
   .similar-more{margin-top:22px;text-align:center}
-  .similar-more a{font-weight:600;color:var(--teal,#0e8a96);text-decoration:underline;text-underline-offset:3px}
+  .similar-more a{font-weight:600;color:var(--turquoise-dark);text-decoration:underline;text-underline-offset:3px}
   .energy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px}
   .energy-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
   .energy-letter{
@@ -847,7 +847,7 @@
   .foot-socials a{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;transition:.25s}
   .foot-socials a:hover{background:var(--turquoise);transform:translateY(-3px)}
   .foot-socials a svg{width:18px;height:18px}
-  .foot-col h4{color:#fff;font-family:var(--body);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+  .foot-col h4,.foot-col .foot-h{color:#fff;font-family:var(--body);font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
   .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
   .foot-col ul a{font-size:.9rem;transition:color .2s}
   .foot-col ul a:hover{color:var(--turquoise)}

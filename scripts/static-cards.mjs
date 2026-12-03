@@ -53,7 +53,7 @@ function card(p, lang = 'es') {
   const href = ref ? '/' + (lang === 'es' ? '' : lang + '/') + SEG[lang] + '/' + encodeURIComponent(ref) + '.html' : '#';
   return `<article class="prop${vendido ? ' is-sold' : ''}${(vendido || reservado) ? ' has-ribbon' : ''}" data-vendido="${vendido}" data-reservado="${reservado}" data-poblacion="${esc(poblacion)}" data-tipo="${esc(p.tipo || '')}" data-title-es="${esc(title)}" data-m2="${esc(p.m2 || '')}" data-hab="${esc(p.habitaciones || '')}" data-banos="${esc(p.banos || '')}">` +
     `<div class="prop-img" data-gallery="${esc(photos[0])}" data-gallery-full="${esc(photos[0])}">` +
-    `<img src="${esc(photos[0])}" alt="${esc(title)}" loading="lazy" decoding="async">${MINI_ARROWS}` +
+    `<img src="${esc(photos[0])}" alt="${esc(title)}" width="400" height="220" loading="lazy" decoding="async">${MINI_ARROWS}` +
     `<span class="prop-op ${opClass}">${isVenta ? T('Venta', lang) : T('Alquiler', lang)}</span>${modBadge}${ribbon}</div>` +
     `<div class="prop-body"><div class="prop-price">${esc(fmtPrice(p.precio))}${priceSuffix}</div>` +
     `<div class="prop-title">${esc(title)}</div><div class="prop-zone">${esc(zone)}</div><div class="prop-ref">Ref. ${esc(ref)}</div>` +

@@ -1302,7 +1302,7 @@
       return '' +
       '<article class="prop'+(vendido?' is-sold':'')+((vendido||reservado)?' has-ribbon':'')+'" data-vendido="'+(vendido?'true':'false')+'" data-reservado="'+(reservado?'true':'false')+'" data-poblacion="'+esc(poblacion)+'" data-tipo="'+esc(tipoVal)+'" data-year="'+esc(year)+'" data-feats="'+esc(featsAttr)+'" data-title-es="'+esc(title)+'" data-title-ca="'+esc(titleCa)+'" data-title-fr="'+esc(titleFr)+'" data-title-en="'+esc(titleEn)+'" data-desc="'+esc(descVal)+'" data-desc-ca="'+esc(descCaVal)+'" data-desc-fr="'+esc(descFrVal)+'" data-desc-en="'+esc(descEnVal)+'" data-m2="'+esc(m2||'')+'" data-hab="'+esc(hab||'')+'" data-banos="'+esc(banos||'')+'" data-parcela="'+esc(p.m2Parcela||'')+'" data-e-consl="'+esc(eConsL)+'" data-e-consv="'+esc(eConsV)+'" data-e-emil="'+esc(eEmiL)+'" data-e-emiv="'+esc(eEmiV)+'">' +
         '<div class="prop-img" data-gallery="'+esc(gallery)+'" data-gallery-full="'+esc(galleryFullAttr)+'">' +
-          '<img src="'+esc(galleryThumbs[0])+'" alt="'+esc(titleShown)+'" loading="lazy" decoding="async">' +
+          '<img src="'+esc(galleryThumbs[0])+'" alt="'+esc(titleShown)+'" width="400" height="220" loading="lazy" decoding="async">' +
           MINI_ARROWS +
           '<span class="prop-op '+opClass+'">'+opText+'</span>'+modBadge+soldBadge +
         '</div>' +
