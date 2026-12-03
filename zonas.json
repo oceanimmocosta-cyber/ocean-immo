@@ -59,21 +59,23 @@
       "hero": "roses-hero.jpg",
       "dato": "Parque Natural Cap de Creus",
       "iconoDato": "mount",
-      "titulo": "Casas y pisos en venta en Roses, Costa Brava · Ocean Immo",
-      "descripcion": "Pisos, casas y apartamentos en venta en Roses: cerca del mar, en el centro y en barrios como Santa Margarida o Puig Rom. Inmobiliaria local.",
+      "titulo": "Casas y pisos en venta en Roses, Costa Brava",
+      "descripcion": "Casas, pisos y apartamentos en venta en Roses: casco antiguo, puerto, playa y Cap de Creus, con vida todo el año. Ocean Immo.",
       "h1": "Casas y pisos en venta en Roses",
-      "lead": "Un pueblo con vida todo el año, entre el mar y la montaña del Cap de Creus.",
+      "lead": "Un pueblo de mar con vida todo el año, entre la bahía y la montaña del Cap de Creus.",
       "h2texto": "Cómo es vivir en Roses",
       "texto": [
-        "Con unos 20.000 habitantes todo el año, es el municipio más grande del Golfo de Roses, y en verano su población se multiplica. Reúne casco antiguo, puerto, playa y comercio, y a su espalda tiene montaña: el Parque Natural del Cap de Creus ocupa aproximadamente la mitad del término municipal, con sierras, calas y senderos.",
-        "Al tener vida todo el año, sirve tanto para vivir como para segunda residencia o inversión. Dentro conviven barrios muy distintos, desde el centro hasta zonas residenciales tranquilas con villas y vistas a la bahía, como Canyelles y Puig Rom."
+        "Roses tiene unos 20.000 habitantes y es el segundo municipio más poblado del Alt Empordà, después de Figueres. Su economía gira en torno a los servicios y la hostelería, con comercio, restaurantes y puerto en el propio pueblo.",
+        "**Historia y patrimonio.** La Ciutadella es una fortaleza renacentista del siglo XVI que mandó construir Carlos V para defender la bahía de piratas y corsarios. Dentro conserva restos de la ciudad griega de Rhode, un barrio helenístico, una villa romana y un monasterio románico. En la punta de la Poncella está el castillo de la Trinitat, también del siglo XVI, con el faro a sus pies.",
+        "**Mar y montaña.** El Parque Natural del Cap de Creus, creado en 1998, ocupa unos 22 km² del término municipal, aproximadamente la mitad. Hay senderos, calas y sierras a pocos minutos del pueblo, y varias playas del municipio han tenido Bandera Azul.",
+        "**Verano e invierno.** En verano la población no residente supera a la residente: en el tercer trimestre de 2022 fue el 71,9 % del total, según el Ayuntamiento. En invierno el pueblo sigue funcionando con sus unos 20.000 vecinos. Dentro del municipio hay barrios muy distintos, desde el centro hasta zonas residenciales como Santa Margarida, Puig Rom y Canyelles."
       ],
       "h2datos": "Roses de un vistazo",
       "hechos": [
         {
           "icono": "people",
           "t": "Unos 20.000 habitantes",
-          "d": "Vida todo el año; en verano la población se multiplica"
+          "d": "Vida todo el año"
         },
         {
           "icono": "leaf",
@@ -88,7 +90,7 @@
         {
           "icono": "home",
           "t": "Barrios muy distintos",
-          "d": "Del centro a zonas tranquilas como Canyelles y Puig Rom"
+          "d": "Del centro a zonas residenciales como Santa Margarida, Puig Rom y Canyelles"
         }
       ],
       "h2props": "Propiedades en venta en Roses",
@@ -96,21 +98,23 @@
       "i18n": {
         "ca": {
           "dato": "Parc Natural del Cap de Creus",
-          "titulo": "Cases i pisos en venda a Roses, Costa Brava · Ocean Immo",
-          "descripcion": "Pisos, cases i apartaments en venda a Roses: a prop del mar, al centre i en barris com Santa Margarida o Puig Rom. Immobiliària local.",
+          "titulo": "Cases i pisos en venda a Roses, Costa Brava",
+          "descripcion": "Cases, pisos i apartaments en venda a Roses: nucli antic, port, platja i Cap de Creus, amb vida tot l'any. Ocean Immo.",
           "h1": "Cases i pisos en venda a Roses",
-          "lead": "Un poble amb vida tot l'any, entre el mar i la muntanya del Cap de Creus.",
+          "lead": "Un poble de mar amb vida tot l'any, entre la badia i la muntanya del Cap de Creus.",
           "h2texto": "Com és viure a Roses",
           "texto": [
-            "Amb uns 20.000 habitants tot l'any, és el municipi més gran del Golf de Roses, i a l'estiu la seva població es multiplica. Reuneix nucli antic, port, platja i comerç, i a l'esquena té muntanya: el Parc Natural del Cap de Creus ocupa aproximadament la meitat del terme municipal, amb serres, cales i senders.",
-            "Com que té vida tot l'any, serveix tant per viure-hi com per a segona residència o inversió. Dins hi conviuen barris molt diferents, des del centre fins a zones residencials tranquil·les amb vil·les i vistes a la badia, com Canyelles i Puig Rom."
+            "Roses té uns 20.000 habitants i és el segon municipi més poblat de l'Alt Empordà, després de Figueres. La seva economia gira entorn dels serveis i l'hostaleria, amb comerç, restaurants i port al mateix poble.",
+            "**Història i patrimoni.** La Ciutadella és una fortalesa renaixentista del segle XVI que va fer construir Carles V per defensar la badia de pirates i corsaris. A dins conserva restes de la ciutat grega de Rhode, un barri hel·lenístic, una vil·la romana i un monestir romànic. A la punta de la Poncella hi ha el castell de la Trinitat, també del segle XVI, amb el far als seus peus.",
+            "**Mar i muntanya.** El Parc Natural del Cap de Creus, creat el 1998, ocupa uns 22 km² del terme municipal, aproximadament la meitat. Hi ha camins, cales i serres a pocs minuts del poble, i diverses platges del municipi han tingut Bandera Blava.",
+            "**Estiu i hivern.** A l'estiu la població no resident supera la resident: el tercer trimestre del 2022 va ser el 71,9 % del total, segons l'Ajuntament. A l'hivern el poble continua funcionant amb els seus uns 20.000 veïns. Dins del municipi hi ha barris molt diferents, des del centre fins a zones residencials com Santa Margarida, Puig Rom i Canyelles."
           ],
           "h2datos": "Roses d'un cop d'ull",
           "hechos": [
             {
               "icono": "people",
               "t": "Uns 20.000 habitants",
-              "d": "Vida tot l'any; a l'estiu la població es multiplica"
+              "d": "Vida tot l'any"
             },
             {
               "icono": "leaf",
@@ -125,29 +129,105 @@
             {
               "icono": "home",
               "t": "Barris molt diferents",
-              "d": "Del centre a zones tranquil·les com Canyelles i Puig Rom"
+              "d": "Del centre a zones residencials com Santa Margarida, Puig Rom i Canyelles"
             }
           ],
           "h2props": "Propietats en venda a Roses",
-          "cta": "Busques a Roses?"
+          "cta": "Busques a Roses?",
+          "distancias": {
+            "h2": "Distàncies des del centre de Roses",
+            "nota": "Per carretera, aproximades i sense trànsit.",
+            "items": [
+              {
+                "t": "Figueres",
+                "d": "Uns 18 km, uns 20 minuts"
+              },
+              {
+                "t": "La Jonquera (frontera amb França)",
+                "d": "Uns 40 km, uns 30 minuts"
+              },
+              {
+                "t": "Girona",
+                "d": "Uns 57 km, uns 50 minuts"
+              },
+              {
+                "t": "Barcelona",
+                "d": "Uns 152 km, 1 h 45 min"
+              }
+            ]
+          },
+          "faq": {
+            "h2": "Preguntes freqüents sobre Roses",
+            "items": [
+              {
+                "q": "Té vida Roses tot l'any?",
+                "a": "Sí. Té uns 20.000 habitants i el 78,6 % de la seva activitat econòmica són serveis."
+              },
+              {
+                "q": "A quina distància són Girona i Barcelona?",
+                "a": "Girona és a uns 57 km (uns 50 minuts en cotxe) i Barcelona a uns 152 km (1 h 45 min)."
+              },
+              {
+                "q": "Què és el Cap de Creus?",
+                "a": "És un parc natural creat el 1998. Ocupa aproximadament la meitat del terme de Roses, amb camins, cales i serres."
+              },
+              {
+                "q": "Què es pot visitar a Roses?",
+                "a": "La Ciutadella, el castell de la Trinitat amb el seu far, el nucli antic, el port i les platges i cales."
+              }
+            ]
+          },
+          "valoracion": {
+            "t": "Tens una propietat a Roses?",
+            "p": "Te la valorem gratis.",
+            "btn": "Demanar valoració gratuïta",
+            "url": "servicios/valoracion-gratuita.html"
+          },
+          "fuentes": {
+            "h2": "Fonts de les dades",
+            "items": [
+              {
+                "n": "Ajuntament de Roses",
+                "u": "https://www.roses.cat/la-vila/promocio-economica/roses-en-xifres/pla-de-desenvolupament-economic-local-de-rose-2026-2033"
+              },
+              {
+                "n": "Spain.info",
+                "u": "https://www.spain.info/es/destino/roses/"
+              },
+              {
+                "n": "Costa Brava Girona (turisme)",
+                "u": "https://visitacostabrava.com/en/what-to-visit/retreats/la-ciutadella-de-roses"
+              },
+              {
+                "n": "Rome2rio (Girona)",
+                "u": "https://www.rome2rio.com/s/Roses/Girona"
+              },
+              {
+                "n": "Rome2rio (Barcelona)",
+                "u": "https://www.rome2rio.com/s/Barcelona/Roses"
+              }
+            ]
+          }
         },
         "en": {
           "dato": "Cap de Creus Natural Park",
-          "titulo": "Houses & apartments for sale in Roses · Ocean Immo",
-          "descripcion": "Apartments and houses for sale in Roses: near the sea, in the centre and in areas like Santa Margarida or Puig Rom. Local real estate agency.",
+          "titulo": "Houses and apartments for sale in Roses, Costa Brava",
+          "descripcion": "Houses, apartments and flats for sale in Roses: old town, harbour, beach and Cap de Creus, with life all year round. Ocean Immo.",
           "h1": "Houses and apartments for sale in Roses",
-          "lead": "A town with year-round life, between the sea and the mountains of Cap de Creus.",
+          "lead": "A seaside town with year-round life, between the bay and the mountains of Cap de Creus.",
           "h2texto": "What it's like to live in Roses",
           "texto": [
-            "With around 20,000 residents all year round, it is the largest municipality on the Gulf of Roses, and in summer its population multiplies. It combines an old town, harbour, beach and shops, and behind it lies mountain terrain: the Cap de Creus Natural Park covers roughly half of the municipality, with ridges, coves and trails.",
-            "Because it is lively all year, it works for living, as a second home or as an investment. Very different neighbourhoods sit side by side, from the town centre to quiet residential areas with villas and bay views, such as Canyelles and Puig Rom."
+            "Roses has around 20,000 residents and is the second most populated municipality in the Alt Empordà, after Figueres. Its economy revolves around services and hospitality, with shops, restaurants and a harbour in the town itself.",
+            "**History and heritage.** The Ciutadella is a 16th-century Renaissance fortress built on the orders of Charles V to defend the bay from pirates and corsairs. Inside are remains of the Greek city of Rhode, a Hellenistic quarter, a Roman villa and a Romanesque monastery. On Punta de la Poncella stands the Trinitat castle, also 16th century, with the lighthouse at its foot.",
+            "**Sea and mountains.** The Cap de Creus Natural Park, created in 1998, covers about 22 km² of the municipality, roughly half of it. There are trails, coves and ridges a few minutes from town, and several beaches in the municipality have held the Blue Flag.",
+            "**Summer and winter.** In summer the non-resident population outnumbers the resident one: in the third quarter of 2022 it was 71.9% of the total, according to the Town Council. In winter the town carries on with its roughly 20,000 residents. Within the municipality the neighbourhoods are very different, from the centre to residential areas such as Santa Margarida, Puig Rom and Canyelles."
           ],
           "h2datos": "Roses at a glance",
           "hechos": [
             {
               "icono": "people",
               "t": "Around 20,000 residents",
-              "d": "Lively all year; the population multiplies in summer"
+              "d": "Lively all year"
             },
             {
               "icono": "leaf",
@@ -162,34 +242,110 @@
             {
               "icono": "home",
               "t": "Very different neighbourhoods",
-              "d": "From the centre to quiet areas such as Canyelles and Puig Rom"
+              "d": "From the centre to residential areas such as Santa Margarida, Puig Rom and Canyelles"
             }
           ],
           "h2props": "Properties for sale in Roses",
-          "cta": "Looking in Roses?"
+          "cta": "Looking in Roses?",
+          "distancias": {
+            "h2": "Distances from the centre of Roses",
+            "nota": "By road, approximate and without traffic.",
+            "items": [
+              {
+                "t": "Figueres",
+                "d": "About 18 km, about 20 minutes"
+              },
+              {
+                "t": "La Jonquera (French border)",
+                "d": "About 40 km, about 30 minutes"
+              },
+              {
+                "t": "Girona",
+                "d": "About 57 km, about 50 minutes"
+              },
+              {
+                "t": "Barcelona",
+                "d": "About 152 km, 1 h 45 min"
+              }
+            ]
+          },
+          "faq": {
+            "h2": "Frequently asked questions about Roses",
+            "items": [
+              {
+                "q": "Is Roses lively all year round?",
+                "a": "Yes. It has around 20,000 residents, and 78.6% of its economic activity is services."
+              },
+              {
+                "q": "How far are Girona and Barcelona?",
+                "a": "Girona is about 57 km away (around 50 minutes by car) and Barcelona about 152 km (1 h 45 min)."
+              },
+              {
+                "q": "What is Cap de Creus?",
+                "a": "A natural park created in 1998. It covers roughly half of Roses' municipality, with trails, coves and ridges."
+              },
+              {
+                "q": "What is there to visit in Roses?",
+                "a": "The Ciutadella, the Trinitat castle and its lighthouse, the old town, the harbour, and the beaches and coves."
+              }
+            ]
+          },
+          "valoracion": {
+            "t": "Do you own a property in Roses?",
+            "p": "We'll value it for free.",
+            "btn": "Request a free valuation",
+            "url": "servicios/valoracion-gratuita.html"
+          },
+          "fuentes": {
+            "h2": "Data sources",
+            "items": [
+              {
+                "n": "Roses Town Council",
+                "u": "https://www.roses.cat/la-vila/promocio-economica/roses-en-xifres/pla-de-desenvolupament-economic-local-de-rose-2026-2033"
+              },
+              {
+                "n": "Spain.info",
+                "u": "https://www.spain.info/es/destino/roses/"
+              },
+              {
+                "n": "Costa Brava Girona (tourism)",
+                "u": "https://visitacostabrava.com/en/what-to-visit/retreats/la-ciutadella-de-roses"
+              },
+              {
+                "n": "Rome2rio (Girona)",
+                "u": "https://www.rome2rio.com/s/Roses/Girona"
+              },
+              {
+                "n": "Rome2rio (Barcelona)",
+                "u": "https://www.rome2rio.com/s/Barcelona/Roses"
+              }
+            ]
+          }
         },
         "fr": {
           "dato": "Parc naturel du Cap de Creus",
-          "titulo": "Maisons et appartements à vendre à Roses · Ocean Immo",
-          "descripcion": "Appartements et maisons à vendre à Roses : près de la mer, au centre et dans des quartiers comme Santa Margarida ou Puig Rom. Agence locale.",
+          "titulo": "Maisons et appartements à vendre à Roses, Costa Brava",
+          "descripcion": "Maisons, appartements et studios à vendre à Roses : vieille ville, port, plage et Cap de Creus, avec une vie toute l'année. Ocean Immo.",
           "h1": "Maisons et appartements à vendre à Roses",
-          "lead": "Une ville vivante toute l'année, entre la mer et la montagne du Cap de Creus.",
+          "lead": "Une ville de bord de mer, vivante toute l'année, entre la baie et la montagne du Cap de Creus.",
           "h2texto": "Comment est la vie à Roses",
           "texto": [
-            "Avec environ 20 000 habitants toute l'année, c'est la plus grande commune du golfe de Roses, et en été sa population se multiplie. Elle réunit vieille ville, port, plage et commerces, et derrière elle s'élève la montagne : le parc naturel du Cap de Creus occupe environ la moitié du territoire communal, avec ses reliefs, ses criques et ses sentiers.",
-            "Vivante toute l'année, elle convient aussi bien pour y vivre que pour une résidence secondaire ou un investissement. Des quartiers très différents s'y côtoient, du centre aux zones résidentielles tranquilles avec villas et vues sur la baie, comme Canyelles et Puig Rom."
+            "Roses compte environ 20 000 habitants et c'est la deuxième commune la plus peuplée de l'Alt Empordà, après Figueres. Son économie repose sur les services et l'hôtellerie-restauration, avec commerces, restaurants et port dans la ville même.",
+            "**Histoire et patrimoine.** La Ciutadella est une forteresse de la Renaissance du XVIe siècle, construite sur ordre de Charles Quint pour défendre la baie contre les pirates et les corsaires. Elle conserve les vestiges de la ville grecque de Rhode, un quartier hellénistique, une villa romaine et un monastère roman. Sur la pointe de la Poncella se dresse le château de la Trinitat, lui aussi du XVIe siècle, avec le phare à ses pieds.",
+            "**Mer et montagne.** Le Parc naturel du Cap de Creus, créé en 1998, occupe environ 22 km² du territoire communal, soit à peu près la moitié. Sentiers, criques et sierras se trouvent à quelques minutes de la ville, et plusieurs plages de la commune ont reçu le Pavillon bleu.",
+            "**Été et hiver.** En été, la population non résidente dépasse la population résidente : au troisième trimestre 2022, elle représentait 71,9 % du total, selon la mairie. En hiver, la ville continue de fonctionner avec ses quelque 20 000 habitants. Dans la commune, les quartiers sont très différents, du centre aux zones résidentielles comme Santa Margarida, Puig Rom et Canyelles."
           ],
           "h2datos": "Roses en un coup d'œil",
           "hechos": [
             {
               "icono": "people",
               "t": "Environ 20 000 habitants",
-              "d": "Vivante toute l'année ; la population se multiplie en été"
+              "d": "Vie toute l'année"
             },
             {
               "icono": "leaf",
               "t": "Mer et montagne",
-              "d": "Le parc naturel du Cap de Creus occupe environ la moitié de la commune"
+              "d": "Le Parc naturel du Cap de Creus occupe à peu près la moitié du territoire communal"
             },
             {
               "icono": "wave",
@@ -199,12 +355,160 @@
             {
               "icono": "home",
               "t": "Des quartiers très différents",
-              "d": "Du centre aux zones calmes comme Canyelles et Puig Rom"
+              "d": "Du centre aux zones résidentielles comme Santa Margarida, Puig Rom et Canyelles"
             }
           ],
           "h2props": "Biens à vendre à Roses",
-          "cta": "Vous cherchez à Roses ?"
+          "cta": "Vous cherchez à Roses ?",
+          "distancias": {
+            "h2": "Distances depuis le centre de Roses",
+            "nota": "Par la route, approximatives et sans circulation.",
+            "items": [
+              {
+                "t": "Figueres",
+                "d": "Environ 18 km, environ 20 minutes"
+              },
+              {
+                "t": "La Jonquera (frontière française)",
+                "d": "Environ 40 km, environ 30 minutes"
+              },
+              {
+                "t": "Gérone",
+                "d": "Environ 57 km, environ 50 minutes"
+              },
+              {
+                "t": "Barcelone",
+                "d": "Environ 152 km, 1 h 45 min"
+              }
+            ]
+          },
+          "faq": {
+            "h2": "Questions fréquentes sur Roses",
+            "items": [
+              {
+                "q": "Roses est-elle vivante toute l'année ?",
+                "a": "Oui. Elle compte environ 20 000 habitants et 78,6 % de son activité économique relève des services."
+              },
+              {
+                "q": "À quelle distance se trouvent Gérone et Barcelone ?",
+                "a": "Gérone est à environ 57 km (environ 50 minutes en voiture) et Barcelone à environ 152 km (1 h 45 min)."
+              },
+              {
+                "q": "Qu'est-ce que le Cap de Creus ?",
+                "a": "C'est un parc naturel créé en 1998. Il occupe à peu près la moitié du territoire de Roses, avec sentiers, criques et sierras."
+              },
+              {
+                "q": "Que peut-on visiter à Roses ?",
+                "a": "La Ciutadella, le château de la Trinitat et son phare, la vieille ville, le port, les plages et les criques."
+              }
+            ]
+          },
+          "valoracion": {
+            "t": "Vous avez un bien à Roses ?",
+            "p": "Nous l'estimons gratuitement.",
+            "btn": "Demander une estimation gratuite",
+            "url": "servicios/valoracion-gratuita.html"
+          },
+          "fuentes": {
+            "h2": "Sources des données",
+            "items": [
+              {
+                "n": "Mairie de Roses",
+                "u": "https://www.roses.cat/la-vila/promocio-economica/roses-en-xifres/pla-de-desenvolupament-economic-local-de-rose-2026-2033"
+              },
+              {
+                "n": "Spain.info",
+                "u": "https://www.spain.info/es/destino/roses/"
+              },
+              {
+                "n": "Costa Brava Girona (tourisme)",
+                "u": "https://visitacostabrava.com/en/what-to-visit/retreats/la-ciutadella-de-roses"
+              },
+              {
+                "n": "Rome2rio (Gérone)",
+                "u": "https://www.rome2rio.com/s/Roses/Girona"
+              },
+              {
+                "n": "Rome2rio (Barcelone)",
+                "u": "https://www.rome2rio.com/s/Barcelona/Roses"
+              }
+            ]
+          }
         }
+      },
+      "distancias": {
+        "h2": "Distancias desde el centro de Roses",
+        "nota": "Por carretera, aproximadas y sin tráfico.",
+        "items": [
+          {
+            "t": "Figueres",
+            "d": "Unos 18 km, unos 20 minutos"
+          },
+          {
+            "t": "La Jonquera (frontera con Francia)",
+            "d": "Unos 40 km, unos 30 minutos"
+          },
+          {
+            "t": "Girona",
+            "d": "Unos 57 km, unos 50 minutos"
+          },
+          {
+            "t": "Barcelona",
+            "d": "Unos 152 km, 1 h 45 min"
+          }
+        ]
+      },
+      "faq": {
+        "h2": "Preguntas frecuentes sobre Roses",
+        "items": [
+          {
+            "q": "¿Roses tiene vida todo el año?",
+            "a": "Sí. Tiene unos 20.000 habitantes y el 78,6 % de su actividad económica son servicios."
+          },
+          {
+            "q": "¿A qué distancia están Girona y Barcelona?",
+            "a": "Girona está a unos 57 km (unos 50 minutos en coche) y Barcelona a unos 152 km (1 h 45 min)."
+          },
+          {
+            "q": "¿Qué es el Cap de Creus?",
+            "a": "Es un parque natural creado en 1998. Ocupa aproximadamente la mitad del término de Roses, con senderos, calas y sierras."
+          },
+          {
+            "q": "¿Qué se puede visitar en Roses?",
+            "a": "La Ciutadella, el castillo de la Trinitat con su faro, el casco antiguo, el puerto y las playas y calas."
+          }
+        ]
+      },
+      "valoracion": {
+        "t": "¿Tienes una propiedad en Roses?",
+        "p": "Te la valoramos gratis.",
+        "btn": "Pedir valoración gratuita",
+        "url": "servicios/valoracion-gratuita.html"
+      },
+      "fuentes": {
+        "h2": "Fuentes de los datos",
+        "items": [
+          {
+            "n": "Ayuntamiento de Roses",
+            "u": "https://www.roses.cat/la-vila/promocio-economica/roses-en-xifres/pla-de-desenvolupament-economic-local-de-rose-2026-2033"
+          },
+          {
+            "n": "Spain.info",
+            "u": "https://www.spain.info/es/destino/roses/"
+          },
+          {
+            "n": "Costa Brava Girona (turismo)",
+            "u": "https://visitacostabrava.com/en/what-to-visit/retreats/la-ciutadella-de-roses"
+          },
+          {
+            "n": "Rome2rio (Girona)",
+            "u": "https://www.rome2rio.com/s/Roses/Girona"
+          },
+          {
+            "n": "Rome2rio (Barcelona)",
+            "u": "https://www.rome2rio.com/s/Barcelona/Roses"
+          }
+        ]
       }
     },
     {
