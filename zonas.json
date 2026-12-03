@@ -407,8 +407,8 @@
       "lead": "Santa Margarida es el barrio de Roses con playa de arena y canales navegables, a unos 3 minutos en coche del centro. Si buscas un piso, un estudio o una casa cerca del mar, aquí tienes lo que tenemos ahora a la venta y lo que conviene saber antes de comprar.",
       "h2texto": "Cómo es vivir en Santa Margarida",
       "texto": [
-        "**La playa.** Es una playa urbana de arena fina y dorada, de unos 600 metros. Tiene socorrista, duchas, aseos, bares y restaurantes, zona infantil, alquiler de hamacas, kayaks y barcos, escuela de submarinismo y acceso adaptado. Cuenta con las certificaciones ambientales EMAS e ISO 14001 y suele atraer a familias y parejas.",
-        "**Los canales.** El barrio es una urbanización con más de 16 km de canales navegables que desembocan en el mar, algo poco habitual en la Costa Brava.",
+        "**La playa.** Es una playa urbana de arena fina y dorada, de unos 600 metros. Tiene socorrista, duchas, aseos, bares y restaurantes, zona infantil, alquiler de hamacas y embarcaciones, escuela de submarinismo y acceso adaptado. Cuenta con las certificaciones ambientales EMAS e ISO 14001 y suele atraer a familias y parejas.",
+        "**Los canales.** El barrio es una urbanización con una red de canales navegables que desembocan en el mar.",
         "**Verano e invierno.** Es un barrio animado en verano y mucho más tranquilo en invierno. Pero no queda vacío: según la encuesta del Ayuntamiento de Roses, el 88 % de los hogares que respondieron vive allí todo el año.",
         "**Servicios y transporte.** Los colegios y la mayoría de equipamientos están en el centro de Roses. Los propios vecinos señalan que el transporte público es limitado, así que para el día a día es útil tener coche."
       ],
@@ -422,7 +422,7 @@
         {
           "icono": "home",
           "t": "Canales navegables",
-          "d": "Más de 16 km de canales que desembocan en el mar"
+          "d": "Una red de canales que desembocan en el mar"
         },
         {
           "icono": "sun",
@@ -446,8 +446,8 @@
           "lead": "Santa Margarida és el barri de Roses amb platja de sorra i canals navegables, a uns 3 minuts amb cotxe del centre. Si busques un pis, un estudi o una casa a prop del mar, aquí tens el que tenim ara en venda i el que convé saber abans de comprar.",
           "h2texto": "Com és viure a Santa Margarida",
           "texto": [
-            "**La platja.** És una platja urbana de sorra fina i daurada, d'uns 600 metres. Té socorrista, dutxes, lavabos, bars i restaurants, zona infantil, lloguer de gandules, caiacs i embarcacions, escola de submarinisme i accés adaptat. Compta amb les certificacions ambientals EMAS i ISO 14001 i sol atreure famílies i parelles.",
-            "**Els canals.** El barri és una urbanització amb més de 16 km de canals navegables que desemboquen al mar, una cosa poc habitual a la Costa Brava.",
+            "**La platja.** És una platja urbana de sorra fina i daurada, d'uns 600 metres. Té socorrista, dutxes, lavabos, bars i restaurants, zona infantil, lloguer de gandules i embarcacions, escola de submarinisme i accés adaptat. Compta amb les certificacions ambientals EMAS i ISO 14001 i sol atreure famílies i parelles.",
+            "**Els canals.** El barri és una urbanització amb una xarxa de canals navegables que desemboquen al mar.",
             "**Estiu i hivern.** És un barri animat a l'estiu i molt més tranquil a l'hivern. Però no queda buit: segons l'enquesta de l'Ajuntament de Roses, el 88 % de les llars que van respondre hi viu tot l'any.",
             "**Serveis i transport.** Les escoles i la majoria d'equipaments són al centre de Roses. Els mateixos veïns assenyalen que el transport públic és limitat, de manera que per al dia a dia és útil tenir cotxe."
           ],
@@ -461,7 +461,7 @@
             {
               "icono": "home",
               "t": "Canals navegables",
-              "d": "Més de 16 km de canals que desemboquen al mar"
+              "d": "Una xarxa de canals que desemboquen al mar"
             },
             {
               "icono": "sun",
@@ -537,10 +537,6 @@
                 "u": "https://www.spain.info/es/playa/santa-margarida/"
               },
               {
-                "n": "Roses.net",
-                "u": "https://www.roses.net/rosesnet/guiaing/playas/playa_santa_margarita.htm"
-              },
-              {
                 "n": "Ayuntamiento de Roses",
                 "u": "https://roses.cat/noticies/l2019ajuntament-presenta-els-resultats-de-l2019enquesta-a-santa-margarida-per-impulsar-accions-de-millora-comunitaria-al-barri/at_download/fitxer"
               },
@@ -563,8 +559,8 @@
           "lead": "Santa Margarida is the Roses neighbourhood with a sandy beach and navigable canals, about 3 minutes by car from the centre. If you are looking for a flat, a studio or a house near the sea, here is what we currently have for sale and what is worth knowing before you buy.",
           "h2texto": "What it is like to live in Santa Margarida",
           "texto": [
-            "**The beach.** An urban beach of fine golden sand, about 600 metres long. It has a lifeguard, showers, toilets, bars and restaurants, a children's area, sunbed, kayak and boat rental, a diving school and adapted access. It holds the EMAS and ISO 14001 environmental certifications and tends to attract families and couples.",
-            "**The canals.** The neighbourhood is a residential estate with over 16 km of navigable canals flowing into the sea, which is unusual on the Costa Brava.",
+            "**The beach.** An urban beach of fine golden sand, about 600 metres long. It has a lifeguard, showers, toilets, bars and restaurants, a children's area, sunbed and boat rental, a diving school and adapted access. It holds the EMAS and ISO 14001 environmental certifications and tends to attract families and couples.",
+            "**The canals.** The neighbourhood is a residential estate with a network of navigable canals flowing into the sea.",
             "**Summer and winter.** It is lively in summer and much quieter in winter, but it does not empty out: according to the Roses town council survey, 88% of the households that responded live there all year round.",
             "**Services and transport.** Schools and most facilities are in the centre of Roses. Residents themselves note that public transport is limited, so a car is useful for everyday life."
           ],
@@ -578,7 +574,7 @@
             {
               "icono": "home",
               "t": "Navigable canals",
-              "d": "Over 16 km of canals flowing into the sea"
+              "d": "A network of canals flowing into the sea"
             },
             {
               "icono": "sun",
@@ -654,10 +650,6 @@
                 "u": "https://www.spain.info/es/playa/santa-margarida/"
               },
               {
-                "n": "Roses.net",
-                "u": "https://www.roses.net/rosesnet/guiaing/playas/playa_santa_margarita.htm"
-              },
-              {
                 "n": "Ayuntamiento de Roses",
                 "u": "https://roses.cat/noticies/l2019ajuntament-presenta-els-resultats-de-l2019enquesta-a-santa-margarida-per-impulsar-accions-de-millora-comunitaria-al-barri/at_download/fitxer"
               },
@@ -680,8 +672,8 @@
           "lead": "Santa Margarida est le quartier de Roses avec plage de sable et canaux navigables, à environ 3 minutes en voiture du centre. Si vous cherchez un appartement, un studio ou une maison près de la mer, voici ce que nous avons actuellement à vendre et ce qu'il faut savoir avant d'acheter.",
           "h2texto": "Comment est la vie à Santa Margarida",
           "texto": [
-            "**La plage.** C'est une plage urbaine de sable fin et doré, d'environ 600 mètres. Elle dispose d'un maître-nageur, de douches, de toilettes, de bars et restaurants, d'un espace pour enfants, de location de transats, de kayaks et de bateaux, d'une école de plongée et d'un accès adapté. Elle possède les certifications environnementales EMAS et ISO 14001 et attire souvent des familles et des couples.",
-            "**Les canaux.** Le quartier est une urbanisation de plus de 16 km de canaux navigables qui débouchent sur la mer, une particularité rare sur la Costa Brava.",
+            "**La plage.** C'est une plage urbaine de sable fin et doré, d'environ 600 mètres. Elle dispose d'un maître-nageur, de douches, de toilettes, de bars et restaurants, d'un espace pour enfants, de location de transats et d'embarcations, d'une école de plongée et d'un accès adapté. Elle possède les certifications environnementales EMAS et ISO 14001 et attire souvent des familles et des couples.",
+            "**Les canaux.** Le quartier est une urbanisation avec un réseau de canaux navigables qui débouchent sur la mer.",
             "**Été et hiver.** Le quartier est animé en été et beaucoup plus calme en hiver. Mais il ne se vide pas : selon l'enquête de la mairie de Roses, 88 % des foyers qui ont répondu y vivent toute l'année.",
             "**Services et transports.** Les écoles et la plupart des équipements se trouvent dans le centre de Roses. Les habitants eux-mêmes signalent que les transports en commun sont limités ; une voiture est donc utile au quotidien."
           ],
@@ -695,7 +687,7 @@
             {
               "icono": "home",
               "t": "Canaux navigables",
-              "d": "Plus de 16 km de canaux qui débouchent sur la mer"
+              "d": "Un réseau de canaux qui débouchent sur la mer"
             },
             {
               "icono": "sun",
@@ -769,10 +761,6 @@
               {
                 "n": "Spain.info",
                 "u": "https://www.spain.info/es/playa/santa-margarida/"
-              },
-              {
-                "n": "Roses.net",
-                "u": "https://www.roses.net/rosesnet/guiaing/playas/playa_santa_margarita.htm"
               },
               {
                 "n": "Ayuntamiento de Roses",
@@ -849,10 +837,6 @@
           {
             "n": "Spain.info",
             "u": "https://www.spain.info/es/playa/santa-margarida/"
-          },
-          {
-            "n": "Roses.net",
-            "u": "https://www.roses.net/rosesnet/guiaing/playas/playa_santa_margarita.htm"
           },
           {
             "n": "Ayuntamiento de Roses",

@@ -1064,8 +1064,8 @@ html,body{overflow-anchor:none}
 
 /* Zona: distancias, preguntas frecuentes, valoración y fuentes */
 .zona-extra[hidden]{display:none}
-.zona-extra h2{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:44px 0 14px}
-.zona-extra h2:first-child{margin-top:0}
+.zona-extra h2{font-size:clamp(1.5rem,2.4vw,2.1rem);margin:0 0 14px}
+.zona-extra #zona-faq:not(:empty),.zona-extra #zona-val:not(:empty){margin-top:52px}
 .zona-note{color:var(--ink);opacity:.7;margin-bottom:14px}
 .zona-dist{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;padding:0}
 .zona-dist li{background:var(--sand);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
@@ -1075,7 +1075,7 @@ html,body{overflow-anchor:none}
 .zona-q{border-top:1px solid var(--line);padding-top:14px}
 .zona-q h3{font-size:1.08rem;margin-bottom:6px}
 .zona-q p{color:var(--ink);opacity:.86;font-weight:300;line-height:1.7;margin:0}
-.zona-val{margin-top:44px;background:var(--sand);border-radius:22px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.zona-val{background:var(--sand);border-radius:22px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .zona-val h3{font-size:1.35rem;margin-bottom:4px}
 .zona-val p{margin:0;color:var(--ink);opacity:.8}
 .zona-src{margin-top:26px;font-size:.85rem;color:var(--muted);line-height:1.6}
