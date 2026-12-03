@@ -199,3 +199,40 @@ for (const lang of ['es', 'ca', 'en', 'fr']) {
 }
 for (const d of ['propiedades', 'servicios', 'zonas', 'en', 'fr', 'ca']) limpiar(d, true);
 console.log(`Tarjetas de propiedades escritas en el HTML de ${n} páginas · similares en ${nSim} fichas`);
+
+// ---------- Listado de cada página de zona (zonas/<zona>.html y en ca/en/fr) ----------
+// Las fichas de la zona ya escritas en el HTML, con su enlace real a cada ficha, para que los buscadores
+// que no ejecutan JavaScript también las vean. El navegador las vuelve a pintar igual al cargar.
+(function zonasListado() {
+  if (!fs.existsSync('zonas.json')) return;
+  const cfg = JSON.parse(fs.readFileSync('zonas.json', 'utf8'));
+  const coincideZona = (p, z) => {
+    const c = z.coincide || {}, x = z.excluye || {};
+    if ((x.poblacion || []).includes(normTxt(p.poblacion)) || (x.zona || []).includes(normTxt(p.zona))) return false;
+    return (c.poblacion || []).includes(normTxt(p.poblacion)) || (c.zona || []).includes(normTxt(p.zona));
+  };
+  const disponibles = ventas.filter((p) => !p.vendido);
+  let hechas = 0;
+  for (const lang of ['es', 'ca', 'en', 'fr']) {
+    const dir = lang === 'es' ? 'zonas' : `${lang}/zonas`;
+    if (!fs.existsSync(dir)) continue;
+    const ui = { ...(cfg.ui?.es || {}), ...(cfg.ui?.[lang] || {}) };
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith('.html')) continue;
+      const file = path.join(dir, f);
+      let html = fs.readFileSync(file, 'utf8');
+      const m = html.match(/window\.__ZONA_SLUG=("(?:[^"\\]|\\.)*")/);
+      const z = m && cfg.zonas.find((q) => q.slug === JSON.parse(m[1]));
+      if (!z) continue;
+      const lista = disponibles.filter((p) => coincideZona(p, z));
+      const r = rellenar(html, /<div class="prop-grid" id="zona-grid">/, lista, lang);
+      if (!r) continue;
+      html = r;
+      const n = lista.length;
+      html = html.replace('<p id="zona-count"></p>', () => `<p id="zona-count">${n}${n === 1 ? ui.disp1 : ui.dispN}${ui.ahora}</p>`);
+      fs.writeFileSync(file, html);
+      hechas++;
+    }
+  }
+  console.log(`Zonas con listado de fichas escrito en el HTML: ${hechas}`);
+})();

@@ -59,8 +59,8 @@
       "hero": "roses-hero.jpg",
       "dato": "Parque Natural Cap de Creus",
       "iconoDato": "mount",
-      "titulo": "Casas y pisos en venta en Roses, Costa Brava",
-      "descripcion": "Casas, pisos y apartamentos en venta en Roses: casco antiguo, puerto, playa y Cap de Creus, con vida todo el año. Ocean Immo.",
+      "titulo": "Pisos y casas en venta en Roses, Costa Brava",
+      "descripcion": "Pisos y casas en venta en Roses: casco antiguo, puerto, playa y Cap de Creus, con vida todo el año. Inmobiliaria local. Ocean Immo.",
       "h1": "Casas y pisos en venta en Roses",
       "lead": "Un pueblo de mar con vida todo el año, entre la bahía y la montaña del Cap de Creus.",
       "h2texto": "Cómo es vivir en Roses",
@@ -98,8 +98,8 @@
       "i18n": {
         "ca": {
           "dato": "Parc Natural del Cap de Creus",
-          "titulo": "Cases i pisos en venda a Roses, Costa Brava",
-          "descripcion": "Cases, pisos i apartaments en venda a Roses: nucli antic, port, platja i Cap de Creus, amb vida tot l'any. Ocean Immo.",
+          "titulo": "Pisos i cases en venda a Roses, Costa Brava",
+          "descripcion": "Pisos i cases en venda a Roses: nucli antic, port, platja i Cap de Creus, amb vida tot l'any. Immobiliària local. Ocean Immo.",
           "h1": "Cases i pisos en venda a Roses",
           "lead": "Un poble de mar amb vida tot l'any, entre la badia i la muntanya del Cap de Creus.",
           "h2texto": "Com és viure a Roses",
@@ -211,8 +211,8 @@
         },
         "en": {
           "dato": "Cap de Creus Natural Park",
-          "titulo": "Houses and apartments for sale in Roses, Costa Brava",
-          "descripcion": "Houses, apartments and flats for sale in Roses: old town, harbour, beach and Cap de Creus, with life all year round. Ocean Immo.",
+          "titulo": "Property for sale in Roses, Costa Brava: flats and houses",
+          "descripcion": "Property for sale in Roses, Costa Brava: flats and houses by the old town, the harbour, the beach and Cap de Creus. Local agency. Ocean Immo.",
           "h1": "Houses and apartments for sale in Roses",
           "lead": "A seaside town with year-round life, between the bay and the mountains of Cap de Creus.",
           "h2texto": "What it's like to live in Roses",
@@ -324,8 +324,8 @@
         },
         "fr": {
           "dato": "Parc naturel du Cap de Creus",
-          "titulo": "Maisons et appartements à vendre à Roses, Costa Brava",
-          "descripcion": "Maisons, appartements et studios à vendre à Roses : vieille ville, port, plage et Cap de Creus, avec une vie toute l'année. Ocean Immo.",
+          "titulo": "Appartement à vendre à Roses, Costa Brava : maisons aussi",
+          "descripcion": "Appartement à vendre à Roses, Costa Brava, et maisons près de la vieille ville, du port, de la plage et du Cap de Creus. Agence locale. Ocean Immo.",
           "h1": "Maisons et appartements à vendre à Roses",
           "lead": "Une ville de bord de mer, vivante toute l'année, entre la baie et la montagne du Cap de Creus.",
           "h2texto": "Comment est la vie à Roses",
@@ -534,36 +534,38 @@
       "hero": "empuriabrava-hero.jpg",
       "dato": "Canales navegables",
       "iconoDato": "wave",
-      "titulo": "Casas con amarre en venta en Empuriabrava · Ocean Immo",
-      "descripcion": "Propiedades en venta en Empuriabrava, la mayor marina residencial de Europa: casas con amarre propio, apartamentos y villas. Inmobiliaria local.",
+      "titulo": "Casa en venta en Empuriabrava con amarre, Costa Brava",
+      "descripcion": "Casa en venta en Empuriabrava con amarre propio, apartamentos y villas en la mayor marina residencial de Europa. Ocean Immo.",
       "h1": "Casas y pisos en venta en Empuriabrava",
       "lead": "La mayor marina residencial de Europa: canales navegables y, en muchas casas, el amarre en la puerta.",
       "h2texto": "Cómo es vivir en Empuriabrava",
       "texto": [
-        "Empuriabrava, en el término de Castelló d'Empúries, es considerada la mayor marina residencial de Europa. Se proyectó en 1964 y se terminó en 1975, y está atravesada por decenas de kilómetros de canales navegables, con muchas casas que tienen amarre propio.",
-        "Está rodeada por el Parque Natural dels Aiguamolls de l'Empordà y tiene un aeródromo con paracaidismo y otros deportes aéreos. Encaja con quien quiere tener el barco en la puerta de casa, ya sea para segunda residencia o para jubilarse."
+        "Empuriabrava, en el término de Castelló d'Empúries, es considerada la mayor marina residencial de Europa. Tiene unos 7.800 habitantes y casas bajas atravesadas por una red de canales navegables; muchas tienen amarre propio.",
+        "**Cómo nació.** El proyecto se presentó el 30 de diciembre de 1964 y las obras empezaron en marzo de 1965. En 1974 la promotora entregó la primera fase, con 153 hectáreas y 17 km de canales, al Ayuntamiento de Castelló d'Empúries.",
+        "**Naturaleza y aire.** Está cerca del Parque Natural dels Aiguamolls de l'Empordà, con unas 330 especies de aves, y tiene playa propia. El aeródromo, cuya actividad principal es el paracaidismo, ofrece también vuelos turísticos y escuela de pilotos privados.",
+        "**Para quién encaja.** Para quien quiere tener el barco en la puerta de casa, ya sea para segunda residencia o para jubilarse."
       ],
       "h2datos": "Empuriabrava de un vistazo",
       "hechos": [
         {
           "icono": "boat",
           "t": "La mayor marina residencial de Europa",
-          "d": "Proyectada en 1964 y terminada en 1975"
+          "d": "Proyecto de 1964, obras desde 1965"
         },
         {
           "icono": "wave",
-          "t": "Decenas de km de canales navegables",
+          "t": "Una red de canales navegables",
           "d": "Muchas casas tienen amarre propio"
         },
         {
           "icono": "leaf",
-          "t": "Parque Natural dels Aiguamolls",
-          "d": "Rodeada por el Parque Natural de l'Empordà"
+          "t": "Cerca del Parque Natural dels Aiguamolls",
+          "d": "Con unas 330 especies de aves"
         },
         {
           "icono": "plane",
           "t": "Aeródromo",
-          "d": "Con paracaidismo y otros deportes aéreos"
+          "d": "Con paracaidismo, vuelos turísticos y escuela de pilotos"
         }
       ],
       "h2props": "Propiedades en venta en Empuriabrava",
@@ -571,115 +573,465 @@
       "i18n": {
         "ca": {
           "dato": "Canals navegables",
-          "titulo": "Cases amb amarratge en venda a Empuriabrava · Ocean Immo",
-          "descripcion": "Propietats en venda a Empuriabrava, la major marina residencial d'Europa: cases amb amarratge propi, apartaments i vil·les. Immobiliària local.",
+          "titulo": "Casa en venda a Empuriabrava amb amarratge, Costa Brava",
+          "descripcion": "Casa en venda a Empuriabrava amb amarratge propi, apartaments i vil·les a la major marina residencial d'Europa. Ocean Immo.",
           "h1": "Cases i pisos en venda a Empuriabrava",
           "lead": "La major marina residencial d'Europa: canals navegables i, en moltes cases, l'amarratge a la porta.",
           "h2texto": "Com és viure a Empuriabrava",
           "texto": [
-            "Empuriabrava, al terme de Castelló d'Empúries, és considerada la major marina residencial d'Europa. Es va projectar el 1964 i es va acabar el 1975, i la travessen desenes de quilòmetres de canals navegables, amb moltes cases que tenen amarratge propi.",
-            "Està envoltada pel Parc Natural dels Aiguamolls de l'Empordà i té un aeròdrom amb paracaigudisme i altres esports aeris. Encaixa amb qui vol tenir el vaixell a la porta de casa, ja sigui per a segona residència o per jubilar-se."
+            "Empuriabrava, al terme de Castelló d'Empúries, és considerada la major marina residencial d'Europa. Té uns 7.800 habitants i cases baixes travessades per una xarxa de canals navegables; moltes tenen amarratge propi.",
+            "**Com va néixer.** El projecte es va presentar el 30 de desembre de 1964 i les obres van començar el març de 1965. El 1974 la promotora va lliurar la primera fase, amb 153 hectàrees i 17 km de canals, a l'Ajuntament de Castelló d'Empúries.",
+            "**Natura i aire.** És a prop del Parc Natural dels Aiguamolls de l'Empordà, amb unes 330 espècies d'ocells, i té platja pròpia. L'aeròdrom, l'activitat principal del qual és el paracaigudisme, ofereix també vols turístics i escola de pilots privats.",
+            "**Per a qui encaixa.** Per a qui vol tenir el vaixell a la porta de casa, ja sigui per a segona residència o per jubilar-se."
           ],
           "h2datos": "Empuriabrava d'un cop d'ull",
           "hechos": [
             {
               "icono": "boat",
               "t": "La major marina residencial d'Europa",
-              "d": "Projectada el 1964 i acabada el 1975"
+              "d": "Projecte del 1964, obres des del 1965"
             },
             {
               "icono": "wave",
-              "t": "Desenes de km de canals navegables",
+              "t": "Una xarxa de canals navegables",
               "d": "Moltes cases tenen amarratge propi"
             },
             {
               "icono": "leaf",
-              "t": "Parc Natural dels Aiguamolls",
-              "d": "Envoltada pel Parc Natural de l'Empordà"
+              "t": "A prop del Parc Natural dels Aiguamolls",
+              "d": "Amb unes 330 espècies d'ocells"
             },
             {
               "icono": "plane",
               "t": "Aeròdrom",
-              "d": "Amb paracaigudisme i altres esports aeris"
+              "d": "Amb paracaigudisme, vols turístics i escola de pilots"
             }
           ],
           "h2props": "Propietats en venda a Empuriabrava",
-          "cta": "Busques a Empuriabrava?"
+          "cta": "Busques a Empuriabrava?",
+          "distancias": {
+            "h2": "Distàncies des d'Empuriabrava",
+            "nota": "Per carretera, aproximades i sense trànsit.",
+            "items": [
+              {
+                "t": "Roses",
+                "d": "Uns 10 km, uns 10 minuts en cotxe"
+              },
+              {
+                "t": "Figueres",
+                "d": "Uns 16 km, uns 17 minuts"
+              },
+              {
+                "t": "Girona",
+                "d": "Uns 53 km, uns 46 minuts"
+              },
+              {
+                "t": "Barcelona",
+                "d": "Uns 148 km, 1 h 42 min"
+              }
+            ]
+          },
+          "faq": {
+            "h2": "Preguntes freqüents sobre Empuriabrava",
+            "items": [
+              {
+                "q": "Què és Empuriabrava?",
+                "a": "És una urbanització de Castelló d'Empúries considerada la major marina residencial d'Europa, amb uns 7.800 habitants."
+              },
+              {
+                "q": "Es pot tenir el vaixell a la porta de casa?",
+                "a": "En moltes cases sí: la urbanització està travessada per una xarxa de canals navegables i molts habitatges tenen amarratge propi."
+              },
+              {
+                "q": "A quina distància són Roses, Figueres i Girona?",
+                "a": "Roses és a uns 10 km (uns 10 minuts en cotxe), Figueres a uns 16 km (17 minuts) i Girona a uns 53 km (46 minuts)."
+              },
+              {
+                "q": "Què hi ha a prop?",
+                "a": "El Parc Natural dels Aiguamolls de l'Empordà, amb unes 330 espècies d'ocells, i l'aeròdrom, amb paracaigudisme i vols turístics."
+              }
+            ]
+          },
+          "valoracion": {
+            "t": "Tens una propietat a Empuriabrava?",
+            "p": "Te la valorem gratis.",
+            "btn": "Demanar valoració gratuïta",
+            "url": "servicios/valoracion-gratuita.html"
+          },
+          "fuentes": {
+            "h2": "Fonts de les dades",
+            "items": [
+              {
+                "n": "Enciclopèdia Catalana",
+                "u": "https://www.enciclopedia.cat/EC-GEC-0023961"
+              },
+              {
+                "n": "Annals de l'Institut d'Estudis Empordanesos",
+                "u": "https://raco.cat/index.php/AnnalsEmpordanesos/article/download/10.2436-20.8010.01.231/426582/483084"
+              },
+              {
+                "n": "Femturisme",
+                "u": "https://femturisme.cat/es/pueblos/castello-empuries"
+              },
+              {
+                "n": "ENAIRE (guia VFR)",
+                "u": "https://guiaVFR.enaire.es/contenido_GuiaVFR/AD/LE_guiaVFR_LEAP.pdf"
+              },
+              {
+                "n": "Rome2rio (Roses)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Roses"
+              },
+              {
+                "n": "Rome2rio (Figueres)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Figueres"
+              },
+              {
+                "n": "Rome2rio (Girona)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Girona"
+              },
+              {
+                "n": "Rome2rio (Barcelona)",
+                "u": "https://www.rome2rio.com/s/Barcelona/Empuriabrava"
+              }
+            ]
+          }
         },
         "en": {
           "dato": "Navigable canals",
-          "titulo": "Houses with mooring for sale in Empuriabrava · Ocean Immo",
-          "descripcion": "Properties for sale in Empuriabrava, Europe's largest residential marina: houses with private mooring, apartments and villas. Local agency.",
+          "titulo": "House for sale in Empuriabrava with mooring, Costa Brava",
+          "descripcion": "House for sale in Empuriabrava with its own mooring, apartments and villas in Europe's largest residential marina. Ocean Immo.",
           "h1": "Houses and apartments for sale in Empuriabrava",
-          "lead": "Europe's largest residential marina: navigable canals and, in many houses, a mooring at the door.",
+          "lead": "Europe's largest residential marina: navigable canals and, in many homes, a mooring at the door.",
           "h2texto": "What it's like to live in Empuriabrava",
           "texto": [
-            "Empuriabrava, in the municipality of Castelló d'Empúries, is considered the largest residential marina in Europe. It was designed in 1964 and completed in 1975, and it is crossed by dozens of kilometres of navigable canals, with many houses having their own mooring.",
-            "It is surrounded by the Aiguamolls de l'Empordà Natural Park and has an aerodrome with skydiving and other air sports. It suits anyone who wants their boat at the door, whether as a second home or for retirement."
+            "Empuriabrava, in the municipality of Castelló d'Empúries, is considered Europe's largest residential marina. It has around 7,800 residents and low-rise houses crossed by a network of navigable canals; many have their own mooring.",
+            "**How it began.** The project was presented on 30 December 1964 and works began in March 1965. In 1974 the developer handed the first phase, with 153 hectares and 17 km of canals, over to the Castelló d'Empúries Town Council.",
+            "**Nature and sky.** It lies close to the Aiguamolls de l'Empordà Natural Park, with around 330 bird species, and has its own beach. The aerodrome, whose main activity is skydiving, also offers sightseeing flights and a private pilot school.",
+            "**Who it suits.** Anyone who wants the boat at the front door, whether as a second home or for retirement."
           ],
           "h2datos": "Empuriabrava at a glance",
           "hechos": [
             {
               "icono": "boat",
               "t": "Europe's largest residential marina",
-              "d": "Designed in 1964 and completed in 1975"
+              "d": "Project of 1964, works from 1965"
             },
             {
               "icono": "wave",
-              "t": "Dozens of km of navigable canals",
+              "t": "A network of navigable canals",
               "d": "Many houses have their own mooring"
             },
             {
               "icono": "leaf",
-              "t": "Aiguamolls Natural Park",
-              "d": "Surrounded by the Empordà Natural Park"
+              "t": "Close to the Aiguamolls Natural Park",
+              "d": "With around 330 bird species"
             },
             {
               "icono": "plane",
               "t": "Aerodrome",
-              "d": "With skydiving and other air sports"
+              "d": "With skydiving, sightseeing flights and a pilot school"
             }
           ],
           "h2props": "Properties for sale in Empuriabrava",
-          "cta": "Looking in Empuriabrava?"
+          "cta": "Looking in Empuriabrava?",
+          "distancias": {
+            "h2": "Distances from Empuriabrava",
+            "nota": "By road, approximate and without traffic.",
+            "items": [
+              {
+                "t": "Roses",
+                "d": "About 10 km, about 10 minutes by car"
+              },
+              {
+                "t": "Figueres",
+                "d": "About 16 km, about 17 minutes"
+              },
+              {
+                "t": "Girona",
+                "d": "About 53 km, about 46 minutes"
+              },
+              {
+                "t": "Barcelona",
+                "d": "About 148 km, 1 h 42 min"
+              }
+            ]
+          },
+          "faq": {
+            "h2": "Frequently asked questions about Empuriabrava",
+            "items": [
+              {
+                "q": "What is Empuriabrava?",
+                "a": "A development in Castelló d'Empúries considered Europe's largest residential marina, with around 7,800 residents."
+              },
+              {
+                "q": "Can you keep your boat at your front door?",
+                "a": "In many homes, yes: the development is crossed by a network of navigable canals and many properties have their own mooring."
+              },
+              {
+                "q": "How far are Roses, Figueres and Girona?",
+                "a": "Roses is about 10 km away (around 10 minutes by car), Figueres about 16 km (17 minutes) and Girona about 53 km (46 minutes)."
+              },
+              {
+                "q": "What is nearby?",
+                "a": "The Aiguamolls de l'Empordà Natural Park, with around 330 bird species, and the aerodrome, with skydiving and sightseeing flights."
+              }
+            ]
+          },
+          "valoracion": {
+            "t": "Do you own a property in Empuriabrava?",
+            "p": "We'll value it for free.",
+            "btn": "Request a free valuation",
+            "url": "servicios/valoracion-gratuita.html"
+          },
+          "fuentes": {
+            "h2": "Data sources",
+            "items": [
+              {
+                "n": "Enciclopèdia Catalana",
+                "u": "https://www.enciclopedia.cat/EC-GEC-0023961"
+              },
+              {
+                "n": "Annals de l'Institut d'Estudis Empordanesos",
+                "u": "https://raco.cat/index.php/AnnalsEmpordanesos/article/download/10.2436-20.8010.01.231/426582/483084"
+              },
+              {
+                "n": "Femturisme",
+                "u": "https://femturisme.cat/es/pueblos/castello-empuries"
+              },
+              {
+                "n": "ENAIRE (VFR guide)",
+                "u": "https://guiaVFR.enaire.es/contenido_GuiaVFR/AD/LE_guiaVFR_LEAP.pdf"
+              },
+              {
+                "n": "Rome2rio (Roses)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Roses"
+              },
+              {
+                "n": "Rome2rio (Figueres)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Figueres"
+              },
+              {
+                "n": "Rome2rio (Girona)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Girona"
+              },
+              {
+                "n": "Rome2rio (Barcelona)",
+                "u": "https://www.rome2rio.com/s/Barcelona/Empuriabrava"
+              }
+            ]
+          }
         },
         "fr": {
           "dato": "Canaux navigables",
-          "titulo": "Maisons avec amarrage à vendre à Empuriabrava · Ocean Immo",
-          "descripcion": "Biens à vendre à Empuriabrava, plus grande marina résidentielle d'Europe : maisons avec amarrage privé, appartements et villas. Agence locale.",
+          "titulo": "Maison à vendre à Empuriabrava avec amarrage, Costa Brava",
+          "descripcion": "Maison à vendre à Empuriabrava avec amarrage, appartements et villas dans la plus grande marina résidentielle d'Europe. Ocean Immo.",
           "h1": "Maisons et appartements à vendre à Empuriabrava",
-          "lead": "La plus grande marina résidentielle d'Europe : des canaux navigables et, dans de nombreuses maisons, l'amarrage devant la porte.",
+          "lead": "La plus grande marina résidentielle d'Europe : des canaux navigables et, dans de nombreuses maisons, l'amarrage à la porte.",
           "h2texto": "Comment est la vie à Empuriabrava",
           "texto": [
-            "Empuriabrava, sur la commune de Castelló d'Empúries, est considérée comme la plus grande marina résidentielle d'Europe. Elle a été conçue en 1964 et achevée en 1975, et elle est traversée par des dizaines de kilomètres de canaux navigables, de nombreuses maisons disposant de leur propre amarrage.",
-            "Elle est entourée par le parc naturel des Aiguamolls de l'Empordà et possède un aérodrome avec parachutisme et d'autres sports aériens. Elle convient à ceux qui veulent leur bateau devant la porte, que ce soit pour une résidence secondaire ou pour la retraite."
+            "Empuriabrava, sur la commune de Castelló d'Empúries, est considérée comme la plus grande marina résidentielle d'Europe. Elle compte environ 7 800 habitants et des maisons basses traversées par un réseau de canaux navigables ; beaucoup ont leur propre amarrage.",
+            "**Sa naissance.** Le projet a été présenté le 30 décembre 1964 et les travaux ont commencé en mars 1965. En 1974, le promoteur a remis la première phase, avec 153 hectares et 17 km de canaux, à la mairie de Castelló d'Empúries.",
+            "**Nature et ciel.** Elle se trouve près du Parc naturel des Aiguamolls de l'Empordà, avec environ 330 espèces d'oiseaux, et dispose de sa propre plage. L'aérodrome, dont l'activité principale est le parachutisme, propose aussi des vols touristiques et une école de pilotes privés.",
+            "**À qui elle convient.** À ceux qui veulent avoir le bateau devant la porte, que ce soit pour une résidence secondaire ou pour la retraite."
           ],
           "h2datos": "Empuriabrava en un coup d'œil",
           "hechos": [
             {
               "icono": "boat",
               "t": "La plus grande marina résidentielle d'Europe",
-              "d": "Conçue en 1964 et achevée en 1975"
+              "d": "Projet de 1964, travaux dès 1965"
             },
             {
               "icono": "wave",
-              "t": "Des dizaines de km de canaux navigables",
-              "d": "De nombreuses maisons ont leur propre amarrage"
+              "t": "Un réseau de canaux navigables",
+              "d": "Beaucoup de maisons ont leur propre amarrage"
             },
             {
               "icono": "leaf",
-              "t": "Parc naturel des Aiguamolls",
-              "d": "Entourée par le parc naturel de l'Empordà"
+              "t": "Près du Parc naturel des Aiguamolls",
+              "d": "Avec environ 330 espèces d'oiseaux"
             },
             {
               "icono": "plane",
               "t": "Aérodrome",
-              "d": "Avec parachutisme et autres sports aériens"
+              "d": "Avec parachutisme, vols touristiques et école de pilotes"
             }
           ],
           "h2props": "Biens à vendre à Empuriabrava",
-          "cta": "Vous cherchez à Empuriabrava ?"
+          "cta": "Vous cherchez à Empuriabrava ?",
+          "distancias": {
+            "h2": "Distances depuis Empuriabrava",
+            "nota": "Par la route, approximatives et sans circulation.",
+            "items": [
+              {
+                "t": "Roses",
+                "d": "Environ 10 km, environ 10 minutes en voiture"
+              },
+              {
+                "t": "Figueres",
+                "d": "Environ 16 km, environ 17 minutes"
+              },
+              {
+                "t": "Gérone",
+                "d": "Environ 53 km, environ 46 minutes"
+              },
+              {
+                "t": "Barcelone",
+                "d": "Environ 148 km, 1 h 42 min"
+              }
+            ]
+          },
+          "faq": {
+            "h2": "Questions fréquentes sur Empuriabrava",
+            "items": [
+              {
+                "q": "Qu'est-ce qu'Empuriabrava ?",
+                "a": "C'est une urbanisation de Castelló d'Empúries considérée comme la plus grande marina résidentielle d'Europe, avec environ 7 800 habitants."
+              },
+              {
+                "q": "Peut-on avoir son bateau devant sa porte ?",
+                "a": "Dans de nombreuses maisons, oui : l'urbanisation est traversée par un réseau de canaux navigables et beaucoup de logements ont leur propre amarrage."
+              },
+              {
+                "q": "À quelle distance se trouvent Roses, Figueres et Gérone ?",
+                "a": "Roses est à environ 10 km (environ 10 minutes en voiture), Figueres à environ 16 km (17 minutes) et Gérone à environ 53 km (46 minutes)."
+              },
+              {
+                "q": "Qu'y a-t-il à proximité ?",
+                "a": "Le Parc naturel des Aiguamolls de l'Empordà, avec environ 330 espèces d'oiseaux, et l'aérodrome, avec parachutisme et vols touristiques."
+              }
+            ]
+          },
+          "valoracion": {
+            "t": "Vous avez un bien à Empuriabrava ?",
+            "p": "Nous l'estimons gratuitement.",
+            "btn": "Demander une estimation gratuite",
+            "url": "servicios/valoracion-gratuita.html"
+          },
+          "fuentes": {
+            "h2": "Sources des données",
+            "items": [
+              {
+                "n": "Enciclopèdia Catalana",
+                "u": "https://www.enciclopedia.cat/EC-GEC-0023961"
+              },
+              {
+                "n": "Annals de l'Institut d'Estudis Empordanesos",
+                "u": "https://raco.cat/index.php/AnnalsEmpordanesos/article/download/10.2436-20.8010.01.231/426582/483084"
+              },
+              {
+                "n": "Femturisme",
+                "u": "https://femturisme.cat/es/pueblos/castello-empuries"
+              },
+              {
+                "n": "ENAIRE (guide VFR)",
+                "u": "https://guiaVFR.enaire.es/contenido_GuiaVFR/AD/LE_guiaVFR_LEAP.pdf"
+              },
+              {
+                "n": "Rome2rio (Roses)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Roses"
+              },
+              {
+                "n": "Rome2rio (Figueres)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Figueres"
+              },
+              {
+                "n": "Rome2rio (Gérone)",
+                "u": "https://www.rome2rio.com/s/Empuriabrava/Girona"
+              },
+              {
+                "n": "Rome2rio (Barcelone)",
+                "u": "https://www.rome2rio.com/s/Barcelona/Empuriabrava"
+              }
+            ]
+          }
         }
+      },
+      "distancias": {
+        "h2": "Distancias desde Empuriabrava",
+        "nota": "Por carretera, aproximadas y sin tráfico.",
+        "items": [
+          {
+            "t": "Roses",
+            "d": "Unos 10 km, unos 10 minutos en coche"
+          },
+          {
+            "t": "Figueres",
+            "d": "Unos 16 km, unos 17 minutos"
+          },
+          {
+            "t": "Girona",
+            "d": "Unos 53 km, unos 46 minutos"
+          },
+          {
+            "t": "Barcelona",
+            "d": "Unos 148 km, 1 h 42 min"
+          }
+        ]
+      },
+      "faq": {
+        "h2": "Preguntas frecuentes sobre Empuriabrava",
+        "items": [
+          {
+            "q": "¿Qué es Empuriabrava?",
+            "a": "Es una urbanización de Castelló d'Empúries considerada la mayor marina residencial de Europa, con unos 7.800 habitantes."
+          },
+          {
+            "q": "¿Se puede tener el barco en la puerta de casa?",
+            "a": "En muchas casas sí: la urbanización está atravesada por una red de canales navegables y muchas viviendas tienen amarre propio."
+          },
+          {
+            "q": "¿A qué distancia están Roses, Figueres y Girona?",
+            "a": "Roses está a unos 10 km (unos 10 minutos en coche), Figueres a unos 16 km (17 minutos) y Girona a unos 53 km (46 minutos)."
+          },
+          {
+            "q": "¿Qué hay cerca?",
+            "a": "El Parque Natural dels Aiguamolls de l'Empordà, con unas 330 especies de aves, y el aeródromo, con paracaidismo y vuelos turísticos."
+          }
+        ]
+      },
+      "valoracion": {
+        "t": "¿Tienes una propiedad en Empuriabrava?",
+        "p": "Te la valoramos gratis.",
+        "btn": "Pedir valoración gratuita",
+        "url": "servicios/valoracion-gratuita.html"
+      },
+      "fuentes": {
+        "h2": "Fuentes de los datos",
+        "items": [
+          {
+            "n": "Enciclopèdia Catalana",
+            "u": "https://www.enciclopedia.cat/EC-GEC-0023961"
+          },
+          {
+            "n": "Annals de l'Institut d'Estudis Empordanesos",
+            "u": "https://raco.cat/index.php/AnnalsEmpordanesos/article/download/10.2436-20.8010.01.231/426582/483084"
+          },
+          {
+            "n": "Femturisme",
+            "u": "https://femturisme.cat/es/pueblos/castello-empuries"
+          },
+          {
+            "n": "ENAIRE (guía VFR)",
+            "u": "https://guiaVFR.enaire.es/contenido_GuiaVFR/AD/LE_guiaVFR_LEAP.pdf"
+          },
+          {
+            "n": "Rome2rio (Roses)",
+            "u": "https://www.rome2rio.com/s/Empuriabrava/Roses"
+          },
+          {
+            "n": "Rome2rio (Figueres)",
+            "u": "https://www.rome2rio.com/s/Empuriabrava/Figueres"
+          },
+          {
+            "n": "Rome2rio (Girona)",
+            "u": "https://www.rome2rio.com/s/Empuriabrava/Girona"
+          },
+          {
+            "n": "Rome2rio (Barcelona)",
+            "u": "https://www.rome2rio.com/s/Barcelona/Empuriabrava"
+          }
+        ]
       }
     },
     {
@@ -705,8 +1057,8 @@
       "hero": "santa-margarida-hero.jpg",
       "dato": "Playa de 600 m",
       "iconoDato": "sun",
-      "titulo": "Casas y pisos en venta en Santa Margarida, Roses",
-      "descripcion": "Casas, pisos y estudios en venta en Santa Margarida, Roses: playa de arena de unos 600 m, canales navegables y a 3 minutos del centro. Ocean Immo.",
+      "titulo": "Piso en venta en Santa Margarida, Roses: casas y estudios",
+      "descripcion": "Piso en venta en Santa Margarida, Roses: casas, pisos y estudios con playa de arena de unos 600 m, canales navegables y a 3 minutos del centro. Ocean Immo.",
       "h1": "Casas y pisos en venta en Santa Margarida, Roses",
       "lead": "Santa Margarida es el barrio de Roses con playa de arena y canales navegables, a unos 3 minutos en coche del centro. Si buscas un piso, un estudio o una casa cerca del mar, aquí tienes lo que tenemos ahora a la venta y lo que conviene saber antes de comprar.",
       "h2texto": "Cómo es vivir en Santa Margarida",
@@ -744,8 +1096,8 @@
       "i18n": {
         "ca": {
           "dato": "Platja de 600 m",
-          "titulo": "Cases i pisos en venda a Santa Margarida, Roses",
-          "descripcion": "Cases, pisos i estudis en venda a Santa Margarida, Roses: platja de sorra d'uns 600 m, canals navegables i a 3 minuts del centre. Ocean Immo.",
+          "titulo": "Pis en venda a Santa Margarida, Roses: cases i estudis",
+          "descripcion": "Pis en venda a Santa Margarida, Roses: cases, pisos i estudis amb platja de sorra d'uns 600 m, canals navegables i a 3 minuts del centre. Ocean Immo.",
           "h1": "Cases i pisos en venda a Santa Margarida, Roses",
           "lead": "Santa Margarida és el barri de Roses amb platja de sorra i canals navegables, a uns 3 minuts amb cotxe del centre. Si busques un pis, un estudi o una casa a prop del mar, aquí tens el que tenim ara en venda i el que convé saber abans de comprar.",
           "h2texto": "Com és viure a Santa Margarida",
@@ -857,8 +1209,8 @@
         },
         "en": {
           "dato": "600 m beach",
-          "titulo": "Houses and flats for sale in Santa Margarida, Roses",
-          "descripcion": "Houses, flats and studios for sale in Santa Margarida, Roses: 600 m sandy beach, navigable canals and 3 minutes from the centre. Ocean Immo.",
+          "titulo": "Flat for sale in Santa Margarida, Roses: houses and studios",
+          "descripcion": "Flat for sale in Santa Margarida, Roses: houses, flats and studios, a sandy beach of about 600 m, navigable canals, 3 minutes from the centre. Ocean Immo.",
           "h1": "Houses and flats for sale in Santa Margarida, Roses",
           "lead": "Santa Margarida is the Roses neighbourhood with a sandy beach and navigable canals, about 3 minutes by car from the centre. If you are looking for a flat, a studio or a house near the sea, here is what we currently have for sale and what is worth knowing before you buy.",
           "h2texto": "What it is like to live in Santa Margarida",
@@ -970,8 +1322,8 @@
         },
         "fr": {
           "dato": "Plage de 600 m",
-          "titulo": "Maisons et appartements à vendre à Santa Margarida, Roses",
-          "descripcion": "Maisons, appartements et studios à vendre à Santa Margarida, Roses : plage de sable de 600 m, canaux navigables, à 3 minutes du centre. Ocean Immo.",
+          "titulo": "Appartement à vendre à Santa Margarida, Roses : maisons, studios",
+          "descripcion": "Appartement à vendre à Santa Margarida, Roses : maisons et studios, plage de sable d'environ 600 m, canaux navigables, à 3 minutes du centre. Ocean Immo.",
           "h1": "Maisons et appartements à vendre à Santa Margarida, Roses",
           "lead": "Santa Margarida est le quartier de Roses avec plage de sable et canaux navigables, à environ 3 minutes en voiture du centre. Si vous cherchez un appartement, un studio ou une maison près de la mer, voici ce que nous avons actuellement à vendre et ce qu'il faut savoir avant d'acheter.",
           "h2texto": "Comment est la vie à Santa Margarida",
