@@ -177,7 +177,11 @@ function main() {
             description: z.texto.join(' ').replace(/\*\*/g, ''),
             geo: { '@type': 'GeoCoordinates', longitude: z0.punto[0], latitude: z0.punto[1] },
             url,
-          }) + '\n</head>'
+          }) + '\n' +
+          (z.faq?.items?.length ? jsonLd({
+            '@context': 'https://schema.org', '@type': 'FAQPage',
+            mainEntity: z.faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+          }) + '\n' : '') + '</head>'
       );
       // El título de la zona (H1 de la página) ya escrito en el HTML; antes lo rellenaba solo el JavaScript.
       pagina = pagina.replace('<h2 id="zona-h1" class="pg-title"></h2>', () => `<h2 id="zona-h1" class="pg-title">${esc(z.h1)}</h2>`);
