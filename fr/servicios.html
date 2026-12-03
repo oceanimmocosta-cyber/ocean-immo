@@ -25,8 +25,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=4">
-<link rel="stylesheet" href="/assets/navidad.css?v=1">
+<link rel="stylesheet" href="/assets/app.css?v=5">
+<link rel="stylesheet" href="/assets/navidad.css?v=1" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/navidad.css?v=1"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -240,9 +241,9 @@
   <section class="sec" style="padding-top:44px">
     <div class="wrap">
       <div class="filter-bar">
-        <div class="field select-wrap"><label>Commune</label><select id="comprar-f-poblacion"><option value="">Toutes les communes</option><option value="Roses">Roses</option><option value="Castelló d'Empúries">Castelló d'Empúries</option><option value="Empuriabrava">Empuriabrava</option><option value="Pedret i Marzà">Pedret i Marzà</option><option value="Garriguella">Garriguella</option><option value="Vilajuïga">Vilajuïga</option><option value="Figueres">Figueres</option></select></div>
-        <div class="field select-wrap"><label>Type</label><select id="comprar-f-tipo"><option value="">Tous</option><option value="Piso">Appartement</option><option value="Ático">Attique</option><option value="Dúplex">Duplex</option><option value="Estudio">Studio</option><option value="Casa / Chalet,Casa adosada">Maison</option><option value="Finca rústica,Solar Urbano">Terrain</option><option value="Garaje / Parking">Garage / Parking</option><option value="Local Comercial">Local</option></select></div>
-        <div class="field select-wrap"><label>Chambres</label><select id="comprar-f-hab"><option value="">Tous</option><option value="0">0</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <div class="field select-wrap"><label for="comprar-f-poblacion">Commune</label><select id="comprar-f-poblacion"><option value="">Toutes les communes</option><option value="Roses">Roses</option><option value="Castelló d'Empúries">Castelló d'Empúries</option><option value="Empuriabrava">Empuriabrava</option><option value="Pedret i Marzà">Pedret i Marzà</option><option value="Garriguella">Garriguella</option><option value="Vilajuïga">Vilajuïga</option><option value="Figueres">Figueres</option></select></div>
+        <div class="field select-wrap"><label for="comprar-f-tipo">Type</label><select id="comprar-f-tipo"><option value="">Tous</option><option value="Piso">Appartement</option><option value="Ático">Attique</option><option value="Dúplex">Duplex</option><option value="Estudio">Studio</option><option value="Casa / Chalet,Casa adosada">Maison</option><option value="Finca rústica,Solar Urbano">Terrain</option><option value="Garaje / Parking">Garage / Parking</option><option value="Local Comercial">Local</option></select></div>
+        <div class="field select-wrap"><label for="comprar-f-hab">Chambres</label><select id="comprar-f-hab"><option value="">Tous</option><option value="0">0</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
         <div class="field">
           <div class="price-slider" data-max="5000000" data-step="5000">
             <div class="price-slider-top">
@@ -383,7 +384,7 @@
         </div>
       </div>
       <div class="foot-col">
-        <h4>Explorer</h4>
+        <p class="foot-h">Explorer</p>
         <ul>
           <li><a href="/fr/comprar.html" data-page="comprar">Acheter</a></li>
           <li><a href="/fr/#vender">Vendre votre maison</a></li>
@@ -394,25 +395,25 @@
         </ul>
       </div>
       <div class="foot-col">
-        <h4>Langue</h4>
+        <p class="foot-h">Langue</p>
         <div class="foot-lang">
           <button class="active"><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-es"/></svg></span>ES</button><button><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-ca"/></svg></span>CA</button><button><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-fr"/></svg></span>FR</button><button><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-en"/></svg></span>EN</button>
         </div>
-        <h4 style="margin-top:26px">Contact</h4>
+        <p class="foot-h" style="margin-top:26px">Contact</p>
         <ul>
           <li><a href="tel:+34632251470">+34 632 25 14 70</a></li>
           <li><a href="mailto:oceanimmocosta@gmail.com">oceanimmocosta@gmail.com</a></li>
         </ul>
       </div>
       <div class="foot-col">
-        <h4>Informations de l'agence</h4>
+        <p class="foot-h">Informations de l'agence</p>
         <p class="foot-legal-info">
           <strong>Ocean Immo</strong><br>
           Carrer de Bernat Desclot, 17<br>17480 Roses, Girona<br><br>
           <strong>API</strong> A14553<br>
           <strong>AICAT</strong> 13757
         </p>
-        <img loading="lazy" src="/assets/img/membre-de-api-col-legis-i-associacio-d-a.webp" alt="Membre de API - Col·legis i associacio d'agents immobiliaris" class="api-badge">
+        <img loading="lazy" src="/assets/img/membre-de-api-col-legis-i-associacio-d-a.webp" alt="Membre de API - Col·legis i associacio d'agents immobiliaris" class="api-badge" width="574" height="224">
       </div>
     </div>
     <div class="foot-bottom">
@@ -437,7 +438,7 @@
   </a>
 </div>
 
-<script src="/assets/app.js?v=15"></script>
+<script src="/assets/app.js?v=17"></script>
 <script src="/assets/extras.js?v=1"></script>
 
 

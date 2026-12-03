@@ -26,8 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/app.css?v=4">
-<link rel="stylesheet" href="/assets/navidad.css?v=1">
+<link rel="stylesheet" href="/assets/app.css?v=5">
+<link rel="stylesheet" href="/assets/navidad.css?v=1" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/navidad.css?v=1"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -183,7 +184,7 @@
 <main id="home">
 <section class="hero">
   <div class="hero-bg">
-    <img src="/assets/img/portada-1280.webp" srcset="/assets/img/portada-800.webp 800w, /assets/img/portada-1280.webp 1280w, /assets/img/portada-1920.webp 1920w" sizes="100vw" alt="Vista aérea de la bahía de Roses y el castillo de la Trinitat" fetchpriority="high" decoding="async">
+    <img src="/assets/img/portada-1280.webp" srcset="/assets/img/portada-800.webp 800w, /assets/img/portada-1280.webp 1280w, /assets/img/portada-1920.webp 1920w" sizes="100vw" alt="Vista aérea de la bahía de Roses y el castillo de la Trinitat" fetchpriority="high" decoding="async" width="1280" height="957">
   </div>
   <div class="wrap hero-inner">
     <div class="hero-grid">
@@ -198,16 +199,16 @@
 
       <!-- SEARCH CARD -->
       <div class="search-card">
-        <h3>Find your property</h3>
+        <h2>Find your property</h2>
         <p class="sc-sub">Search our homes for sale and rent in Roses and the surrounding area.</p>
         <div class="search-fields">
           <div class="field full">
-            <label>Search by reference</label>
+            <label for="hero-f-referencia">Search by reference</label>
             <input type="text" id="hero-f-referencia" placeholder="E.g. RP0022">
             <p class="field-error" id="hero-f-ref-error">We couldn't find any property with that reference.</p>
           </div>
           <div class="field select-wrap full">
-            <label>Town</label>
+            <label for="hero-f-poblacion">Town</label>
             <select id="hero-f-poblacion">
               <option value="">All towns</option>
               <option value="Roses">Roses</option>
@@ -221,11 +222,11 @@
             </select>
           </div>
           <div class="field select-wrap">
-            <label>Type</label>
+            <label for="hero-f-tipo">Type</label>
             <select id="hero-f-tipo"><option value="">Any</option><option value="Piso">Apartment</option><option value="Ático">Penthouse</option><option value="Dúplex">Duplex</option><option value="Estudio">Studio</option><option value="Casa / Chalet,Casa adosada">House</option><option value="Finca rústica,Solar Urbano">Land</option><option value="Garaje / Parking">Garage / Parking</option><option value="Local Comercial">Commercial unit</option></select>
           </div>
           <div class="field select-wrap">
-            <label>Bedrooms</label>
+            <label for="hero-f-hab">Bedrooms</label>
             <select id="hero-f-hab"><option value="">Any</option><option value="0">0</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select>
           </div>
           <div class="field full">
@@ -355,7 +356,7 @@
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <div class="field"><label>Property address</label><input type="text" name="Dirección" required placeholder="Street, number, area"></div>
-        <div class="field select-wrap"><label>Property type</label><select name="Tipo de vivienda"><option>Select…</option><option>Apartment</option><option>House</option><option>Studio</option><option>Land</option><option>Commercial unit</option><option>Mooring</option><option>Garage / Parking</option><option>Other</option></select></div>
+        <div class="field select-wrap"><label for="contacto-tipo">Property type</label><select name="Tipo de vivienda" id="contacto-tipo"><option>Select…</option><option>Apartment</option><option>House</option><option>Studio</option><option>Land</option><option>Commercial unit</option><option>Mooring</option><option>Garage / Parking</option><option>Other</option></select></div>
         <div class="field"><label>Email or phone</label><input type="text" name="Contacto" required placeholder="So we can contact you"></div>
         <button class="btn btn-gold" type="submit">Request free valuation</button>
         <p class="form-error" data-form-error>Couldn't send it. Try again or message us on WhatsApp.</p>
@@ -418,7 +419,7 @@
 <section class="sec about" id="nosotros">
   <div class="wrap about-grid">
     <div class="about-photo">
-      <img src="/assets/img/oficina-de-ocean-immo-en-roses.webp" alt="Oficina de Ocean Immo en Roses" loading="lazy">
+      <img src="/assets/img/oficina-de-ocean-immo-en-roses.webp" alt="Oficina de Ocean Immo en Roses" loading="lazy" width="1100" height="825">
     </div>
     <div class="about-copy">
       <span class="eyebrow">About us</span>
@@ -426,9 +427,9 @@
       <p>Ocean Immo was born with one clear idea: to be <strong>the new generation of real estate agencies</strong> of the Costa Brava. A way of working that combines lifelong closeness with a fresh, digital and multilingual mindset.</p>
       <p>Behind Ocean Immo are <strong>Alba and Daniel</strong>, with over 26 years of experience living in Roses and a deep knowledge of our surroundings. We know what makes this area special and understand what each person who trusts us is looking for. That's why we take care of every property and every step of the process, from start to finish, offering a close, personalised and professional service.</p>
       <div class="founders">
-        <div class="founder"><span class="av av-photo"><img loading="lazy" src="/assets/img/alba.webp" alt="Alba"></span><span><span class="fn">Alba</span><br><span class="fr">Co-founder of Ocean Immo</span></span></div>
-        <div class="founder"><span class="av av-photo"><img loading="lazy" src="/assets/img/daniel.webp" alt="Daniel"></span><span><span class="fn">Daniel</span><br><span class="fr">Co-founder of Ocean Immo</span></span></div>
-        <div class="founder"><span class="av av-photo"><img loading="lazy" src="/assets/img/natalia.webp" alt="Natalia"></span><span><span class="fn">Natalia</span><br><span class="fr">Real estate agent</span></span></div>
+        <div class="founder"><span class="av av-photo"><img loading="lazy" src="/assets/img/alba.webp" alt="Alba" width="200" height="200"></span><span><span class="fn">Alba</span><br><span class="fr">Co-founder of Ocean Immo</span></span></div>
+        <div class="founder"><span class="av av-photo"><img loading="lazy" src="/assets/img/daniel.webp" alt="Daniel" width="200" height="200"></span><span><span class="fn">Daniel</span><br><span class="fr">Co-founder of Ocean Immo</span></span></div>
+        <div class="founder"><span class="av av-photo"><img loading="lazy" src="/assets/img/natalia.webp" alt="Natalia" width="200" height="200"></span><span><span class="fn">Natalia</span><br><span class="fr">Real estate agent</span></span></div>
       </div>
     </div>
   </div>
@@ -520,8 +521,8 @@
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <div class="field"><label>Name</label><input type="text" name="Nombre" required placeholder="Your name"></div>
-        <div class="field"><label>Email</label><input type="email" name="Email" id="cf-email" placeholder="tu@email.com"></div>
-        <div class="field"><label>Phone</label><input type="tel" name="Teléfono" id="cf-phone" placeholder="+34 ..."></div>
+        <div class="field"><label for="cf-email">Email</label><input type="email" name="Email" id="cf-email" placeholder="tu@email.com"></div>
+        <div class="field"><label for="cf-phone">Phone</label><input type="tel" name="Teléfono" id="cf-phone" placeholder="+34 ..."></div>
         <p class="field-error" id="cf-error">Please provide at least an email or a phone number.</p>
         <div class="field"><label>Message</label><textarea name="Mensaje" placeholder="How can we help you?"></textarea></div>
         <button class="btn btn-turquoise" type="submit" style="width:100%">Send message</button>
@@ -623,9 +624,9 @@
   <section class="sec" style="padding-top:44px">
     <div class="wrap">
       <div class="filter-bar">
-        <div class="field select-wrap"><label>Town</label><select id="comprar-f-poblacion"><option value="">All towns</option><option value="Roses">Roses</option><option value="Castelló d'Empúries">Castelló d'Empúries</option><option value="Empuriabrava">Empuriabrava</option><option value="Pedret i Marzà">Pedret i Marzà</option><option value="Garriguella">Garriguella</option><option value="Vilajuïga">Vilajuïga</option><option value="Figueres">Figueres</option></select></div>
-        <div class="field select-wrap"><label>Type</label><select id="comprar-f-tipo"><option value="">Any</option><option value="Piso">Apartment</option><option value="Ático">Penthouse</option><option value="Dúplex">Duplex</option><option value="Estudio">Studio</option><option value="Casa / Chalet,Casa adosada">House</option><option value="Finca rústica,Solar Urbano">Land</option><option value="Garaje / Parking">Garage / Parking</option><option value="Local Comercial">Commercial unit</option></select></div>
-        <div class="field select-wrap"><label>Bedrooms</label><select id="comprar-f-hab"><option value="">Any</option><option value="0">0</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <div class="field select-wrap"><label for="comprar-f-poblacion">Town</label><select id="comprar-f-poblacion"><option value="">All towns</option><option value="Roses">Roses</option><option value="Castelló d'Empúries">Castelló d'Empúries</option><option value="Empuriabrava">Empuriabrava</option><option value="Pedret i Marzà">Pedret i Marzà</option><option value="Garriguella">Garriguella</option><option value="Vilajuïga">Vilajuïga</option><option value="Figueres">Figueres</option></select></div>
+        <div class="field select-wrap"><label for="comprar-f-tipo">Type</label><select id="comprar-f-tipo"><option value="">Any</option><option value="Piso">Apartment</option><option value="Ático">Penthouse</option><option value="Dúplex">Duplex</option><option value="Estudio">Studio</option><option value="Casa / Chalet,Casa adosada">House</option><option value="Finca rústica,Solar Urbano">Land</option><option value="Garaje / Parking">Garage / Parking</option><option value="Local Comercial">Commercial unit</option></select></div>
+        <div class="field select-wrap"><label for="comprar-f-hab">Bedrooms</label><select id="comprar-f-hab"><option value="">Any</option><option value="0">0</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
         <div class="field">
           <div class="price-slider" data-max="5000000" data-step="5000">
             <div class="price-slider-top">
@@ -704,7 +705,7 @@
         </div>
       </div>
       <div class="foot-col">
-        <h4>Explore</h4>
+        <p class="foot-h">Explore</p>
         <ul>
           <li><a href="/en/comprar.html" data-page="comprar">Buy</a></li>
           <li><a href="#vender">Sell your home</a></li>
@@ -715,25 +716,25 @@
         </ul>
       </div>
       <div class="foot-col">
-        <h4>Language</h4>
+        <p class="foot-h">Language</p>
         <div class="foot-lang">
           <button class="active"><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-es"/></svg></span>ES</button><button><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-ca"/></svg></span>CA</button><button><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-fr"/></svg></span>FR</button><button><span class="flag"><svg viewBox="0 0 20 20"><use href="#fl-en"/></svg></span>EN</button>
         </div>
-        <h4 style="margin-top:26px">Contact</h4>
+        <p class="foot-h" style="margin-top:26px">Contact</p>
         <ul>
           <li><a href="tel:+34632251470">+34 632 25 14 70</a></li>
           <li><a href="mailto:oceanimmocosta@gmail.com">oceanimmocosta@gmail.com</a></li>
         </ul>
       </div>
       <div class="foot-col">
-        <h4>Agency details</h4>
+        <p class="foot-h">Agency details</p>
         <p class="foot-legal-info">
           <strong>Ocean Immo</strong><br>
           Carrer de Bernat Desclot, 17<br>17480 Roses, Girona<br><br>
           <strong>API</strong> A14553<br>
           <strong>AICAT</strong> 13757
         </p>
-        <img loading="lazy" src="/assets/img/membre-de-api-col-legis-i-associacio-d-a.webp" alt="Membre de API - Col·legis i associacio d'agents immobiliaris" class="api-badge">
+        <img loading="lazy" src="/assets/img/membre-de-api-col-legis-i-associacio-d-a.webp" alt="Membre de API - Col·legis i associacio d'agents immobiliaris" class="api-badge" width="574" height="224">
       </div>
     </div>
     <div class="foot-bottom">
@@ -758,7 +759,7 @@
   </a>
 </div>
 
-<script src="/assets/app.js?v=15"></script>
+<script src="/assets/app.js?v=17"></script>
 <script src="/assets/extras.js?v=1"></script>
 
 
