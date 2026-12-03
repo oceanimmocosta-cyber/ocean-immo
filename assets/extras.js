@@ -212,6 +212,16 @@
   }
 
   /* ---------- Página de zona ---------- */
+  // Texto con **negrita** al principio de un párrafo (mismo formato que genera generate-zone-pages.mjs)
+  function rich(t){return esc(t).replace(/^\*\*(.+?)\*\*/,'<strong>$1</strong>');}
+  function extraHtml(z){
+    var o={dist:'',faq:'',val:'',fue:''};
+    if(z.distancias&&z.distancias.items){o.dist='<h2>'+esc(z.distancias.h2)+'</h2>'+(z.distancias.nota?'<p class="zona-note">'+esc(z.distancias.nota)+'</p>':'')+'<ul class="zona-dist">'+z.distancias.items.map(function(i){return '<li><strong>'+esc(i.t)+'</strong><span>'+esc(i.d)+'</span></li>';}).join('')+'</ul>';}
+    if(z.faq&&z.faq.items){o.faq='<h2>'+esc(z.faq.h2)+'</h2><div class="zona-qs">'+z.faq.items.map(function(i){return '<div class="zona-q"><h3>'+esc(i.q)+'</h3><p>'+esc(i.a)+'</p></div>';}).join('')+'</div>';}
+    if(z.valoracion){var v=z.valoracion;o.val='<div class="zona-val"><div><h3>'+esc(v.t)+'</h3><p>'+esc(v.p)+'</p></div><a class="btn btn-turquoise" href="'+url((lang()==='es'?'':lang()+'/')+v.url)+'">'+esc(v.btn)+'</a></div>';}
+    if(z.fuentes&&z.fuentes.items){o.fue='<p class="zona-src"><strong>'+esc(z.fuentes.h2)+':</strong> '+z.fuentes.items.map(function(i){return '<a href="'+esc(i.u)+'" target="_blank" rel="noopener">'+esc(i.n)+'</a>';}).join(' · ')+'</p>';}
+    return o;
+  }
   function openZona(slug,push,keepScroll){
     var item=ACTIVE.filter(function(a){return a.z.slug===slug;})[0];
     if(!item){
@@ -223,7 +233,8 @@
     g('zona-eyebrow').textContent=ui('zonas')+' · '+z.nombre;
     g('zona-h1').textContent=z.h1; g('zona-lead').textContent=z.lead;
     g('zona-h2texto').textContent=z.h2texto;
-    g('zona-texto').innerHTML=z.texto.map(function(t){return '<p>'+esc(t)+'</p>';}).join('');
+    g('zona-texto').innerHTML=z.texto.map(function(t){return '<p>'+rich(t)+'</p>';}).join('');
+    var ex=extraHtml(z); g('zona-dist').innerHTML=ex.dist; g('zona-faq').innerHTML=ex.faq; g('zona-val').innerHTML=ex.val; g('zona-fuentes').innerHTML=ex.fue; g('zona-extra').hidden=!(ex.dist||ex.faq||ex.val||ex.fue);
     g('zona-h2datos').textContent=z.h2datos;
     g('zona-hechos').innerHTML=z.hechos.map(function(f){return '<div class="zona-fact"><div class="ic">'+SVG(ICON[f.icono]||ICON.pin)+'</div><div><strong>'+esc(f.t)+'</strong><span>'+esc(f.d)+'</span></div></div>';}).join('');
     g('zona-h2props').textContent=z.h2props;

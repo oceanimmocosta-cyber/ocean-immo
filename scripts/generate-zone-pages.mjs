@@ -31,6 +31,18 @@ const coincide = (p, z) => {
 };
 
 
+// Contenido de la zona escrito ya en el HTML (también se ve sin JavaScript). Es el mismo formato
+// que pinta assets/extras.js al cargar la página, para que ambos coincidan.
+const rich = (t) => esc(t).replace(/^\*\*(.+?)\*\*/, '<strong>$1</strong>');
+function extraHtml(z, lang) {
+  const o = { dist: '', faq: '', val: '', fue: '' };
+  if (z.distancias?.items) o.dist = `<h2>${esc(z.distancias.h2)}</h2>${z.distancias.nota ? `<p class="zona-note">${esc(z.distancias.nota)}</p>` : ''}<ul class="zona-dist">${z.distancias.items.map((i) => `<li><strong>${esc(i.t)}</strong><span>${esc(i.d)}</span></li>`).join('')}</ul>`;
+  if (z.faq?.items) o.faq = `<h2>${esc(z.faq.h2)}</h2><div class="zona-qs">${z.faq.items.map((i) => `<div class="zona-q"><h3>${esc(i.q)}</h3><p>${esc(i.a)}</p></div>`).join('')}</div>`;
+  if (z.valoracion) o.val = `<div class="zona-val"><div><h3>${esc(z.valoracion.t)}</h3><p>${esc(z.valoracion.p)}</p></div><a class="btn btn-turquoise" href="/${lang === 'es' ? '' : lang + '/'}${esc(z.valoracion.url)}">${esc(z.valoracion.btn)}</a></div>`;
+  if (z.fuentes?.items) o.fue = `<p class="zona-src"><strong>${esc(z.fuentes.h2)}:</strong> ${z.fuentes.items.map((i) => `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.n)}</a>`).join(' · ')}</p>`;
+  return o;
+}
+
 const IDIOMAS = ['ca', 'en', 'fr'];            // español = carpeta zonas/ de la raíz
 const OG_LOCALE = { es: 'es_ES', ca: 'ca_ES', en: 'en_GB', fr: 'fr_FR' };
 const HOME_TITLE = {
@@ -162,18 +174,25 @@ function main() {
           }) + '\n' +
           jsonLd({
             '@context': 'https://schema.org', '@type': 'Place', name: z.nombre,
-            description: z.texto.join(' '),
+            description: z.texto.join(' ').replace(/\*\*/g, ''),
             geo: { '@type': 'GeoCoordinates', longitude: z0.punto[0], latitude: z0.punto[1] },
             url,
           }) + '\n</head>'
       );
       // El título de la zona (H1 de la página) ya escrito en el HTML; antes lo rellenaba solo el JavaScript.
       pagina = pagina.replace('<h2 id="zona-h1" class="pg-title"></h2>', () => `<h2 id="zona-h1" class="pg-title">${esc(z.h1)}</h2>`);
-      // Contenido visible también sin JavaScript (buscadores simples, vistas previas).
-      pagina = pagina.replace(
-        '</body>',
-        () => `<noscript><div style="max-width:760px;margin:0 auto;padding:120px 20px 60px;font-family:sans-serif"><h2>${esc(z.h1)}</h2><p>${esc(z.lead)}</p><h2>${esc(z.h2texto)}</h2>${z.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<p><a href="${nivel}${lang === 'es' ? '' : lang + '/'}comprar.html">${esc(ui.verTodas || 'Ver todas las propiedades')}</a></p></div></noscript>\n</body>`
-      );
+      // Contenido visible también sin JavaScript (buscadores simples, vistas previas): el mismo que pinta extras.js.
+      const ex = extraHtml(z, lang);
+      pagina = pagina
+        .replace('<p id="zona-lead"></p>', () => `<p id="zona-lead">${esc(z.lead)}</p>`)
+        .replace('<h2 id="zona-h2texto"></h2>', () => `<h2 id="zona-h2texto">${esc(z.h2texto)}</h2>`)
+        .replace('<div id="zona-texto"></div>', () => `<div id="zona-texto">${z.texto.map((t) => `<p>${rich(t)}</p>`).join('')}</div>`)
+        .replace('<h2 id="zona-h2props"></h2>', () => `<h2 id="zona-h2props">${esc(z.h2props)}</h2>`)
+        .replace('<div id="zona-dist"></div>', () => `<div id="zona-dist">${ex.dist}</div>`)
+        .replace('<div id="zona-faq"></div>', () => `<div id="zona-faq">${ex.faq}</div>`)
+        .replace('<div id="zona-val"></div>', () => `<div id="zona-val">${ex.val}</div>`)
+        .replace('<div id="zona-fuentes"></div>', () => `<div id="zona-fuentes">${ex.fue}</div>`);
+      if (ex.dist || ex.faq || ex.val || ex.fue) pagina = pagina.replace('id="zona-extra" hidden', 'id="zona-extra"');
       // Más adentro que index.html: subimos las rutas relativas (1 nivel en español, 2 en los otros idiomas).
       pagina = pagina.replace(/(["'(])\.\//g, `$1${nivel}`);
       pagina = pagina.replace(/href="servicios\//g, `href="${nivel}servicios/`);
