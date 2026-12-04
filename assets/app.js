@@ -1676,6 +1676,8 @@
         var refNorm=refVal.toLowerCase();
         var found=all.find(function(p){ return (p.referencia||'').toLowerCase()===refNorm; });
         if(found){
+          // Si esta página no lleva la ficha dentro (portada y listados), vamos a la URL de la ficha
+          if(!document.getElementById('d-ref')){ location.href=propUrl(found.referencia); return; }
           var tmp=document.createElement('div');
           tmp.innerHTML=pd0.buildCard(found);
           var cardEl=tmp.firstElementChild;
@@ -1805,6 +1807,10 @@
     }
   });
 
+  // Enter en el buscador por referencia = pulsar "Buscar"
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Enter' && e.target && e.target.id==='hero-f-referencia'){ e.preventDefault(); var b=document.getElementById('searchBtn'); if(b) b.click(); }
+  });
   // (searchBtn handled inside the delegated click router above)
   initPriceSliders();
   if(window.__LANG && window.__LANG!=='es'){ applyLang(window.__LANG); }
