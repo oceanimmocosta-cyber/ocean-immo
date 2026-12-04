@@ -855,13 +855,14 @@
     document.getElementById('d-specs').innerHTML=specsHtml;
     fillFacts(card);
     var badges=document.getElementById('d-badges'); badges.innerHTML='';
-    ops.forEach(function(o){ var s=document.createElement('span'); s.className=o.className; s.textContent=o.textContent; badges.appendChild(s); });
+    var trB=function(k){var d=I18N[currentLang];return (currentLang!=='es'&&d&&d[k])||k;};
+    ops.forEach(function(o){ var s=document.createElement('span'); s.className=o.className; s.textContent=trB(o.textContent); badges.appendChild(s); });
     var isVenta = ops.length && /(^|\s)venta(\s|$)/.test(ops[0].className);
     var vendido = card.getAttribute('data-vendido')==='true';
     if(vendido){
       var soldSpan=document.createElement('span');
       soldSpan.className='sold-ribbon';
-      soldSpan.textContent='Vendido';
+      soldSpan.textContent=trB('Vendido');
       badges.appendChild(soldSpan);
     }
     if(!vendido && card.getAttribute('data-reservado')==='true'){
