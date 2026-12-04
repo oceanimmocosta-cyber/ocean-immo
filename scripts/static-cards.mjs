@@ -92,8 +92,12 @@ function procesar(file, tipoFilter) {
       const tipos = tipoFilter.split(',').map((s) => s.trim().toLowerCase());
       lista = ventas.filter((p) => tipos.includes((p.tipo || '').trim().toLowerCase()));
     }
-    r = rellenar(html, /<div[^>]*id="comprar-grid"[^>]*>/, lista.slice(0, 12));
+    r = rellenar(html, /<div[^>]*id="comprar-grid"[^>]*>/, lista);
     if (r) html = r;
+    // Paginación con enlaces reales (?pagina=N): el JS los intercepta, Google los puede seguir
+    const paginas = Math.ceil(lista.length / 12);
+    const enlaces = paginas > 1 ? Array.from({ length: paginas }, (_, k) => `<a href="/${file.replace(/\\/g, '/')}?pagina=${k + 1}"${k === 0 ? ' class="active"' : ''}>${k + 1}</a>`).join('') : '';
+    html = html.replace(/<div class="pagination" id="comprar-pagination">[\s\S]*?<\/div>/, () => `<div class="pagination" id="comprar-pagination">${enlaces}</div>`);
     html = vaciar(html, /<div class="prop-grid scrollable" id="propGrid">/);
   }
   fs.writeFileSync(file, html);
@@ -228,6 +232,14 @@ console.log(`Tarjetas de propiedades escritas en el HTML de ${n} páginas · sim
       const r = rellenar(html, /<div class="prop-grid" id="zona-grid">/, lista, lang);
       if (!r) continue;
       html = r;
+      // "Otras zonas": enlaces reales a las demás zonas activas
+      const activas = cfg.zonas.filter((q) => disponibles.filter((p) => coincideZona(p, q)).length >= (cfg.minimo || 3));
+      const pref = lang === 'es' ? '' : `/${lang}`;
+      const chips = activas.filter((q) => q.slug !== z.slug).map((q) => {
+        const nom = (q.i18n && q.i18n[lang] && q.i18n[lang].nombre) || q.nombre;
+        return `<a href="${pref}/zonas/${q.slug}.html" data-zona="${q.slug}">${String(nom).replace(/&/g,"&amp;").replace(/</g,"&lt;")}</a>`;
+      }).join('');
+      if (chips) html = html.replace('<div class="zona-chips" id="zona-chips"></div>', () => `<div class="zona-chips" id="zona-chips">${chips}</div>`);
       const n = lista.length;
       html = html.replace('<p id="zona-count"></p>', () => `<p id="zona-count">${n}${n === 1 ? ui.disp1 : ui.dispN}${ui.ahora}</p>`);
       fs.writeFileSync(file, html);

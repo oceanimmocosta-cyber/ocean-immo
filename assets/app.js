@@ -1336,7 +1336,7 @@
       }
       pages.forEach(function(p){
         if(p==='...') html+='<span class="pg-dots">…</span>';
-        else html+='<button data-pg="'+p+'" class="'+(p===page?'active':'')+'">'+p+'</button>';
+        else html+='<a href="?pagina='+p+'" data-pg="'+p+'" class="'+(p===page?'active':'')+'">'+p+'</a>';
       });
       html+='<button data-pg="next" '+(page===totalPages?'disabled':'')+' aria-label="Página siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>';
       return html;
@@ -1355,6 +1355,7 @@
         paginationEl.onclick = function(e){
           var btn=e.target.closest('[data-pg]');
           if(!btn || btn.disabled) return;
+          e.preventDefault();
           var v=btn.getAttribute('data-pg');
           var newPage = v==='prev' ? page-1 : v==='next' ? page+1 : parseInt(v,10);
           renderPaginated(list, gridEl, paginationEl, newPage);
@@ -1538,6 +1539,16 @@
               var pageTipo=document.getElementById(targetPage+'-f-tipo');
               if(pageTipo) pageTipo.value=filterTipo;
             }
+          }
+          // ?pagina=N (enlaces reales de la paginación)
+          var pn=parseInt(new URLSearchParams(location.search).get('pagina'),10);
+          if(pn>1 && window.__propertyData){
+            var pd2=window.__propertyData;
+            var list2=targetPage==='alquilar' ? pd2.alquileres : pd2.ventas;
+            var grid2=targetPage==='alquilar' ? pd2.alquilarGrid : pd2.comprarGrid;
+            var pag2=targetPage==='alquilar' ? pd2.alquilarPag : pd2.comprarPag;
+            if(filterTipo) list2=pd2.applyFilters(list2,'','',filterTipo,'');
+            if(list2 && grid2) pd2.renderPaginated(list2, grid2, pag2, pn);
           }
         })();
       })

@@ -167,6 +167,7 @@ function main() {
     const descripcion = 'Pisos, casas, terrenos y locales en venta en Roses y la Costa Brava. Cartera actualizada a diario, con atención en español, catalán, francés e inglés.';
     let pagina = indexHtml;
     pagina = pagina.replace(tituloOriginalMatch[0], `<title>${esc(titulo)} · Ocean Immo</title>`);
+    pagina = pagina.replace('<h2 class="pg-title">Propiedades en venta</h2>', `<h2 class="pg-title">${esc(titulo)}</h2>`);
     pagina = pagina.replace(descOriginalMatch[0], `<meta name="description" content="${esc(descripcion)}">`);
     pagina = pagina.replace(`<meta name="description" content="${esc(descripcion)}">`, `<meta name="description" content="${esc(descripcion)}">\n${ogTags(titulo, descripcion, '/comprar.html')}`);
     pagina = pagina.replace(
@@ -190,7 +191,8 @@ function main() {
     const titulo = `${t.label} en venta en Roses y Costa Brava`;
     const descripcion = `${t.label} en venta en Roses y alrededores (Costa Brava). Cartera actualizada a diario por Ocean Immo, con atención en cuatro idiomas.`;
     let pagina = indexHtml;
-    pagina = pagina.replace(tituloOriginalMatch[0], `<title>${esc(titulo)} · Ocean Immo</title>`);
+    pagina = pagina.replace(tituloOriginalMatch[0], `<title>${esc((titulo + ' · Ocean Immo').length <= 60 ? titulo + ' · Ocean Immo' : titulo)}</title>`);
+    pagina = pagina.replace('<h2 class="pg-title">Propiedades en venta</h2>', `<h2 class="pg-title">${esc(titulo)}</h2>`);
     pagina = pagina.replace(descOriginalMatch[0], `<meta name="description" content="${esc(descripcion)}">`);
     pagina = pagina.replace(`<meta name="description" content="${esc(descripcion)}">`, `<meta name="description" content="${esc(descripcion)}">\n${ogTags(titulo, descripcion, `/comprar/${t.slug}.html`)}`);
     pagina = pagina.replace(

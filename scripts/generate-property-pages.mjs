@@ -128,8 +128,8 @@ function textosSeo(p) {
   // <title> ≤ 60: se van quitando piezas hasta que cabe
   const intentos = [
     `${tipo} ${rasgo} en venta en ${sitioCorto}${precio ? ' · ' + precio : ''}`,
-    `${tipo} ${rasgo} en venta en ${sitioCorto}`,
     `${tipo} en venta en ${sitioCorto}${precio ? ' · ' + precio : ''}`,
+    `${tipo} ${rasgo} en venta en ${sitioCorto}`,
     `${tipo} en venta en ${sitioCorto}`,
   ].map((x) => x.replace(/\s+/g, ' ').trim());
   const title = intentos.find((x) => x.length <= 60) || cortar(intentos[intentos.length - 1], 60);
@@ -223,9 +223,9 @@ function textosSeoLang(p, lang) {
   const intentos = [
     venta(true) + (precio ? ' · ' + precio : ''),
     corta(true) + (precio ? ' · ' + precio : ''),
-    venta(true),
     venta(false) + (precio ? ' · ' + precio : ''),
     corta(false) + (precio ? ' · ' + precio : ''),
+    venta(true),
     venta(false),
   ].map((x) => x.replace(/\s+/g, ' ').trim());
   let title = intentos.find((x) => x.length <= 60) || cortar(intentos[intentos.length - 1], 60);
@@ -466,6 +466,13 @@ function main() {
       const nFotos = (p.fotos || []).length;
       pagina = pagina.replace(/(<h[12] class="detail-title pg-title" id="d-title">)(<\/h[12]>)/, `$1${esc(seo.h1)}$2`);
       pagina = pagina.replace('<img id="d-img" src="" alt="">', `<img id="d-img" src="" alt="${esc(seo.h1 + (nFotos > 1 ? ' – ' + FOTO_L[lang](1, nFotos) : ''))}">`);
+
+      // 3.55) Referencia, zona y precio escritos en el HTML (el JS los vuelve a pintar igual).
+      { const lg = lugares(p);
+        pagina = pagina.replace('<div class="detail-ref" id="d-ref"></div>', `<div class="detail-ref" id="d-ref">Ref. ${esc(ref)}</div>`);
+        pagina = pagina.replace('<span class="detail-zone" id="d-zone"></span>', `<span class="detail-zone" id="d-zone">${esc(lg.barrio || lg.pob)}</span>`);
+        const pr = fmtPrecioL(p.precio, lang);
+        if (pr) pagina = pagina.replace('<div class="detail-price" id="d-price"></div>', `<div class="detail-price" id="d-price">${esc(pr)}</div>`); }
 
       // 3.6) Datos principales y descripción escritos en el HTML.
       const filas = datosPrincipales(p, lang);
