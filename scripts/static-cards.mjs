@@ -77,7 +77,7 @@ function rellenar(html, openRe, cards, lang = 'es') {
   return html.slice(0, i) + bloque + (marc ? resto.slice(marc[0].length) : resto);
 }
 
-function procesar(file, tipoFilter) {
+function procesar(file, tipoFilter, lang = 'es') {
   if (!fs.existsSync(file)) return false;
   let html = fs.readFileSync(file, 'utf8');
   let r;
@@ -92,7 +92,7 @@ function procesar(file, tipoFilter) {
       const tipos = tipoFilter.split(',').map((s) => s.trim().toLowerCase());
       lista = ventas.filter((p) => tipos.includes((p.tipo || '').trim().toLowerCase()));
     }
-    r = rellenar(html, /<div[^>]*id="comprar-grid"[^>]*>/, lista);
+    r = rellenar(html, /<div[^>]*id="comprar-grid"[^>]*>/, lista, lang);
     if (r) html = r;
     // Paginación con enlaces reales (?pagina=N): el JS los intercepta, Google los puede seguir
     const paginas = Math.ceil(lista.length / 12);
@@ -121,6 +121,7 @@ function limpiar(dir, recursivo) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) { if (recursivo) limpiar(p, recursivo); continue; }
     if (!e.name.endsWith('.html')) continue;
+    if (/(^|\/)comprar(\.html|\/)/.test(p.replace(/\\/g, '/'))) continue;   // los listados de Comprar (ca/en/fr) llevan sus fichas escritas
     let h = fs.readFileSync(p, 'utf8');
     const h2 = vaciar(vaciar(h, /<div class="prop-grid scrollable" id="propGrid">/), /<div[^>]*id="comprar-grid"[^>]*>/);
     if (h2 !== h) fs.writeFileSync(p, h2);
@@ -130,6 +131,16 @@ function limpiar(dir, recursivo) {
 let n = 0;
 n += procesar('index.html') ? 1 : 0;
 n += procesar('comprar.html') ? 1 : 0;
+for (const l of ['ca', 'en', 'fr']) {
+  n += procesar(`${l}/comprar.html`, '', l) ? 1 : 0;
+  if (!fs.existsSync(`${l}/comprar`)) continue;
+  for (const f of fs.readdirSync(`${l}/comprar`)) {
+    if (!f.endsWith('.html')) continue;
+    const p = `${l}/comprar/${f}`;
+    const t = fs.readFileSync(p, 'utf8').match(/window\.__OPEN_TIPO_FILTER=("(?:[^"\\]|\\.)*")/);
+    n += procesar(p, t ? JSON.parse(t[1]) : '', l) ? 1 : 0;
+  }
+}
 if (fs.existsSync('comprar')) {
   for (const f of fs.readdirSync('comprar')) {
     if (!f.endsWith('.html')) continue;

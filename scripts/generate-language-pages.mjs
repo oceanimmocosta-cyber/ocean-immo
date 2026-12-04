@@ -173,15 +173,16 @@ function traducirHtml(html, dict) {
   return { html: partes.join(''), traducidos };
 }
 
+const archivoDe = (pagina) => (pagina === 'comprar' ? 'comprar.html' : /^comprar\//.test(pagina) ? pagina + '.html' : '');
 function hreflangs(pagina) {
-  const ruta = (lang) => `${SITE_URL}/${lang === 'es' ? '' : lang + '/'}${pagina === 'comprar' ? 'comprar.html' : ''}`;
+  const ruta = (lang) => `${SITE_URL}/${lang === 'es' ? '' : lang + '/'}${archivoDe(pagina)}`;
   const filas = ['es', ...IDIOMAS].map((l) => `<link rel="alternate" hreflang="${l}" href="${ruta(l)}">`);
   filas.push(`<link rel="alternate" hreflang="x-default" href="${ruta('es')}">`);
   return filas.join('\n');
 }
 
 function etiquetas(lang, pagina, titulo, desc) {
-  const url = `${SITE_URL}/${lang}/${pagina === 'comprar' ? 'comprar.html' : ''}`;
+  const url = `${SITE_URL}/${lang}/${archivoDe(pagina)}`;
   return [
     `<link rel="canonical" href="${url}">`,
     hreflangs(pagina),
@@ -218,6 +219,7 @@ function main() {
       const tr = traducirHtml(indexHtml, dict[lang]);
       let html = tr.html;
 
+      if (pagina === 'comprar' && dict[lang]['Propiedades en venta']) html = html.replace(`<h2 class="pg-title">${esc(dict[lang]['Propiedades en venta'])}</h2>`, `<h2 class="pg-title">${esc(TEXTOS.comprar[lang].title)}</h2>`);
       html = html.replace('<html lang="es">', `<html lang="${lang}">`);
       html = html.replace(tituloOrig[0], `<title>${esc(titulo)}</title>`);
       html = html.replace(descOrig[0], `<meta name="description" content="${esc(t.desc)}">\n${etiquetas(lang, pagina, titulo, t.desc)}`);
@@ -247,6 +249,70 @@ function main() {
       fs.writeFileSync(salida, html);
       console.log(`${salida}: ${tr.traducidos} textos traducidos`);
     }
+  }
+
+
+  // ---- Páginas por tipo en cada idioma: /<lang>/comprar/<tipo>.html ----
+  const TIPOS_L = {
+    piso:    { tf: 'Piso',                        ca: 'Pisos', en: 'Apartments', fr: 'Appartements' },
+    atico:   { tf: 'Ático',                       ca: 'Àtics', en: 'Penthouses', fr: 'Penthouses' },
+    duplex:  { tf: 'Dúplex',                      ca: 'Dúplex', en: 'Duplexes', fr: 'Duplex' },
+    estudio: { tf: 'Estudio',                     ca: 'Estudis', en: 'Studios', fr: 'Studios' },
+    casa:    { tf: 'Casa / Chalet,Casa adosada',  ca: 'Cases i xalets', en: 'Houses and villas', fr: 'Maisons et villas' },
+    terreno: { tf: 'Finca rústica,Solar Urbano',  ca: 'Terrenys', en: 'Land', fr: 'Terrains' },
+    garaje:  { tf: 'Garaje / Parking',            ca: 'Garatges i aparcaments', en: 'Garages and parking', fr: 'Garages et parkings' },
+    local:   { tf: 'Local Comercial',             ca: 'Locals comercials', en: 'Commercial premises', fr: 'Locaux commerciaux' },
+  };
+  const TIPO_FRASE = {
+    ca: (l) => `${l} en venda a Roses i la Costa Brava`, en: (l) => `${l} for sale in Roses and the Costa Brava`, fr: (l) => `${l} à vendre à Roses et sur la Costa Brava`,
+  };
+  const TIPO_DESC = {
+    ca: (l) => `${l} en venda a Roses i voltants (Costa Brava). Cartera actualitzada cada dia per Ocean Immo, amb atenció en quatre idiomes.`,
+    en: (l) => `${l} for sale in Roses and surroundings (Costa Brava). Portfolio updated daily by Ocean Immo, with service in four languages.`,
+    fr: (l) => `${l} à vendre à Roses et alentours (Costa Brava). Offre mise à jour chaque jour par Ocean Immo, avec un service en quatre langues.`,
+  };
+  for (const lang of IDIOMAS) {
+    const tr = traducirHtml(indexHtml, dict[lang]);
+    const h2es = dict[lang]['Propiedades en venta'];
+    fs.mkdirSync(`${lang}/comprar`, { recursive: true });
+    for (const [slug, T] of Object.entries(TIPOS_L)) {
+      const label = T[lang];
+      const h1 = TIPO_FRASE[lang](label);
+      const desc = TIPO_DESC[lang](label);
+      const titulo = (h1 + ' · Ocean Immo').length <= 60 ? `${h1} · Ocean Immo` : h1;
+      let html = tr.html;
+      html = html.replace('<html lang="es">', `<html lang="${lang}">`);
+      html = html.replace(tituloOrig[0], `<title>${esc(titulo)}</title>`);
+      html = html.replace(descOrig[0], `<meta name="description" content="${esc(desc)}">\n${etiquetas(lang, `comprar/${slug}`, titulo, desc)}`);
+      if (h2es) html = html.replace(`<h2 class="pg-title">${esc(h2es)}</h2>`, `<h2 class="pg-title">${esc(h1)}</h2>`);
+      const homeTitulo = TEXTOS.home[lang].title;
+      let inyeccion =
+        `<script>window.__LANG=${JSON.stringify(lang)};window.__HOME_TITLE=${JSON.stringify(homeTitulo)};` +
+        `window.__PAGE_TITLES=${JSON.stringify({ comprar: titulo })};window.__OPEN_PAGE="comprar";window.__OPEN_TIPO_FILTER=${JSON.stringify(T.tf)};</script>\n` +
+        `<style id="oc-preload">#home{display:none}#page-comprar{display:block}</style>\n`;
+      const ld = {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [{ '@type': 'ListItem', position: 1, name: MIGAS[lang].inicio, item: `${SITE_URL}/${lang}/` },
+          { '@type': 'ListItem', position: 2, name: MIGAS[lang].comprar, item: `${SITE_URL}/${lang}/comprar.html` },
+          { '@type': 'ListItem', position: 3, name: label }],
+      };
+      inyeccion += `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n`;
+      html = html.replace('</head>', `${inyeccion}</head>`);
+      html = html.replace(/(["'(])\.\//g, '$1../../');
+      html = html.replace(/href="servicios\//g, 'href="../../servicios/');
+      fs.writeFileSync(`${lang}/comprar/${slug}.html`, html);
+    }
+    console.log(`${lang}/comprar/: ${Object.keys(TIPOS_L).length} páginas por tipo`);
+  }
+
+  // hreflang también en las páginas por tipo en español
+  for (const slug of Object.keys(TIPOS_L)) {
+    const f = `comprar/${slug}.html`;
+    if (!fs.existsSync(f)) continue;
+    let c = fs.readFileSync(f, 'utf8');
+    if (c.includes('hreflang="en"')) continue;
+    c = c.replace(/(<link rel="canonical" href="[^"]*">\n?)/, `$1${hreflangs(`comprar/${slug}`)}\n`);
+    fs.writeFileSync(f, c);
   }
 
   // ---- Servicios y legales por idioma ----

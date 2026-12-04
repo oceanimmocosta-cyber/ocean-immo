@@ -31,6 +31,8 @@ function buscarHtml() {
   for (const l of IDIOMAS) rutas.push(...listarHtml(`${l}/zonas`));
   // Servicios por idioma: ca/servicios/<slug>.html (ca/servicios.html ya entra con PAGINAS_IDIOMA)
   for (const l of IDIOMAS) rutas.push(...listarHtml(`${l}/servicios`));
+  // Páginas por tipo en cada idioma: ca/comprar/piso.html...
+  for (const l of IDIOMAS) rutas.push(...listarHtml(`${l}/comprar`));
   for (const l of IDIOMAS) rutas.push(...listarHtml(`${l}/${SEG[l]}`));
   // Las páginas marcadas "noindex" (p. ej. propiedades vendidas) no deben estar en el sitemap:
   // Google avisa de "Excluida por una etiqueta noindex" si una URL del sitemap no se puede indexar.
