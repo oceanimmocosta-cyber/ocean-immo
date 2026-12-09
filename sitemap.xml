@@ -151,6 +151,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.oceanimmocosta.com/ca/propietats/CHA0010.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <lastmod>2026-12-09</lastmod><!--h:9e119190ff-->
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.oceanimmocosta.com/ca/propietats/EMPG0003.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/EMPG0003.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/EMPG0003.html"/>
@@ -791,6 +801,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.oceanimmocosta.com/en/properties/CHA0010.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <lastmod>2026-12-09</lastmod><!--h:dd23112579-->
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.oceanimmocosta.com/en/properties/EMPG0003.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/EMPG0003.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/EMPG0003.html"/>
@@ -1318,6 +1338,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/CHA0009.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/CHA0009.html"/>
     <lastmod>2026-12-04</lastmod><!--h:4063110f7c-->
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/biens/CHA0010.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <lastmod>2026-12-09</lastmod><!--h:17f4146552-->
     <priority>0.7</priority>
   </url>
   <url>
@@ -1918,6 +1948,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/CHA0009.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/CHA0009.html"/>
     <lastmod>2026-12-04</lastmod><!--h:20aaf96092-->
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/propiedades/CHA0010.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/CHA0010.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/CHA0010.html"/>
+    <lastmod>2026-12-09</lastmod><!--h:73b6daeef2-->
     <priority>0.7</priority>
   </url>
   <url>
