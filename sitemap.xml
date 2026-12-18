@@ -281,6 +281,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.oceanimmocosta.com/ca/propietats/PIS0033.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <lastmod>2026-12-18</lastmod><!--h:d16411dc73-->
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.oceanimmocosta.com/ca/propietats/PRP0001.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/PRP0001.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/PRP0001.html"/>
@@ -931,6 +941,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.oceanimmocosta.com/en/properties/PIS0033.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <lastmod>2026-12-18</lastmod><!--h:ef8184ba49-->
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.oceanimmocosta.com/en/properties/PRP0001.html</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/PRP0001.html"/>
     <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/PRP0001.html"/>
@@ -1468,6 +1488,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/PIS0032.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/PIS0032.html"/>
     <lastmod>2026-12-18</lastmod><!--h:12d3134c91-->
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/fr/biens/PIS0033.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <lastmod>2026-12-18</lastmod><!--h:96b7fccbbc-->
     <priority>0.7</priority>
   </url>
   <url>
@@ -2078,6 +2108,16 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/PIS0032.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/PIS0032.html"/>
     <lastmod>2026-12-18</lastmod><!--h:424901ad48-->
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.oceanimmocosta.com/propiedades/PIS0033.html</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://www.oceanimmocosta.com/ca/propietats/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.oceanimmocosta.com/en/properties/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.oceanimmocosta.com/fr/biens/PIS0033.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.oceanimmocosta.com/propiedades/PIS0033.html"/>
+    <lastmod>2026-12-18</lastmod><!--h:e5b723e92e-->
     <priority>0.7</priority>
   </url>
   <url>
