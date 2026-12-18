@@ -2,6 +2,7 @@
 // para que la web de Ocean Immo lo lea sin depender del horario de disponibilidad de Inmoweb.
 import { XMLParser } from 'fast-xml-parser';
 import fs from 'fs';
+import { desdePanel } from './desde-panel.mjs';
 
 const OP_MAP = { '1': 'Venta', '2': 'Alquiler', '3': 'Venta', '4': 'Alquiler', '5': 'Venta', '6': 'Alquiler' };
 
@@ -55,7 +56,7 @@ function escHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-async function main() {
+async function leerInmoweb() {
   const key = process.env.INMOWEB_KEY;
   if (!key) throw new Error('Falta la variable de entorno INMOWEB_KEY (revisa el secreto en GitHub).');
 
@@ -154,6 +155,22 @@ async function main() {
       reservado,
     };
   });
+  return propiedadesFeed;
+}
+
+async function leerPanel() {
+  const res = await fetch(process.env.PANEL_FEED_URL);
+  if (!res.ok) throw new Error('Error al descargar los inmuebles del panel: HTTP ' + res.status);
+  const json = await res.json();
+  const props = desdePanel(json);
+  console.log(`Leídos ${props.length} inmuebles del panel de Ocean Immo`);
+  return props;
+}
+
+async function main() {
+  // Origen de los inmuebles: el panel de Ocean Immo (Ocean Panel) si está configurado
+  // el secreto PANEL_FEED_URL; si no, el feed de Inmoweb, como antes.
+  const propiedadesFeed = process.env.PANEL_FEED_URL ? await leerPanel() : await leerInmoweb();
 
   // Propiedades inacabadas: sin título, sin precio y sin fotos. Inmoweb las envía si alguien
   // las marca para la web sin querer; aquí se ignoran hasta que tengan lo mínimo para mostrarse.
