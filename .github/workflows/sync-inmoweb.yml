@@ -1,10 +1,11 @@
-name: Sincronizar propiedades desde Inmoweb
+name: Sincronizar propiedades (panel de Ocean Immo)
 
 on:
   schedule:
     # 21:00 UTC = 22:00-23:00 hora de España según la época del año.
-    # Siempre dentro de la ventana 18:00-09:00 en que el feed de Inmoweb está disponible.
     - cron: '0 21 * * *'
+    # Con el panel propio no hay horario: también a las 13:00 UTC, para que los cambios del día salgan antes
+    - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
       probar_aviso:
@@ -34,9 +35,10 @@ jobs:
       - name: Instalar dependencias
         run: npm install fast-xml-parser@4.5.3
 
-      - name: Descargar y convertir el feed de Inmoweb
+      - name: Descargar los inmuebles (del panel; si no está configurado, de Inmoweb)
         run: node scripts/sync-inmoweb.mjs
         env:
+          PANEL_FEED_URL: ${{ secrets.PANEL_FEED_URL }}
           INMOWEB_KEY: ${{ secrets.INMOWEB_KEY }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           PROBAR_AVISO: ${{ inputs.probar_aviso }}
@@ -80,6 +82,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html properties.json vendidas.json propiedades/ aviso-legal.html privacidad.html cookies.html comprar.html comprar/ servicios.html servicios/ zonas/ en/ fr/ ca/ sitemap.xml
-          git diff --staged --quiet || git commit -m "Actualización automática de propiedades desde Inmoweb"
+          git diff --staged --quiet || git commit -m "Actualización automática de propiedades"
           git pull --rebase origin main
           git push
