@@ -159,9 +159,20 @@ async function leerInmoweb() {
 }
 
 async function leerPanel() {
-  const res = await fetch(process.env.PANEL_FEED_URL);
-  if (!res.ok) throw new Error('Error al descargar los inmuebles del panel: HTTP ' + res.status);
-  const json = await res.json();
+  // Hasta 4 intentos, con 30 s entre ellos: un corte momentáneo del servidor no deja la web sin actualizar
+  let json, ultimo;
+  for (let intento = 1; intento <= 4 && !json; intento++) {
+    try {
+      const res = await fetch(process.env.PANEL_FEED_URL, { signal: AbortSignal.timeout(30000) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      json = await res.json();
+    } catch (e) {
+      ultimo = e;
+      console.log(`Intento ${intento} de descargar los inmuebles del panel fallido: ${e.cause?.code || e.message}`);
+      if (intento < 4) await new Promise((r) => setTimeout(r, 30000));
+    }
+  }
+  if (!json) throw new Error('No se pudieron descargar los inmuebles del panel: ' + (ultimo?.cause?.code || ultimo?.message));
   const props = desdePanel(json);
   console.log(`Leídos ${props.length} inmuebles del panel de Ocean Immo`);
   return props;
